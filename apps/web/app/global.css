@@ -10,7 +10,6 @@ body {
   min-height: 100%;
   height: auto;
   overflow-x: clip;
-  overflow-y: auto;
 }
 
 body {
@@ -21,22 +20,8 @@ body {
 }
 
 /* App-level overrides only. Workspace/sidebar/component visuals live in chat-ui. */
-.workspace-main-chat {
-  min-height: 100vh;
-  display: flex;
-  flex-direction: column;
-}
-
-.workspace-main-chat .acongm-chat-fullscreen,
 .workspace-main-chat .acongm-chat-shell.is-fullscreen {
-  height: auto;
-  min-height: 100vh;
-  overflow: visible;
   border: 0;
   border-radius: 0;
   box-shadow: none;
-}
-
-.workspace-main-chat .acongm-chat-shell__header {
-  display: none;
 }

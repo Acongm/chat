@@ -540,7 +540,7 @@ function createChatStore(options: QualityGateMockOptions = {}) {
         const chatId = streamMatch[1];
         const body = readJsonBody(route);
         const content = asString(body.content) || 'hello quality gate';
-        const enableThinking = Boolean(body.enableThinking);
+        const enableThinking = body.model === 'deepseek-v4-pro';
         const enableWebSearch = Boolean(body.enableWebSearch);
         const failThisStream = Boolean(routeOptions.failFirstStream && streamCount === 1);
         const reply =

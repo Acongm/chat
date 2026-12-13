@@ -10,7 +10,7 @@ import {
   streamChatMessageV2,
   streamChatV1,
 } from '@acongm-peng/agent-session-sdk';
-import type { ChatUiMessage, ChatV1Context } from '@acongm-peng/kb-types';
+import type { ChatModelId, ChatUiMessage, ChatV1Context } from '@acongm-peng/kb-types';
 import type { DocChatContext } from '../types';
 
 function textFromMessage(message: ThreadMessage | undefined): string {
@@ -33,11 +33,11 @@ function toUiMessages(messages: readonly ThreadMessage[]): ChatUiMessage[] {
     }));
 }
 
-function yieldParts(thinking: string, text: string, enableThinking: boolean) {
+function yieldParts(thinking: string, text: string) {
   const content: Array<{ type: 'reasoning'; text: string } | { type: 'text'; text: string }> =
     [];
 
-  if (enableThinking || thinking) {
+  if (thinking) {
     content.push({ type: 'reasoning', text: thinking });
   }
   if (text) {
@@ -110,7 +110,9 @@ function createRunId(): string {
  * - portal 等无 durable chat 场景继续走 ChatV1 short stream；
  * - 不从 Chat v2 静默回退到 legacy `/api/chat/threads`。
  */
-export function createDocChatModelAdapter(getContext: () => DocChatContext): ChatModelAdapter {
+export function createDocChatModelAdapter(
+  getContext: () => DocChatContext & { model?: ChatModelId },
+): ChatModelAdapter {
   return {
     async *run({ messages, abortSignal, unstable_assistantMessageId }) {
       const ctx = getContext();
@@ -121,7 +123,8 @@ export function createDocChatModelAdapter(getContext: () => DocChatContext): Cha
         tags = [],
         content,
         streamUrl,
-        enableThinking = true,
+        model,
+        enableThinking = false,
         maxTokens,
         historyMode = 'short',
         chatsBaseUrl,
@@ -163,6 +166,12 @@ export function createDocChatModelAdapter(getContext: () => DocChatContext): Cha
         abortSignal.throwIfAborted();
       }
 
+      const requestOptions = {
+        context: requestContext,
+        enableWebSearch,
+        maxTokens,
+        ...(model ? { model } : { enableThinking }),
+      };
       const events = chatId
         ? await streamChatMessageV2(
             chatId,
@@ -172,10 +181,7 @@ export function createDocChatModelAdapter(getContext: () => DocChatContext): Cha
               parentMessageId: parentOfCurrentUser(messages, currentUser.index),
               assistantMessageId: unstable_assistantMessageId,
               runId: createRunId(),
-              enableWebSearch,
-              enableThinking,
-              maxTokens,
-              context: requestContext,
+              ...requestOptions,
             },
             {
               signal: abortSignal,
@@ -186,10 +192,7 @@ export function createDocChatModelAdapter(getContext: () => DocChatContext): Cha
         : await streamChatV1(
             {
               messages: modelHistory(toUiMessages(messages)),
-              context: requestContext,
-              enableWebSearch,
-              enableThinking,
-              maxTokens,
+              ...requestOptions,
               historyMode,
             },
             { signal: abortSignal, callSource, url: streamUrl },
@@ -198,10 +201,6 @@ export function createDocChatModelAdapter(getContext: () => DocChatContext): Cha
       let thinking = '';
       let text = '';
       const thinkState = createThinkSplitState();
-
-      if (enableThinking) {
-        yield yieldParts('', '', enableThinking);
-      }
 
       let complete = false;
       for await (const event of events) {
@@ -214,13 +213,18 @@ export function createDocChatModelAdapter(getContext: () => DocChatContext): Cha
         }
         if (event.type === 'thinking') {
           thinking += event.content || '';
-          yield yieldParts(thinking, text, enableThinking);
+          yield yieldParts(thinking, text);
         }
-        if (event.type === 'delta') {
-          const split = splitThinkDelta(event.content || '', thinkState);
-          thinking += split.thinking;
-          text += split.text;
-          yield yieldParts(thinking, text, enableThinking);
+        if (event.type === 'delta' && event.content) {
+          if (chatId) {
+            // v2 already separates reasoning from the answer on the server.
+            text += event.content;
+          } else {
+            const split = splitThinkDelta(event.content, thinkState);
+            thinking += split.thinking;
+            text += split.text;
+          }
+          yield yieldParts(thinking, text);
         }
         if (event.type === 'persisted' && 'chatId' in event && event.chatId) {
           onChatPersisted?.(event.chatId);
@@ -233,12 +237,12 @@ export function createDocChatModelAdapter(getContext: () => DocChatContext): Cha
       }
 
       abortSignal.throwIfAborted();
-      if (chatId && !complete) throw new Error('回答失败');
+      if (!complete) throw new Error('回答失败');
       const leftover = flushThinkSplit(thinkState);
       thinking += leftover.thinking;
       text += leftover.text;
       if (leftover.thinking || leftover.text) {
-        yield yieldParts(thinking, text, enableThinking);
+        yield yieldParts(thinking, text);
       }
 
       if (!text) {

@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
+import { useState, type FormEvent } from 'react';
 import {
   ActionBarPrimitive,
   AuiIf,
@@ -8,7 +8,7 @@ import {
   ComposerPrimitive,
   MessagePrimitive,
   ThreadPrimitive,
-  useMessagePartReasoning,
+  type ReasoningMessagePartProps,
   useMessagePartText,
 } from '@assistant-ui/react';
 import { MarkdownTextPrimitive } from '@assistant-ui/react-markdown';
@@ -26,14 +26,19 @@ import {
 } from 'lucide-react';
 import { ContextChipBar } from '../knowledge/ContextChipBar';
 import { useKnowledgeUi } from '../knowledge/KnowledgeUiContext';
-import { useDocChatConfig } from '../runtime/DocChatConfigContext';
 import { normalizeComposerText } from '@acongm-peng/agent-session-sdk';
 import { ChatQuickTags } from './ChatQuickTags';
 
 import { assistantErrorText } from './assistant-error';
 
 function AssistantMarkdown() {
-  return <MarkdownTextPrimitive remarkPlugins={[remarkGfm]} className="acongm-gpt-md" />;
+  const running = useAuiState((s) => s.message.status?.type === 'running');
+  return (
+    <MarkdownTextPrimitive
+      remarkPlugins={[remarkGfm]}
+      className={running ? 'acongm-gpt-md is-streaming' : 'acongm-gpt-md'}
+    />
+  );
 }
 
 function UserText() {
@@ -41,37 +46,19 @@ function UserText() {
   return <>{normalizeComposerText(part.text)}</>;
 }
 
-function hasReasoningPart(parts: ReadonlyArray<{ type: string }>): boolean {
-  return parts.some((part) => part.type === 'reasoning');
-}
-
-function ReasoningPanel({ text, running }: { text: string; running: boolean }) {
-  const { enableThinking } = useDocChatConfig();
-  const [open, setOpen] = useState(() => enableThinking || text.length > 0);
-
-  useEffect(() => {
-    if (running) setOpen(true);
-  }, [running]);
-
-  useEffect(() => {
-    if (text.length > 0) setOpen(true);
-  }, [text.length]);
-
-  if (!text.trim() && !running) return null;
-
-  const shown = running || open;
+const ReasoningPart = ({ text, status }: ReasoningMessagePartProps) => {
+  const running = status.type === 'running';
+  const [expanded, setExpanded] = useState<boolean>();
+  const shown = expanded ?? running;
+  if (!text.trim()) return null;
 
   return (
-    <div
-      className={`acongm-gpt-reasoning${running ? ' is-streaming' : ''}${
-        shown ? ' is-open' : ''
-      }`}
-    >
+    <div className="acongm-gpt-reasoning">
       <button
         type="button"
         className="acongm-gpt-reasoning__trigger"
         aria-expanded={shown}
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => setExpanded(!shown)}
       >
         <Brain size={14} aria-hidden />
         <span className={running ? 'acongm-gpt-shimmer' : undefined}>
@@ -79,29 +66,24 @@ function ReasoningPanel({ text, running }: { text: string; running: boolean }) {
         </span>
         <ChevronDown size={14} aria-hidden />
       </button>
-      {shown ? (
+      {shown && (
         <div className="acongm-gpt-reasoning__body" aria-busy={running}>
           <pre className="acongm-gpt-reasoning__text">{text}</pre>
         </div>
-      ) : null}
+      )}
     </div>
   );
-}
+};
 
-function ReasoningPart() {
-  const part = useMessagePartReasoning();
-  return <ReasoningPanel text={part.text} running={part.status?.type === 'running'} />;
-}
-
-function ReasoningFallback() {
-  const { enableThinking } = useDocChatConfig();
-  if (!enableThinking) return null;
-  return (
-    <AuiIf condition={(state) => state.message.status?.type === 'running'}>
-      <ReasoningPanel text="" running={true} />
-    </AuiIf>
-  );
-}
+const PendingAnswer = () => (
+  <AuiIf condition={(s) => s.message.status?.type === 'running' && !s.message.parts.length}>
+    <span className="acongm-gpt-pending" role="status" aria-label="加载中…">
+      <span aria-hidden />
+      <span aria-hidden />
+      <span aria-hidden />
+    </span>
+  </AuiIf>
+);
 
 function UserMessage() {
   return (
@@ -164,11 +146,9 @@ function AssistantMessage() {
           components={{
             Text: AssistantMarkdown,
             Reasoning: ReasoningPart,
+            Empty: PendingAnswer,
           }}
         />
-        <AuiIf condition={(s) => !hasReasoningPart(s.message.parts)}>
-          <ReasoningFallback />
-        </AuiIf>
         <AssistantErrorBanner />
       </div>
       <div className="acongm-gpt-actions-slot">
@@ -289,7 +269,7 @@ function EmptyState({
 
 function ThreadScrollToBottom() {
   return (
-    <ThreadPrimitive.ScrollToBottom className="acongm-gpt-scroll-bottom">
+    <ThreadPrimitive.ScrollToBottom className="acongm-gpt-scroll-bottom" aria-label="滚动到底部">
       <ChevronDown size={18} aria-hidden />
     </ThreadPrimitive.ScrollToBottom>
   );
@@ -322,45 +302,6 @@ function ConversationFooter({
   );
 }
 
-type ScrollAnchor = {
-  kind: 'viewport' | 'document';
-  value: number;
-};
-
-function isDrawerViewport(viewport: HTMLElement | null): boolean {
-  return Boolean(viewport?.closest('.acongm-chat-rd'));
-}
-
-function captureScrollAnchor(viewport: HTMLDivElement | null): ScrollAnchor | null {
-  if (isDrawerViewport(viewport) && viewport) {
-    return {
-      kind: 'viewport',
-      value: viewport.scrollHeight - viewport.scrollTop,
-    };
-  }
-  const doc = document.scrollingElement;
-  if (!doc) return null;
-  return { kind: 'document', value: doc.scrollHeight - doc.scrollTop };
-}
-
-function restoreScrollAnchor(viewport: HTMLDivElement | null, anchor: ScrollAnchor) {
-  if (anchor.kind === 'viewport' && viewport) {
-    viewport.scrollTop = viewport.scrollHeight - anchor.value;
-    return;
-  }
-  const doc = document.scrollingElement;
-  if (doc) {
-    doc.scrollTop = doc.scrollHeight - anchor.value;
-  }
-}
-
-function scrollDocumentToLatest() {
-  const doc = document.scrollingElement;
-  if (doc) {
-    doc.scrollTop = doc.scrollHeight;
-  }
-}
-
 function LazyHistoryViewport({
   hasOlderMessages,
   loadingOlder,
@@ -376,55 +317,14 @@ function LazyHistoryViewport({
   composerDisabled: boolean;
   disclaimer: string;
 }) {
-  const viewportRef = useRef<HTMLDivElement>(null);
-  const scrollAnchorRef = useRef<ScrollAnchor | null>(null);
-  const didAlignLatestRef = useRef(false);
-  const loadingOlderRef = useRef(loadingOlder);
-  loadingOlderRef.current = loadingOlder;
-
-  const requestOlder = useCallback(() => {
-    if (!hasOlderMessages || loadingOlderRef.current || !onLoadOlderMessages) {
-      return;
-    }
-    scrollAnchorRef.current = captureScrollAnchor(viewportRef.current);
-    onLoadOlderMessages();
-  }, [hasOlderMessages, onLoadOlderMessages]);
-
-  useEffect(() => {
-    if (loadingOlder || scrollAnchorRef.current === null) return;
-    const anchor = scrollAnchorRef.current;
-    scrollAnchorRef.current = null;
-    restoreScrollAnchor(viewportRef.current, anchor);
-  }, [loadingOlder]);
-
-  useEffect(() => {
-    const onWindowScroll = () => {
-      if ((document.scrollingElement?.scrollTop ?? window.scrollY) < 120) {
-        requestOlder();
-      }
-    };
-    window.addEventListener('scroll', onWindowScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onWindowScroll);
-  }, [requestOlder]);
-
-  useEffect(() => {
-    if (didAlignLatestRef.current) return;
-    const viewport = viewportRef.current;
-    if (!viewport || isDrawerViewport(viewport)) return;
-    if (!viewport.querySelector('.acongm-gpt-msg')) return;
-    scrollDocumentToLatest();
-    didAlignLatestRef.current = true;
-  });
-
   return (
     <>
       <ThreadPrimitive.Viewport
-        ref={viewportRef}
         className="acongm-gpt-thread__viewport"
         onScroll={(event) => {
           const viewport = event.currentTarget;
-          if (viewport.scrollTop < 120) {
-            requestOlder();
+          if (hasOlderMessages && !loadingOlder && viewport.scrollTop < 120) {
+            onLoadOlderMessages?.();
           }
         }}
       >
@@ -456,11 +356,6 @@ export type AssistantThreadProps = {
   onLoadOlderMessages?: () => void;
 };
 
-/**
- * Long-thread rest layout:
- * Root → Viewport (messages grow the page) + fixed composer sibling.
- * The document scrolls; the sidebar stays 100vh and the input stays on screen.
- */
 export function AssistantThread({
   emptyTitle = '我们从哪开始？',
   placeholder = '有什么可以帮忙的？输入 @ 引用知识…',

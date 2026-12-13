@@ -1,6 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
   ChatFullscreen,
@@ -19,12 +19,10 @@ import {
   type KnowledgeRef,
 } from '@acongm-peng/kb-catalog';
 import {
-  ChatAuthSlot,
+  ChatAccountMenu,
   useChatThreads,
-  type ChatAuthIdentity,
-  type EnsureGuestAuth,
 } from '@acongm-peng/chat-ui/integration';
-import { type AuthSessionStatus } from '@acongm-peng/auth-client';
+import { useSession } from '@acongm-peng/auth-client';
 import { useArticleIndex } from '@/lib/use-article-index';
 import { ChatSettingsSlot } from '@/components/chat-settings-slot';
 
@@ -38,7 +36,6 @@ export type ChatWorkspaceAppProps = {
   emptyTitle: string;
   portalBase: string;
   chat: {
-    enableThinking: boolean;
     historyMode: 'short' | 'long';
     callSourcePrefix: string;
   };
@@ -59,8 +56,7 @@ function buildDocContext(
     // Do not send empty content — API rejects Length(1) on "".
     content: undefined,
     summariesUrl,
-    enableThinking: chat.enableThinking,
-    maxTokens: 4096,
+    defaultModel: 'deepseek-flash',
     historyMode: chat.historyMode,
     defaultScope: base.scope,
     callSourcePrefix: chat.callSourcePrefix,
@@ -143,10 +139,9 @@ function WorkspaceInner({
 }: ChatWorkspaceAppProps) {
   const searchParams = useSearchParams();
   const router = useRouter();
-  const [authIdentity, setAuthIdentity] = useState<ChatAuthIdentity | null>(null);
-  const [authStatus, setAuthStatus] = useState<AuthSessionStatus>('unauthenticated');
+  const auth = useSession();
+  const { accessToken, userId, status: authStatus, ensureGuestAuth } = auth;
   const [authBootstrapTimedOut, setAuthBootstrapTimedOut] = useState(false);
-  const ensureGuestAuthRef = useRef<EnsureGuestAuth | null>(null);
   useEffect(() => {
     if (authStatus !== 'restoring') {
       setAuthBootstrapTimedOut(false);
@@ -159,15 +154,11 @@ function WorkspaceInner({
   }, [authStatus]);
 
   const prepareAuth = useCallback(async () => {
-    const warm = authIdentity;
-    if (warm) {
-      return {
-        userId: warm.userId,
-        accessToken: warm.accessToken,
-      };
-    }
-    return (await ensureGuestAuthRef.current?.()) ?? null;
-  }, [authIdentity]);
+    const session = await ensureGuestAuth();
+    if (!session?.user.id || !session.access_token) return null;
+    return { userId: session.user.id, accessToken: session.access_token };
+  }, [ensureGuestAuth]);
+
   const [runtimeKey, setRuntimeKey] = useState(() =>
     initialThreadId ? `chat:${initialThreadId}` : `draft-${Date.now()}`,
   );
@@ -186,8 +177,8 @@ function WorkspaceInner({
   const [chips, setChips] = useState<KnowledgeRef[]>(initialChips);
 
   const threads = useChatThreads({
-    accessToken: authIdentity?.accessToken,
-    identityKey: authIdentity?.userId,
+    accessToken,
+    identityKey: userId,
     initialThreadId,
     prepareAuth,
   });
@@ -235,7 +226,7 @@ function WorkspaceInner({
     (): DocChatContext => ({
       ...buildDocContext(chips, summariesUrl, chat, threads.activeThreadId),
       runtimeKey,
-      accessToken: authIdentity?.accessToken ?? null,
+      accessToken,
       ensureChat,
       onChatPersisted: (chatId) => {
         threads.touchThread(chatId);
@@ -248,7 +239,7 @@ function WorkspaceInner({
       threads.activeThreadId,
       threads.touchThread,
       runtimeKey,
-      authIdentity?.accessToken,
+      accessToken,
       ensureChat,
     ],
   );
@@ -305,7 +296,6 @@ function WorkspaceInner({
   };
 
   const handleSignedOut = useCallback(() => {
-    setAuthIdentity(null);
     threads.clearActive();
     setRuntimeKey(`draft-${Date.now()}`);
     navigateWithChips('/', chips);
@@ -327,16 +317,7 @@ function WorkspaceInner({
           hasMore={threads.hasMore}
           error={threads.sidebarError}
           settingsSlot={<ChatSettingsSlot />}
-          authSlot={
-            <ChatAuthSlot
-              onIdentityChange={setAuthIdentity}
-              onStatusChange={setAuthStatus}
-              onSignedOut={handleSignedOut}
-              onEnsureGuestAuth={(ensure) => {
-                ensureGuestAuthRef.current = ensure;
-              }}
-            />
-          }
+          authSlot={<ChatAccountMenu auth={auth} onSignedOut={handleSignedOut} />}
           onNewThread={handleNewThread}
           onSelectThread={(id) => {
             void handleSelectThread(id);

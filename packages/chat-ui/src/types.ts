@@ -1,3 +1,5 @@
+import type { ChatModelId } from '@acongm-peng/kb-types';
+
 export type DocChatContext = {
   /** summaries / API 使用的文档路径键，如 /react/react16.md */
   pagePath: string;
@@ -10,7 +12,9 @@ export type DocChatContext = {
   streamUrl?: string;
   /** 覆盖 summaries JSON 地址 */
   summariesUrl?: string;
-  /** 默认 false：避免 DeepSeek Flash 默认思考占满输出预算导致无可见回复 */
+  /** 指定会话初始模型，省略时不显示模型选择器。 */
+  defaultModel?: ChatModelId;
+  /** 未选择模型时使用的思考开关。 */
   enableThinking?: boolean;
   /** 1–8192，透传模型请求 */
   maxTokens?: number;

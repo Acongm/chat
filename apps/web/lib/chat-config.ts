@@ -21,7 +21,6 @@ export type ChatSiteConfig = {
   };
   isolation: ChatIsolationConfig;
   chat: {
-    enableThinking: boolean;
     historyMode: 'short' | 'long';
     callSourcePrefix: string;
   };
@@ -44,7 +43,6 @@ const DEFAULT_CONFIG: ChatSiteConfig = {
     allowedModules: [],
   },
   chat: {
-    enableThinking: true,
     historyMode: 'long',
     callSourcePrefix: 'chat-site',
   },

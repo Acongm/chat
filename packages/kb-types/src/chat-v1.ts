@@ -29,7 +29,11 @@ export type ChatV1Context = {
   contentHash?: string;
 };
 
+/** 仅用于本轮的 DeepSeek 模型标识。 */
+export type ChatModelId = 'deepseek-flash' | 'deepseek-v4-pro';
+
 export type ChatV1Request = {
+  model?: ChatModelId;
   messages?: ChatV1Message[];
   prompt?: string;
   context: ChatV1Context;

@@ -42,6 +42,68 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     await expect(page.getByText('hello quality gate').first()).toBeVisible();
   });
 
+  test('switches Flash and Pro within the same draft and conversation', async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await installQualityGateMocks(page);
+    await page.goto('/');
+    const input = await readyComposer(page);
+    const select = page.getByRole('combobox', { name: 'DeepSeek 模型' });
+    await expect(select).toHaveValue('deepseek-flash');
+    const models = ['deepseek-flash', 'deepseek-v4-pro', 'deepseek-flash'];
+    let threadUrl: string | undefined;
+    for (const [index, model] of models.entries()) {
+      const prompt = 'Question ' + index;
+      await input.fill(prompt);
+      await select.selectOption(model);
+      await expect(input).toHaveValue(prompt);
+      const sending = page.waitForRequest('**/messages/stream');
+      await page.getByTitle('发送').click();
+      const sent = await sending;
+      threadUrl ??= sent.url();
+      expect(sent.url()).toBe(threadUrl);
+      expect(sent.postDataJSON()).toMatchObject({ model, content: prompt });
+      const replies = page.locator('.acongm-gpt-msg.is-assistant');
+      await expect(replies).toHaveCount(index + 1);
+      await expect(replies.last()).toContainText(index ? RELOADED_ASSISTANT_REPLY : FIRST_ASSISTANT_REPLY);
+      await expect(select).toBeEnabled();
+      await expect(select).toHaveValue(model);
+      await expect(replies.last().getByText('思考中…')).toHaveCount(0);
+      const panel = replies.last().getByRole('button', { name: '思考过程' });
+      if (model === 'deepseek-v4-pro') {
+        await expect(panel).toHaveAttribute('aria-expanded', 'false');
+        await panel.click();
+        await expect(replies.last()).toContainText('正在分析用户问题…');
+      } else {
+        await expect(panel).toHaveCount(0);
+      }
+    }
+    const footer = await page.locator('.acongm-gpt-thread__footer').boundingBox();
+    const bar = await page.getByRole('navigation', { name: '面板切换' }).boundingBox();
+    expect(footer && bar && footer.y >= 0 && footer.y + footer.height <= bar.y + 1).toBe(true);
+    await select.selectOption('deepseek-v4-pro');
+    await page.getByRole('button', { name: '会话', exact: true }).click();
+    await page.getByRole('button', { name: '新对话' }).click();
+    await expect(select).toHaveValue('deepseek-flash');
+  });
+
+  test('module page sends the selected model and renders its reasoning', async ({ page }) => {
+    await installQualityGateMocks(page);
+    await page.goto('/c/JavaScript');
+    const model = page.getByRole('combobox', { name: 'DeepSeek 模型' });
+    await expect(model).toHaveValue('deepseek-flash');
+    await model.selectOption('deepseek-v4-pro');
+    const sending = page.waitForRequest('**/messages/stream');
+    await sendPrompt(page, '分析当前模块');
+    const payload = (await sending).postDataJSON();
+    expect(payload).toMatchObject({
+      model: 'deepseek-v4-pro',
+      context: { moduleKey: 'JavaScript', pagePath: '/JavaScript/README.md' },
+    });
+    await expect(page.getByText(FIRST_ASSISTANT_REPLY)).toBeVisible();
+    await page.getByRole('button', { name: '思考过程' }).click();
+    await expect(page.getByText('正在分析用户问题…')).toBeVisible();
+  });
+
   test('partial text without a done event remains a failed run', async ({ page }) => {
     await installQualityGateMocks(page, { truncated: true });
     await page.goto('/');
@@ -56,7 +118,12 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     await sendPrompt(page, 'please cancel this stream');
 
     await expect(page.getByTitle('停止')).toBeVisible({ timeout: 10_000 });
+    const model = page.getByRole('combobox', { name: 'DeepSeek 模型' });
+    await expect(model).toBeDisabled();
+    await expect(page.locator('.acongm-gpt-pending')).toBeVisible();
     await page.getByTitle('停止').click();
+    await expect(model).toBeEnabled();
+    await expect(page.locator('.acongm-gpt-pending')).toHaveCount(0);
     await expect(page.getByTitle('发送')).toBeVisible({ timeout: 10_000 });
     await expect(page.getByText(FIRST_ASSISTANT_REPLY)).toHaveCount(0);
   });

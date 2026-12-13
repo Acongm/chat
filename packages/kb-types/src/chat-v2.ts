@@ -1,4 +1,4 @@
-import type { ChatV1Context, ChatV1Source } from './chat-v1';
+import type { ChatModelId, ChatV1Context, ChatV1Source } from './chat-v1';
 
 export type ChatV2Part =
   | { type: 'text'; text: string }
@@ -53,6 +53,8 @@ export type CreateChatV2Request = {
 export type UpdateChatV2Request = Partial<CreateChatV2Request>;
 
 export type CreateChatV2MessageRequest = {
+  /** 本轮模型，未指定时使用服务端配置。 */
+  model?: ChatModelId;
   content: string;
   clientMessageId?: string;
   parentMessageId?: string;

@@ -36,8 +36,8 @@ export function ChatAuthSlot({
   onEnsureGuestAuth,
   menuFooter,
 }: ChatAuthSlotProps) {
-  const { status, error, retry, accessToken, userId, isAnonymous, ensureGuestAuth } =
-    useSession();
+  const auth = useSession();
+  const { status, accessToken, userId, isAnonymous, ensureGuestAuth } = auth;
   const onIdentityRef = useRef(onIdentityChange);
   const onStatusRef = useRef(onStatusChange);
   const onEnsureRef = useRef(onEnsureGuestAuth);
@@ -76,6 +76,16 @@ export function ChatAuthSlot({
     });
   }, [accessToken, userId, isAnonymous]);
 
+  return <ChatAccountMenu auth={auth} menuFooter={menuFooter} onSignedOut={onSignedOut} />;
+}
+
+export const ChatAccountMenu = ({
+  auth: { status, error, retry },
+  menuFooter,
+  onSignedOut,
+}: Pick<ChatAuthSlotProps, 'menuFooter' | 'onSignedOut'> & {
+  auth: Pick<ReturnType<typeof useSession>, 'status' | 'error' | 'retry'>;
+}) => {
   if (status === 'error') {
     return (
       <div className="acongm-chat-auth-error">
@@ -95,4 +105,4 @@ export function ChatAuthSlot({
       onSignedOut={onSignedOut}
     />
   );
-}
+};

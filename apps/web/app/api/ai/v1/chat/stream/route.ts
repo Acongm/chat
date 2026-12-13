@@ -44,6 +44,7 @@ export async function POST(request: NextRequest) {
       headers,
       body,
       cache: 'no-store',
+      signal: request.signal,
     });
   } catch (error) {
     const message =

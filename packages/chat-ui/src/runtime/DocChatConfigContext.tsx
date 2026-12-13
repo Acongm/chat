@@ -1,29 +1,12 @@
 'use client';
 
-import { createContext, useContext, type ReactNode } from 'react';
+import { createContext, useContext } from 'react';
+import type { ChatModelId } from '@acongm-peng/kb-types';
 
-export type DocChatConfigContextValue = {
-  enableThinking: boolean;
-};
+const DocChatConfigContext = createContext<{
+  model: ChatModelId;
+  onModelChange: (model: ChatModelId) => void;
+} | null>(null);
 
-const DocChatConfigContext = createContext<DocChatConfigContextValue>({
-  enableThinking: true,
-});
-
-export function DocChatConfigProvider({
-  enableThinking = true,
-  children,
-}: {
-  enableThinking?: boolean;
-  children: ReactNode;
-}) {
-  return (
-    <DocChatConfigContext.Provider value={{ enableThinking }}>
-      {children}
-    </DocChatConfigContext.Provider>
-  );
-}
-
-export function useDocChatConfig(): DocChatConfigContextValue {
-  return useContext(DocChatConfigContext);
-}
+export const DocChatConfigProvider = DocChatConfigContext.Provider;
+export const useDocChatConfig = () => useContext(DocChatConfigContext);

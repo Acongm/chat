@@ -4,6 +4,7 @@ export type {
   ChatHistoryMode,
   ChatV1Message,
   ChatV1Context,
+  ChatModelId,
   ChatV1Request,
   ChatV1Source,
   ChatV1JsonResponse,
