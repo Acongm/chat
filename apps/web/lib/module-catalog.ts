@@ -5,7 +5,7 @@ import {
   listCatalogModules as catalogList,
   type DocModulesRegistry,
   type ModuleEntry,
-} from '@acongm/kb-catalog';
+} from '@acongm-peng/kb-catalog';
 import { loadChatConfig } from './chat-config';
 
 export type { ModuleEntry };

@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 const UPSTREAM =
   process.env.AUTH_SESSION_URL?.trim() ||
-  'https://api.acongm.com/api/auth/session';
+  (process.env.VERCEL_ENV === 'production' ? 'https://api.acongm.com/api/auth/session' : '');
 
 export async function GET(request: NextRequest) {
   const headers = new Headers();
@@ -12,7 +12,9 @@ export async function GET(request: NextRequest) {
   }
 
   try {
+    if (!UPSTREAM) return new NextResponse(null, { status: 503 });
     const upstream = await fetch(UPSTREAM, {
+      signal: request.signal,
       cache: 'no-store',
       headers,
     });

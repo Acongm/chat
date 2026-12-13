@@ -8,7 +8,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import type { KnowledgeRef } from '@acongm/kb-catalog';
+import type { KnowledgeRef } from '@acongm-peng/kb-catalog';
 
 export type KnowledgePickerSource = 'at' | 'plus';
 

@@ -197,9 +197,9 @@
 }
 
 .acongm-auth-menu__panel {
-  position: absolute;
-  right: 0;
-  bottom: calc(100% + 0.35rem);
+  max-width: min(24rem, var(--available-width));
+  max-height: var(--available-height);
+  overflow-y: auto;
   z-index: 1300;
   min-width: 12rem;
   padding: 0.35rem;

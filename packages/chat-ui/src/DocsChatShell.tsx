@@ -1,8 +1,8 @@
 'use client';
 
 import { useEffect } from 'react';
-import type { KnowledgeRef, KnowledgeSearchHit } from '@acongm/kb-catalog';
-import type { ChatUiMessage } from '@acongm/kb-types';
+import type { KnowledgeRef, KnowledgeSearchHit } from '@acongm-peng/kb-catalog';
+import type { ChatUiMessage } from '@acongm-peng/kb-types';
 import { ChatDrawer, type ChatDrawerThreadProps } from './ChatDrawer';
 import { ChatTrigger } from './ChatTrigger';
 import { ChatUiProvider, useChatUi } from './ChatUiProvider';

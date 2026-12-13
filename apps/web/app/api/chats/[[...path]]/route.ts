@@ -6,7 +6,7 @@ import {
 
 const UPSTREAM =
   process.env.AI_CHATS_UPSTREAM_URL?.trim() ||
-  'https://api.acongm.com/api/chats';
+  (process.env.VERCEL_ENV === 'production' ? 'https://api.acongm.com/api/chats' : '');
 
 const FORWARD_HEADERS = [
   'content-type',
@@ -35,6 +35,7 @@ function responseHeaders(upstream: Headers, requestId: string): Headers {
 }
 
 async function proxy(request: NextRequest, pathSegments?: string[]) {
+  if (!UPSTREAM) return new NextResponse(null, { status: 503 });
   const target = buildUpstream(pathSegments, request.nextUrl.search);
   const headers = new Headers();
   for (const name of FORWARD_HEADERS) {
@@ -45,6 +46,7 @@ async function proxy(request: NextRequest, pathSegments?: string[]) {
 
   const init: RequestInit = {
     method: request.method,
+    signal: request.signal,
     headers,
   };
 

@@ -9,7 +9,7 @@ import {
   type ReactElement,
   type ReactNode,
 } from 'react';
-import type { KnowledgeRef } from '@acongm/kb-catalog';
+import type { KnowledgeRef } from '@acongm-peng/kb-catalog';
 import { KnowledgeUiProvider } from '../knowledge/KnowledgeUiContext';
 import { ChatEmptyState } from './ChatEmptyState';
 import {

@@ -1,6 +1,6 @@
 'use client';
 
-import { getAuthBaseUrl } from '@acongm/auth-client';
+import { getAuthBaseUrl } from '@acongm-peng/auth-client';
 import { ChatAgentSettings } from '@/components/chat-agent-settings';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
 

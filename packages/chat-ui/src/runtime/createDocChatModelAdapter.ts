@@ -9,8 +9,8 @@ import {
   splitThinkDelta,
   streamChatMessageV2,
   streamChatV1,
-} from '@acongm/agent-session-sdk';
-import type { ChatUiMessage, ChatV1Context } from '@acongm/kb-types';
+} from '@acongm-peng/agent-session-sdk';
+import type { ChatUiMessage, ChatV1Context } from '@acongm-peng/kb-types';
 import type { DocChatContext } from '../types';
 
 function textFromMessage(message: ThreadMessage | undefined): string {
@@ -33,14 +33,9 @@ function toUiMessages(messages: readonly ThreadMessage[]): ChatUiMessage[] {
     }));
 }
 
-function yieldParts(
-  thinking: string,
-  text: string,
-  enableThinking: boolean,
-) {
-  const content: Array<
-    { type: 'reasoning'; text: string } | { type: 'text'; text: string }
-  > = [];
+function yieldParts(thinking: string, text: string, enableThinking: boolean) {
+  const content: Array<{ type: 'reasoning'; text: string } | { type: 'text'; text: string }> =
+    [];
 
   if (enableThinking || thinking) {
     content.push({ type: 'reasoning', text: thinking });
@@ -92,8 +87,14 @@ function parentOfCurrentUser(
   messages: readonly ThreadMessage[],
   userIndex: number,
 ): string | undefined {
-  if (userIndex <= 0) return undefined;
-  return messages[userIndex - 1]?.id || undefined;
+  // Local cards and interrupted answers have no durable message reference.
+  for (let i = userIndex - 1; i >= 0; i--) {
+    const previous = messages[i];
+    if (previous.metadata?.custom?.isSummary || previous.status?.type === 'incomplete')
+      continue;
+    return previous.id;
+  }
+  return undefined;
 }
 
 function createRunId(): string {
@@ -109,15 +110,9 @@ function createRunId(): string {
  * - portal 等无 durable chat 场景继续走 ChatV1 short stream；
  * - 不从 Chat v2 静默回退到 legacy `/api/chat/threads`。
  */
-export function createDocChatModelAdapter(
-  getContext: () => DocChatContext,
-): ChatModelAdapter {
+export function createDocChatModelAdapter(getContext: () => DocChatContext): ChatModelAdapter {
   return {
-    async *run({
-      messages,
-      abortSignal,
-      unstable_assistantMessageId,
-    }) {
+    async *run({ messages, abortSignal, unstable_assistantMessageId }) {
       const ctx = getContext();
       const {
         pagePath,
@@ -145,12 +140,8 @@ export function createDocChatModelAdapter(
 
       const tagOptions = deriveTagOptions(question);
       const apiQuestion = tagOptions.promptForApi || question;
-      const enableWebSearch = true;
-      const callSource = resolveCallSource(
-        tagOptions.scope,
-        enableWebSearch,
-        callSourcePrefix,
-      );
+      const enableWebSearch = tagOptions.enableWebSearch;
+      const callSource = resolveCallSource(tagOptions.scope, enableWebSearch, callSourcePrefix);
 
       const requestContext = buildRequestContext(
         tagOptions.scope,
@@ -162,12 +153,14 @@ export function createDocChatModelAdapter(
       );
 
       let chatId = ctx.chatId?.trim() || '';
+      let token = accessToken;
       if (!chatId && ensureChat) {
-        chatId = (
-          await ensureChat({
-            title: apiQuestion.replace(/\s+/g, ' ').trim().slice(0, 80) || undefined,
-          })
-        ).trim();
+        const session = await ensureChat({
+          title: apiQuestion.replace(/\s+/g, ' ').trim().slice(0, 80),
+        });
+        chatId = typeof session === 'string' ? session : session.chatId;
+        if (typeof session !== 'string') token = session.accessToken;
+        abortSignal.throwIfAborted();
       }
 
       const events = chatId
@@ -186,7 +179,7 @@ export function createDocChatModelAdapter(
             },
             {
               signal: abortSignal,
-              accessToken: accessToken ?? undefined,
+              accessToken: token ?? undefined,
               baseUrl: chatsBaseUrl,
             },
           )
@@ -210,7 +203,15 @@ export function createDocChatModelAdapter(
         yield yieldParts('', '', enableThinking);
       }
 
+      let complete = false;
       for await (const event of events) {
+        if (event.type === 'done') {
+          if ('status' in event && event.status !== undefined && event.status !== 'complete') {
+            throw new Error('回答失败');
+          }
+          complete = true;
+          break;
+        }
         if (event.type === 'thinking') {
           thinking += event.content || '';
           yield yieldParts(thinking, text, enableThinking);
@@ -231,6 +232,8 @@ export function createDocChatModelAdapter(
         }
       }
 
+      abortSignal.throwIfAborted();
+      if (chatId && !complete) throw new Error('回答失败');
       const leftover = flushThinkSplit(thinkState);
       thinking += leftover.thinking;
       text += leftover.text;

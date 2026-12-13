@@ -1,4 +1,4 @@
-import type { ChatUiMessage } from '@acongm/kb-types';
+import type { ChatUiMessage } from '@acongm-peng/kb-types';
 
 const CLIENT_ID_KEY = 'acongm_client_id';
 

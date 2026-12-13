@@ -10,20 +10,21 @@ import {
   ThreadSidebar,
   useKnowledgeUi,
   type DocChatContext,
-} from '@acongm/chat-ui';
+} from '@acongm-peng/chat-ui';
 import {
   resolveChatV1Context,
   resolveKnowledgeFromUrl,
   searchKnowledgeCatalog,
   type DocModulesRegistry,
   type KnowledgeRef,
-} from '@acongm/kb-catalog';
-import { ChatAuthSlot, useChatThreads, type ChatAuthIdentity, type EnsureGuestAuth } from '@acongm/chat-ui/integration';
+} from '@acongm-peng/kb-catalog';
 import {
-  createBrowserClient,
-  ensureAnonymousSession,
-  type AuthSessionStatus,
-} from '@acongm/auth-client';
+  ChatAuthSlot,
+  useChatThreads,
+  type ChatAuthIdentity,
+  type EnsureGuestAuth,
+} from '@acongm-peng/chat-ui/integration';
+import { type AuthSessionStatus } from '@acongm-peng/auth-client';
 import { useArticleIndex } from '@/lib/use-article-index';
 import { ChatSettingsSlot } from '@/components/chat-settings-slot';
 
@@ -51,10 +52,7 @@ function buildDocContext(
   summariesUrl: string,
   chat: ChatWorkspaceAppProps['chat'],
   chatId?: string | null,
-): Omit<
-  DocChatContext,
-  'runtimeKey' | 'ensureChat' | 'accessToken' | 'onChatPersisted'
-> {
+): Omit<DocChatContext, 'runtimeKey' | 'ensureChat' | 'accessToken' | 'onChatPersisted'> {
   const base = resolveChatV1Context(refs);
   return {
     ...base,
@@ -149,14 +147,6 @@ function WorkspaceInner({
   const [authStatus, setAuthStatus] = useState<AuthSessionStatus>('unauthenticated');
   const [authBootstrapTimedOut, setAuthBootstrapTimedOut] = useState(false);
   const ensureGuestAuthRef = useRef<EnsureGuestAuth | null>(null);
-  const warmIdentityRef = useRef<ChatAuthIdentity | null>(null);
-
-  useEffect(() => {
-    if (authIdentity) {
-      warmIdentityRef.current = authIdentity;
-    }
-  }, [authIdentity]);
-
   useEffect(() => {
     if (authStatus !== 'restoring') {
       setAuthBootstrapTimedOut(false);
@@ -164,43 +154,22 @@ function WorkspaceInner({
     }
     const timer = window.setTimeout(() => {
       setAuthBootstrapTimedOut(true);
-      void ensureGuestAuthRef.current?.();
     }, AUTH_BOOTSTRAP_TIMEOUT_MS);
     return () => window.clearTimeout(timer);
   }, [authStatus]);
 
   const prepareAuth = useCallback(async () => {
-    const warm = authIdentity ?? warmIdentityRef.current;
+    const warm = authIdentity;
     if (warm) {
       return {
         userId: warm.userId,
         accessToken: warm.accessToken,
       };
     }
-    const fromSlot = await ensureGuestAuthRef.current?.();
-    if (fromSlot) {
-      return { userId: fromSlot.userId, accessToken: fromSlot.accessToken };
-    }
-    let session;
-    try {
-      session = await ensureAnonymousSession(createBrowserClient());
-    } catch {
-      return null;
-    }
-    if (!session?.user?.id || !session.access_token) return null;
-    const identity: ChatAuthIdentity = {
-      userId: session.user.id,
-      accessToken: session.access_token,
-      anonymous: Boolean(session.user.is_anonymous),
-    };
-    setAuthIdentity(identity);
-    return { userId: identity.userId, accessToken: identity.accessToken };
+    return (await ensureGuestAuthRef.current?.()) ?? null;
   }, [authIdentity]);
-  const [runtimeKey, setRuntimeKey] = useState(
-    () =>
-      initialThreadId
-        ? `chat:${initialThreadId}`
-        : `draft-${Date.now()}`,
+  const [runtimeKey, setRuntimeKey] = useState(() =>
+    initialThreadId ? `chat:${initialThreadId}` : `draft-${Date.now()}`,
   );
 
   const initialChips = useMemo(
@@ -223,10 +192,6 @@ function WorkspaceInner({
     prepareAuth,
   });
 
-  useEffect(() => {
-    void prepareAuth();
-  }, [prepareAuth]);
-
   const navigateWithChips = useCallback(
     (path: string, nextChips: KnowledgeRef[]) => {
       const qs = chipsQuery(nextChips);
@@ -238,9 +203,7 @@ function WorkspaceInner({
   const syncUrl = useCallback(
     (next: KnowledgeRef[]) => {
       setChips(next);
-      const path = threads.activeThreadId
-        ? `/t/${threads.activeThreadId}`
-        : '/';
+      const path = threads.activeThreadId ? `/t/${threads.activeThreadId}` : '/';
       navigateWithChips(path, next);
     },
     [navigateWithChips, threads.activeThreadId],
@@ -250,10 +213,9 @@ function WorkspaceInner({
     async (input?: { title?: string }) => {
       if (threads.activeThreadId) return threads.activeThreadId;
       const primary =
-        chips.find((c) => c.level === 'article') ??
-        chips.find((c) => c.moduleKey);
+        chips.find((c) => c.level === 'article') ?? chips.find((c) => c.moduleKey);
       const title = input?.title?.trim().slice(0, 80) || undefined;
-      const chat = await threads.createThread({
+      const { chat, accessToken } = await threads.createThread({
         title,
         moduleKey: primary?.moduleKey,
         pagePath:
@@ -264,7 +226,7 @@ function WorkspaceInner({
       // Soft URL update — avoid Next remount mid-stream (runtimeKey stays stable).
       const nextPath = `/t/${chat.id}${chipsQuery(chips)}`;
       window.history.replaceState(window.history.state, '', nextPath);
-      return chat.id;
+      return { chatId: chat.id, accessToken };
     },
     [chips, threads.activeThreadId, threads.createThread],
   );
@@ -291,7 +253,10 @@ function WorkspaceInner({
     ],
   );
 
-  const composerDisabled = authStatus === 'error';
+  const composerDisabled =
+    authStatus === 'error' ||
+    (Boolean(threads.activeThreadId) &&
+      (threads.seedStatus === 'loading' || (!threads.seedMessages && !!threads.historyError)));
 
   const composerPlaceholder = useMemo(() => {
     if (authStatus === 'restoring' && !authBootstrapTimedOut) {
@@ -340,7 +305,6 @@ function WorkspaceInner({
   };
 
   const handleSignedOut = useCallback(() => {
-    warmIdentityRef.current = null;
     setAuthIdentity(null);
     threads.clearActive();
     setRuntimeKey(`draft-${Date.now()}`);
@@ -408,11 +372,7 @@ function WorkspaceInner({
         />
       }
       overlay={
-        <MentionOverlay
-          registry={registry}
-          isolation={isolation}
-          summariesUrl={summariesUrl}
-        />
+        <MentionOverlay registry={registry} isolation={isolation} summariesUrl={summariesUrl} />
       }
     />
   );

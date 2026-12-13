@@ -1,7 +1,7 @@
 import type {
   ChatV2Message,
   ChatV2Record,
-} from '@acongm/kb-types';
+} from '@acongm-peng/kb-types';
 
 export type RawChatV2Record = {
   id: string;

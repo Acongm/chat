@@ -14,6 +14,7 @@ export default defineConfig({
   reporter: process.env.CI ? [['github'], ['html', { open: 'never' }]] : 'list',
   use: {
     baseURL: 'http://127.0.0.1:3200',
+    channel: process.env.PLAYWRIGHT_CHANNEL,
     trace: 'on-first-retry',
   },
   projects: [
@@ -28,6 +29,7 @@ export default defineConfig({
     reuseExistingServer: !process.env.CI,
     timeout: 120_000,
     env: {
+      NEXT_PUBLIC_AUTH_LOCAL: '1',
       NEXT_PUBLIC_SITE_URL: 'http://127.0.0.1:3200',
       NEXT_PUBLIC_SUPABASE_URL: MOCK_SUPABASE_URL,
       NEXT_PUBLIC_SUPABASE_ANON_KEY: MOCK_ANON_KEY,

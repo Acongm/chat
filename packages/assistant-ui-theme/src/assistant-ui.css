@@ -1,6 +1,6 @@
 /**
  * Map Codex / acongm tokens onto assistant-ui CSS variables.
- * Host apps import: `@acongm/assistant-ui-theme/assistant-ui.css`
+ * Host apps import: `@acongm-peng/assistant-ui-theme/assistant-ui.css`
  */
 @import './tokens.css';
 

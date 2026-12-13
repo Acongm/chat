@@ -1,16 +1,16 @@
-export type AcongmTheme = 'light' | 'dark' | 'system';
+export type AcongmTheme = "light" | "dark" | "system";
 
-export const ACONGM_THEME_STORAGE_KEY = 'acongm-theme';
-export const ACONGM_THEME_COOKIE = 'acongm-theme';
+export const ACONGM_THEME_STORAGE_KEY = "acongm-theme";
+export const ACONGM_THEME_COOKIE = "acongm-theme";
 
 export function isAcongmTheme(value: string | null | undefined): value is AcongmTheme {
-  return value === 'light' || value === 'dark' || value === 'system';
+  return value === "light" || value === "dark" || value === "system";
 }
 
 function readCookieTheme(): AcongmTheme | null {
-  if (typeof document === 'undefined') return null;
+  if (typeof document === "undefined") return null;
   const match = document.cookie
-    .split(';')
+    .split(";")
     .map((part) => part.trim())
     .find((part) => part.startsWith(`${ACONGM_THEME_COOKIE}=`));
   const value = match?.slice(ACONGM_THEME_COOKIE.length + 1);
@@ -18,29 +18,31 @@ function readCookieTheme(): AcongmTheme | null {
 }
 
 export function readTheme(): AcongmTheme {
-  if (typeof window === 'undefined') return 'system';
+  if (typeof window === "undefined") return "system";
   try {
+    const preferred = readCookieTheme();
+    if (preferred) return preferred;
     const shared = window.localStorage.getItem(ACONGM_THEME_STORAGE_KEY);
     if (isAcongmTheme(shared)) return shared;
-    const nextThemes = window.localStorage.getItem('theme');
+    const nextThemes = window.localStorage.getItem("theme");
     if (isAcongmTheme(nextThemes)) return nextThemes;
   } catch {
-    // Cookie/system fallback still works when storage is unavailable.
+    // Sandboxed documents may deny access to browser storage.
   }
-  return readCookieTheme() ?? 'system';
+  return "system";
 }
 
-export function resolveTheme(theme: AcongmTheme): 'light' | 'dark' {
-  if (theme !== 'system') return theme;
-  if (typeof window === 'undefined') return 'light';
-  return window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+export function resolveTheme(theme: AcongmTheme): "light" | "dark" {
+  if (theme !== "system") return theme;
+  if (typeof window === "undefined") return "light";
+  return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
 }
 
-export function applyTheme(theme: AcongmTheme): 'light' | 'dark' {
+export function applyTheme(theme: AcongmTheme): "light" | "dark" {
   const resolved = resolveTheme(theme);
-  if (typeof document === 'undefined') return resolved;
+  if (typeof document === "undefined") return resolved;
   const root = document.documentElement;
-  root.classList.remove('light', 'dark');
+  root.classList.remove("light", "dark");
   root.classList.add(resolved);
   root.dataset.theme = resolved;
   root.style.colorScheme = resolved;
@@ -48,38 +50,57 @@ export function applyTheme(theme: AcongmTheme): 'light' | 'dark' {
 }
 
 function cookieDomain(): string {
-  if (typeof window === 'undefined') return '';
+  if (typeof window === "undefined") return "";
   const host = window.location.hostname;
-  return host === 'acongm.com' || host.endsWith('.acongm.com')
-    ? '; Domain=.acongm.com'
-    : '';
+  return host === "acongm.com" || host.endsWith(".acongm.com")
+    ? "; Domain=.acongm.com"
+    : "";
 }
 
 export function persistTheme(theme: AcongmTheme): void {
-  if (typeof window === 'undefined') return;
+  if (typeof window === "undefined") return;
   try {
     window.localStorage.setItem(ACONGM_THEME_STORAGE_KEY, theme);
-    window.localStorage.setItem('theme', theme);
+    // Fumadocs/next-themes uses `theme` by default. Writing both keys keeps
+    // portal/chat/auth in sync without coupling the other apps to next-themes.
+    window.localStorage.setItem("theme", theme);
   } catch {
-    // Ignore storage failures; cookie remains the cross-subdomain source.
+    // Ignore storage failures; cookie is the cross-subdomain source of truth.
   }
   document.cookie = `${ACONGM_THEME_COOKIE}=${theme}; Path=/; Max-Age=31536000; SameSite=Lax${cookieDomain()}`;
 }
 
-export function setTheme(theme: AcongmTheme): 'light' | 'dark' {
+export function setTheme(theme: AcongmTheme): "light" | "dark" {
   persistTheme(theme);
   return applyTheme(theme);
 }
 
 export function watchSystemTheme(theme: AcongmTheme, onChange: () => void): () => void {
-  if (typeof window === 'undefined' || theme !== 'system') return () => undefined;
-  const query = window.matchMedia('(prefers-color-scheme: dark)');
+  if (typeof window === "undefined" || theme !== "system") return () => undefined;
+  const query = window.matchMedia("(prefers-color-scheme: dark)");
   const listener = () => {
-    applyTheme('system');
+    applyTheme("system");
     onChange();
   };
-  query.addEventListener('change', listener);
-  return () => query.removeEventListener('change', listener);
+  query.addEventListener("change", listener);
+  return () => query.removeEventListener("change", listener);
 }
 
-export const ACONGM_THEME_BOOT_SCRIPT = `(function(){try{var k='${ACONGM_THEME_STORAGE_KEY}',c='${ACONGM_THEME_COOKIE}',r=document.documentElement,m=document.cookie.match(new RegExp('(?:^|; )'+c+'=([^;]+)')),v=localStorage.getItem(k)||localStorage.getItem('theme')||(m?decodeURIComponent(m[1]):'system');if(v!=='light'&&v!=='dark'&&v!=='system')v='system';localStorage.setItem(k,v);localStorage.setItem('theme',v);var d=v==='system'?(window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'):v;r.classList.remove('light','dark');r.classList.add(d);r.dataset.theme=d;r.style.colorScheme=d;}catch(e){}})();`;
+// Runs before hydration. A shared preference takes precedence over this origin's cache.
+export const ACONGM_THEME_BOOT_SCRIPT = `(function () {
+  var key = '${ACONGM_THEME_STORAGE_KEY}';
+  var root = document.documentElement;
+  var mode = 'system';
+  try {
+    var cookie = document.cookie.match(/(?:^|; *)${ACONGM_THEME_COOKIE}=(light|dark|system)(?:;|$)/);
+    mode = cookie ? cookie[1] : localStorage.getItem(key) || localStorage.getItem('theme');
+    if (mode !== 'light' && mode !== 'dark' && mode !== 'system') mode = 'system';
+    localStorage.setItem(key, mode);
+    localStorage.setItem('theme', mode);
+  } catch {}
+  var resolved = mode === 'system' ? (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light') : mode;
+  root.classList.remove('light', 'dark');
+  root.classList.add(resolved);
+  root.dataset.theme = resolved;
+  root.style.colorScheme = resolved;
+})();`;

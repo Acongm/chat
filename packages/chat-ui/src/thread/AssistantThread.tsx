@@ -1,21 +1,13 @@
 'use client';
 
-import {
-  useCallback,
-  useEffect,
-  useRef,
-  useState,
-  type FormEvent,
-  type KeyboardEvent,
-} from 'react';
-import { flushSync } from 'react-dom';
+import { useCallback, useEffect, useRef, useState, type FormEvent } from 'react';
 import {
   ActionBarPrimitive,
   AuiIf,
+  useAuiState,
   ComposerPrimitive,
   MessagePrimitive,
   ThreadPrimitive,
-  unstable_useComposerInput,
   useMessagePartReasoning,
   useMessagePartText,
 } from '@assistant-ui/react';
@@ -35,17 +27,13 @@ import {
 import { ContextChipBar } from '../knowledge/ContextChipBar';
 import { useKnowledgeUi } from '../knowledge/KnowledgeUiContext';
 import { useDocChatConfig } from '../runtime/DocChatConfigContext';
+import { normalizeComposerText } from '@acongm-peng/agent-session-sdk';
 import { ChatQuickTags } from './ChatQuickTags';
-import { normalizeComposerText } from './composer-text';
-import { TrimmedComposerSend } from './TrimmedComposerSend';
+
+import { assistantErrorText } from './assistant-error';
 
 function AssistantMarkdown() {
-  return (
-    <MarkdownTextPrimitive
-      remarkPlugins={[remarkGfm]}
-      className="acongm-gpt-md"
-    />
-  );
+  return <MarkdownTextPrimitive remarkPlugins={[remarkGfm]} className="acongm-gpt-md" />;
 }
 
 function UserText() {
@@ -57,13 +45,7 @@ function hasReasoningPart(parts: ReadonlyArray<{ type: string }>): boolean {
   return parts.some((part) => part.type === 'reasoning');
 }
 
-function ReasoningPanel({
-  text,
-  running,
-}: {
-  text: string;
-  running: boolean;
-}) {
+function ReasoningPanel({ text, running }: { text: string; running: boolean }) {
   const { enableThinking } = useDocChatConfig();
   const [open, setOpen] = useState(() => enableThinking || text.length > 0);
 
@@ -75,13 +57,15 @@ function ReasoningPanel({
     if (text.length > 0) setOpen(true);
   }, [text.length]);
 
-  if (!enableThinking && !text && !running) return null;
+  if (!text.trim() && !running) return null;
 
   const shown = running || open;
 
   return (
     <div
-      className={`acongm-gpt-reasoning${running ? ' is-streaming' : ''}${shown ? ' is-open' : ''}`}
+      className={`acongm-gpt-reasoning${running ? ' is-streaming' : ''}${
+        shown ? ' is-open' : ''
+      }`}
     >
       <button
         type="button"
@@ -97,12 +81,7 @@ function ReasoningPanel({
       </button>
       {shown ? (
         <div className="acongm-gpt-reasoning__body" aria-busy={running}>
-          <pre className="acongm-gpt-reasoning__text">
-            {text ||
-              (running
-                ? ''
-                : '模型未返回推理内容。若持续为空，当前模型可能未输出 reasoning / <think>。')}
-          </pre>
+          <pre className="acongm-gpt-reasoning__text">{text}</pre>
         </div>
       ) : null}
     </div>
@@ -111,16 +90,17 @@ function ReasoningPanel({
 
 function ReasoningPart() {
   const part = useMessagePartReasoning();
-  return (
-    <ReasoningPanel
-      text={part.text}
-      running={part.status?.type === 'running'}
-    />
-  );
+  return <ReasoningPanel text={part.text} running={part.status?.type === 'running'} />;
 }
 
 function ReasoningFallback() {
-  return <ReasoningPanel text="" running={false} />;
+  const { enableThinking } = useDocChatConfig();
+  if (!enableThinking) return null;
+  return (
+    <AuiIf condition={(state) => state.message.status?.type === 'running'}>
+      <ReasoningPanel text="" running={true} />
+    </AuiIf>
+  );
 }
 
 function UserMessage() {
@@ -130,10 +110,7 @@ function UserMessage() {
         <MessagePrimitive.Parts components={{ Text: UserText }} />
       </div>
       <div className="acongm-gpt-actions-slot">
-        <ActionBarPrimitive.Root
-          autohide="never"
-          className="acongm-gpt-actions is-user"
-        >
+        <ActionBarPrimitive.Root autohide="never" className="acongm-gpt-actions is-user">
           <ActionBarPrimitive.Copy asChild>
             <button type="button" className="acongm-gpt-icon-btn" title="复制">
               <AuiIf condition={(s) => s.message.isCopied}>
@@ -156,20 +133,26 @@ function UserMessage() {
 }
 
 function EditComposer() {
-  const trimBeforeSend = useTrimComposerBeforeSend();
-
   return (
-    <ComposerPrimitive.Root className="acongm-gpt-edit" onSubmit={trimBeforeSend}>
+    <ComposerPrimitive.Root className="acongm-gpt-edit">
       <ComposerPrimitive.Input className="acongm-gpt-edit__input" />
       <div className="acongm-gpt-edit__actions">
         <ComposerPrimitive.Cancel className="acongm-gpt-edit__cancel">
           取消
         </ComposerPrimitive.Cancel>
-        <TrimmedComposerSend className="acongm-gpt-edit__send">
-          发送
-        </TrimmedComposerSend>
+        <ComposerPrimitive.Send className="acongm-gpt-edit__send">发送</ComposerPrimitive.Send>
       </div>
     </ComposerPrimitive.Root>
+  );
+}
+
+function AssistantErrorBanner() {
+  const text = useAuiState((state) => assistantErrorText(state.message.status));
+  if (!text) return null;
+  return (
+    <p className="acongm-gpt-msg__error" role="alert">
+      {text}
+    </p>
   );
 }
 
@@ -186,12 +169,10 @@ function AssistantMessage() {
         <AuiIf condition={(s) => !hasReasoningPart(s.message.parts)}>
           <ReasoningFallback />
         </AuiIf>
+        <AssistantErrorBanner />
       </div>
       <div className="acongm-gpt-actions-slot">
-        <ActionBarPrimitive.Root
-          autohide="never"
-          className="acongm-gpt-actions is-assistant"
-        >
+        <ActionBarPrimitive.Root autohide="never" className="acongm-gpt-actions is-assistant">
           <ActionBarPrimitive.Copy asChild>
             <button type="button" className="acongm-gpt-icon-btn" title="复制">
               <AuiIf condition={(s) => s.message.isCopied}>
@@ -213,24 +194,6 @@ function AssistantMessage() {
   );
 }
 
-function useTrimComposerBeforeSend() {
-  const { value, setText } = unstable_useComposerInput();
-
-  return useCallback(
-    (event?: FormEvent) => {
-      const normalized = normalizeComposerText(value);
-      if (!normalized) {
-        event?.preventDefault();
-        return;
-      }
-      if (normalized !== value) {
-        flushSync(() => setText(normalized));
-      }
-    },
-    [value, setText],
-  );
-}
-
 function Composer({
   placeholder,
   disabled = false,
@@ -238,33 +201,8 @@ function Composer({
   placeholder: string;
   disabled?: boolean;
 }) {
-  const {
-    chips,
-    removeChip,
-    openAttachPicker,
-    setMentionQuery,
-    closeMention,
-    mention,
-  } = useKnowledgeUi();
-
-  const { value, setText, send } = unstable_useComposerInput({ disabled });
-  const trimBeforeSend = useTrimComposerBeforeSend();
-
-  const onKeyDown = (event: KeyboardEvent<HTMLTextAreaElement>) => {
-    if (event.key !== 'Enter' || event.shiftKey || event.nativeEvent.isComposing) {
-      return;
-    }
-    const normalized = normalizeComposerText(value);
-    if (!normalized) {
-      event.preventDefault();
-      return;
-    }
-    if (normalized !== value) {
-      event.preventDefault();
-      flushSync(() => setText(normalized));
-      send();
-    }
-  };
+  const { chips, removeChip, openAttachPicker, setMentionQuery, closeMention, mention } =
+    useKnowledgeUi();
 
   const onInputChange = (event: FormEvent<HTMLTextAreaElement>) => {
     const value = event.currentTarget.value;
@@ -280,7 +218,6 @@ function Composer({
     <ComposerPrimitive.Root
       className="acongm-gpt-composer"
       data-disabled={disabled ? 'true' : undefined}
-      onSubmit={trimBeforeSend}
     >
       {chips.length > 0 ? (
         <div className="acongm-gpt-composer__chips">
@@ -305,10 +242,9 @@ function Composer({
           className="acongm-gpt-composer__input"
           disabled={disabled}
           onChange={onInputChange}
-          onKeyDown={onKeyDown}
         />
         <div className="acongm-gpt-composer__primary">
-          <ThreadPrimitive.If running>
+          <AuiIf condition={(s) => s.thread.isRunning}>
             <ComposerPrimitive.Cancel
               className="acongm-gpt-composer__send"
               title="停止"
@@ -316,16 +252,16 @@ function Composer({
             >
               <Square size={12} fill="currentColor" aria-hidden />
             </ComposerPrimitive.Cancel>
-          </ThreadPrimitive.If>
-          <ThreadPrimitive.If running={false}>
-            <TrimmedComposerSend
+          </AuiIf>
+          <AuiIf condition={(s) => !s.thread.isRunning}>
+            <ComposerPrimitive.Send
               className="acongm-gpt-composer__send"
               title="发送"
               disabled={disabled}
             >
               <ArrowUp size={16} strokeWidth={2.25} aria-hidden />
-            </TrimmedComposerSend>
-          </ThreadPrimitive.If>
+            </ComposerPrimitive.Send>
+          </AuiIf>
         </div>
       </div>
     </ComposerPrimitive.Root>
@@ -381,9 +317,7 @@ function ConversationFooter({
     <div className="acongm-gpt-thread__footer">
       <ThreadScrollToBottom />
       <Composer placeholder={placeholder} disabled={composerDisabled} />
-      <p className="acongm-gpt-disclaimer acongm-gpt-disclaimer--thread">
-        {disclaimer}
-      </p>
+      <p className="acongm-gpt-disclaimer acongm-gpt-disclaimer--thread">{disclaimer}</p>
     </div>
   );
 }
@@ -409,10 +343,7 @@ function captureScrollAnchor(viewport: HTMLDivElement | null): ScrollAnchor | nu
   return { kind: 'document', value: doc.scrollHeight - doc.scrollTop };
 }
 
-function restoreScrollAnchor(
-  viewport: HTMLDivElement | null,
-  anchor: ScrollAnchor,
-) {
+function restoreScrollAnchor(viewport: HTMLDivElement | null, anchor: ScrollAnchor) {
   if (anchor.kind === 'viewport' && viewport) {
     viewport.scrollTop = viewport.scrollHeight - anchor.value;
     return;
@@ -542,11 +473,7 @@ export function AssistantThread({
   return (
     <ThreadPrimitive.Root className="acongm-gpt-thread">
       <AuiIf condition={(s) => s.thread.isEmpty}>
-        <EmptyState
-          title={emptyTitle}
-          placeholder={placeholder}
-          disabled={composerDisabled}
-        />
+        <EmptyState title={emptyTitle} placeholder={placeholder} disabled={composerDisabled} />
       </AuiIf>
 
       <AuiIf condition={(s) => !s.thread.isEmpty}>

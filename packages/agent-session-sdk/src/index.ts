@@ -1,5 +1,5 @@
 /**
- * @acongm/agent-session-sdk
+ * @acongm-peng/agent-session-sdk
  *
  * 与 UI 无关的会话能力：SSE 流式、client/conversation id、本地历史、摘要快照。
  * portal（ChatDrawer）与 chat（Fullscreen）共用，避免两仓各写一套。
@@ -102,6 +102,7 @@ export { normalizeComposerText } from './composer-text';
 export {
   summaryPathVariants,
   findSummaryV1ByPath,
+  DEFAULT_SUMMARIES_URL,
   loadSummaryV1Snapshot,
   loadSummaryV1,
   summaryV1StatusText,

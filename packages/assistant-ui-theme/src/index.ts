@@ -1,1 +1,1 @@
-export const assistantUiThemePackage = '@acongm/assistant-ui-theme' as const;
+export const assistantUiThemePackage = '@acongm-peng/assistant-ui-theme' as const;

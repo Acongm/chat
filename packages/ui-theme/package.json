@@ -1,10 +1,11 @@
 {
-  "name": "@acongm/ui-theme",
-  "version": "0.1.0",
-  "private": true,
+  "name": "@acongm-peng/ui-theme",
+  "version": "0.3.0",
   "description": "Shared semantic CSS theme tokens and cross-app UI styles",
   "type": "module",
-  "sideEffects": ["**/*.css"],
+  "sideEffects": [
+    "**/*.css"
+  ],
   "exports": {
     ".": {
       "types": "./src/index.ts",
@@ -14,11 +15,21 @@
     "./auth.css": "./src/auth.css",
     "./chat.css": "./src/chat.css"
   },
-  "files": ["src"],
+  "files": [
+    "src"
+  ],
   "scripts": {
     "types:check": "tsc --noEmit"
   },
   "devDependencies": {
     "typescript": "^5.9.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Acongm/chat.git",
+    "directory": "packages/ui-theme"
   }
 }

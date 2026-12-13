@@ -5,8 +5,8 @@ import {
   deriveTagOptions,
   insertChatTag,
   type ChatTagKey,
-} from '@acongm/agent-session-sdk';
-import { unstable_useComposerInput } from '@assistant-ui/react';
+} from '@acongm-peng/agent-session-sdk';
+import { useAui, useAuiState } from '@assistant-ui/react';
 
 function isTagActive(key: ChatTagKey, value: string): boolean {
   const tag = CHAT_V1_TAGS.find((item) => item.key === key);
@@ -16,7 +16,9 @@ function isTagActive(key: ChatTagKey, value: string): boolean {
 }
 
 export function ChatQuickTags({ disabled = false }: { disabled?: boolean }) {
-  const { value, setText, isDisabled } = unstable_useComposerInput({ disabled });
+  const aui = useAui();
+  const value = useAuiState((state) => state.composer.text);
+  const isDisabled = useAuiState((state) => state.thread.isDisabled || state.thread.isRunning);
 
   return (
     <div className="acongm-gpt-composer__tags" role="group" aria-label="快捷指令">
@@ -25,8 +27,8 @@ export function ChatQuickTags({ disabled = false }: { disabled?: boolean }) {
           key={tag.key}
           type="button"
           className={isTagActive(tag.key, value) ? 'is-active' : undefined}
-          disabled={isDisabled}
-          onClick={() => setText(insertChatTag(value, tag.key))}
+          disabled={disabled || isDisabled}
+          onClick={() => aui.composer.setText(insertChatTag(value, tag.key))}
         >
           {tag.label}
         </button>

@@ -1,4 +1,4 @@
-import type { ChatUiMessage, ChatV2Message, ChatV2Record } from '@acongm/kb-types';
+import type { ChatUiMessage, ChatV2Message, ChatV2Record } from '@acongm-peng/kb-types';
 import {
   getChatV2,
   listChatMessagesV2,

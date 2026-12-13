@@ -31,7 +31,7 @@ export type DocChatContext = {
    * 无 chatId 时首次发消息前创建 durable chat，返回新 chat id。
    * 首条用户消息可作为侧栏标题。
    */
-  ensureChat?: (input?: { title?: string }) => Promise<string>;
+  ensureChat?: (input?: { title?: string }) => Promise<string | { chatId: string; accessToken: string }>;
   /** durable assistant message 落库后回调（刷新侧栏标题等）。 */
   onChatPersisted?: (chatId: string) => void;
 

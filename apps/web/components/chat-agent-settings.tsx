@@ -6,7 +6,7 @@ import {
   updateUserSettings,
   useSession,
   type AgentSkill,
-} from '@acongm/auth-client';
+} from '@acongm-peng/auth-client';
 import { Button } from '@/components/ui/button';
 
 const DEFAULT_PROMPT_MAX_LENGTH = 2000;
@@ -31,17 +31,15 @@ function skillsForSave(skills: AgentSkill[]): AgentSkill[] {
     .filter((skill) => skill.name);
 }
 
-async function resolveAccessToken(
-  accessToken: string | null | undefined,
-  ensureGuestAuth: () => Promise<{ access_token?: string } | null>,
-): Promise<string | null> {
-  if (accessToken) return accessToken;
-  const session = await ensureGuestAuth();
-  return session?.access_token ?? null;
+export function ChatAgentSettings() {
+  const session = useSession();
+  return <AgentSettingsForm key={session.userId} session={session} />;
 }
 
-export function ChatAgentSettings() {
-  const { accessToken, ensureGuestAuth } = useSession();
+function AgentSettingsForm({ session }: { session: ReturnType<typeof useSession> }) {
+  const { accessToken, ensureGuestAuth, loading } = session;
+  const [ready, setReady] = useState(false);
+  const [dirty, setDirty] = useState({ prompt: false, skills: false });
   const [defaultPrompt, setDefaultPrompt] = useState('');
   const [skills, setSkills] = useState<AgentSkill[]>([]);
   const [busy, setBusy] = useState(false);
@@ -49,13 +47,14 @@ export function ChatAgentSettings() {
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    if (!accessToken) return;
+    if (!accessToken || ready) return;
     let cancelled = false;
     void getUserSettings({ accessToken })
       .then((settings) => {
         if (cancelled) return;
         setDefaultPrompt(settings.chat?.defaultPrompt ?? '');
         setSkills(settings.chat?.skills ?? []);
+        setReady(true);
       })
       .catch((cause) => {
         if (!cancelled) {
@@ -65,28 +64,27 @@ export function ChatAgentSettings() {
     return () => {
       cancelled = true;
     };
-  }, [accessToken]);
+  }, [accessToken, ready]);
 
   async function saveAgentConfig() {
-    const token = await resolveAccessToken(accessToken, ensureGuestAuth);
-    if (!token) {
-      setError('无法准备访客会话。');
-      return;
-    }
+    if (busy || (!dirty.prompt && !dirty.skills)) return;
     setBusy(true);
     setSaved(false);
     setError(null);
     try {
+      const token = accessToken ?? (await ensureGuestAuth())?.access_token;
+      if (!token) throw new Error('无法准备访客会话。');
       const nextSkills = skillsForSave(skills);
       const result = await updateUserSettings(
         {
-          defaultPrompt: defaultPrompt.trim() ? defaultPrompt.trim() : null,
-          skills: nextSkills.length ? nextSkills : null,
+          ...(dirty.prompt && { defaultPrompt: defaultPrompt.trim() || null }),
+          ...(dirty.skills && { skills: nextSkills.length ? nextSkills : null }),
         },
         { accessToken: token },
       );
       setDefaultPrompt(result.settings.chat?.defaultPrompt ?? '');
       setSkills(result.settings.chat?.skills ?? []);
+      setDirty({ prompt: false, skills: false });
       setSaved(true);
     } catch (cause) {
       setError(cause instanceof Error ? cause.message : 'Agent 配置保存失败。');
@@ -108,7 +106,17 @@ export function ChatAgentSettings() {
       <summary className="cursor-pointer text-sm text-muted-foreground hover:text-accent-foreground">
         Agent 配置
       </summary>
-      <div className="space-y-3 pt-1">
+      <fieldset
+        className="space-y-3 pt-1"
+        disabled={busy || loading || (!!accessToken && !ready) || session.status === 'error'}
+        onChange={(e) => {
+          setSaved(false);
+          setDirty((current) => ({
+            ...current,
+            [e.target.id === 'chat-default-prompt' ? 'prompt' : 'skills']: true,
+          }));
+        }}
+      >
         <label className="block space-y-1 text-xs">
           <span className="font-medium text-foreground">默认系统提示词</span>
           <textarea
@@ -136,16 +144,19 @@ export function ChatAgentSettings() {
             </Button>
           </div>
           {skills.length === 0 ? (
-            <p className="text-xs text-muted-foreground">还没有技能。可添加与 Agent 平台类似的指令技能。</p>
+            <p className="text-xs text-muted-foreground">
+              还没有技能。可添加与 Agent 平台类似的指令技能。
+            </p>
           ) : null}
           {skills.map((skill) => (
             <SkillEditor
               key={skill.id}
               skill={skill}
               onChange={(patch) => updateSkill(skill.id, patch)}
-              onRemove={() =>
-                setSkills((current) => current.filter((item) => item.id !== skill.id))
-              }
+              onRemove={() => {
+                setDirty((current) => ({ ...current, skills: true }));
+                setSkills((current) => current.filter((item) => item.id !== skill.id));
+              }}
             />
           ))}
         </div>
@@ -154,14 +165,14 @@ export function ChatAgentSettings() {
           type="button"
           size="sm"
           className="w-full"
-          disabled={busy}
+          disabled={busy || (!dirty.skills && !dirty.prompt)}
           onClick={() => void saveAgentConfig()}
         >
           {busy ? '保存中…' : '保存 Agent 配置'}
         </Button>
         {error ? <p className="text-xs text-destructive">{error}</p> : null}
         {saved ? <p className="text-xs text-muted-foreground">已保存。</p> : null}
-      </div>
+      </fieldset>
     </details>
   );
 }

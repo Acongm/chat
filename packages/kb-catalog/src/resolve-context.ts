@@ -1,4 +1,4 @@
-import type { ChatV1Context } from '@acongm/kb-types';
+import type { ChatV1Context } from '@acongm-peng/kb-types';
 import type { KnowledgeRef } from './types';
 
 export const GENERAL_CONTEXT: ChatV1Context = {

@@ -64,4 +64,4 @@ export {
   appendThreadMessage,
   streamThreadMessage,
   getClientId,
-} from '@acongm/agent-session-sdk';
+} from '@acongm-peng/agent-session-sdk';

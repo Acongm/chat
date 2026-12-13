@@ -1,9 +1,9 @@
 'use client';
 
 import { useMemo, useState } from 'react';
-import type { KnowledgeRef, ModuleEntry } from '@acongm/kb-catalog';
-import type { ArticleIndexEntry } from '@acongm/kb-catalog';
-import { listArticlesForModule } from '@acongm/kb-catalog';
+import type { KnowledgeRef, ModuleEntry } from '@acongm-peng/kb-catalog';
+import type { ArticleIndexEntry } from '@acongm-peng/kb-catalog';
+import { listArticlesForModule } from '@acongm-peng/kb-catalog';
 
 export type KnowledgePanelProps = {
   modules: ModuleEntry[];

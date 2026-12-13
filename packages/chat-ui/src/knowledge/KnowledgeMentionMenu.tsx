@@ -1,8 +1,10 @@
 'use client';
 
+import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/react-dom';
+import { createPortal } from 'react-dom';
 import { useEffect, useMemo, useState } from 'react';
-import type { KnowledgeRef } from '@acongm/kb-catalog';
-import type { KnowledgeSearchHit } from '@acongm/kb-catalog';
+import type { KnowledgeRef } from '@acongm-peng/kb-catalog';
+import type { KnowledgeSearchHit } from '@acongm-peng/kb-catalog';
 import type { KnowledgePickerSource } from './KnowledgeUiContext';
 
 export type KnowledgeMentionMenuProps = {
@@ -12,7 +14,6 @@ export type KnowledgeMentionMenuProps = {
   hits: KnowledgeSearchHit[];
   onSelect: (ref: KnowledgeRef) => void;
   onClose: () => void;
-  anchor?: { top: number; left: number } | null;
 };
 
 function titleForSource(source: KnowledgePickerSource): string {
@@ -35,8 +36,17 @@ export function KnowledgeMentionMenu({
   hits,
   onSelect,
   onClose,
-  anchor,
 }: KnowledgeMentionMenuProps) {
+  const { refs, floatingStyles, isPositioned } = useFloating({
+    open,
+    strategy: 'fixed',
+    placement: 'top-start',
+    middleware: [offset(8), flip(), shift({ padding: 12 })],
+    whileElementsMounted: autoUpdate,
+  });
+  useEffect(() => {
+    if (open) refs.setReference(document.querySelector('.acongm-gpt-composer'));
+  }, [open, refs]);
   const [active, setActive] = useState(0);
   const visible = useMemo(() => hits.slice(0, 12), [hits]);
   const title = titleForSource(source);
@@ -48,6 +58,7 @@ export function KnowledgeMentionMenu({
   useEffect(() => {
     if (!open) return;
     const onKey = (event: KeyboardEvent) => {
+      if (event.isComposing) return;
       if (event.key === 'Escape') {
         event.preventDefault();
         onClose();
@@ -64,6 +75,7 @@ export function KnowledgeMentionMenu({
         return;
       }
       if (event.key === 'Enter' && visible[active]) {
+        event.stopPropagation();
         event.preventDefault();
         onSelect(visible[active].ref);
       }
@@ -74,14 +86,11 @@ export function KnowledgeMentionMenu({
 
   if (!open) return null;
 
-  return (
+  return createPortal(
     <div
+      ref={refs.setFloating}
       className="acongm-mention-menu"
-      style={
-        anchor
-          ? { top: anchor.top, left: anchor.left, transform: 'none' }
-          : undefined
-      }
+      style={{ ...floatingStyles, visibility: isPositioned ? 'visible' : 'hidden' }}
       data-source={source}
       role="listbox"
       aria-label={title}
@@ -101,6 +110,8 @@ export function KnowledgeMentionMenu({
             <li key={hit.ref.id}>
               <button
                 type="button"
+                role="option"
+                aria-selected={index === active}
                 className={index === active ? 'is-active' : undefined}
                 onMouseEnter={() => setActive(index)}
                 onClick={() => onSelect(hit.ref)}
@@ -115,6 +126,7 @@ export function KnowledgeMentionMenu({
           ))}
         </ul>
       )}
-    </div>
+    </div>,
+    document.body,
   );
 }

@@ -1,8 +1,9 @@
+import { createParser } from 'eventsource-parser';
 import type {
   ChatRateLimitErrorBody,
   ChatV1Request,
   ChatV1StreamEvent,
-} from '@acongm/kb-types';
+} from '@acongm-peng/kb-types';
 import { buildChatHeaders, getConversationId } from './chat-client';
 
 /** 同源代理路径（Next.js route 或其它 BFF） */
@@ -58,27 +59,28 @@ export async function* parseSseStream<TEvent = ChatV1StreamEvent>(
 ): AsyncGenerator<TEvent> {
   const reader = stream.getReader();
   const decoder = new TextDecoder();
-  let buffer = '';
-
-  while (true) {
-    const { value, done } = await reader.read();
-    buffer += decoder.decode(value, { stream: !done });
-    const frames = buffer.split(/\r?\n\r?\n/);
-    buffer = frames.pop() || '';
-    for (const frame of frames) {
-      const data = frame
-        .split(/\r?\n/)
-        .filter((line) => line.startsWith('data:'))
-        .map((line) => line.slice(5).trimStart())
-        .join('\n');
-      if (!data) continue;
-      try {
-        yield JSON.parse(data) as TEvent;
-      } catch {
-        // ignore malformed frames
+  const events: TEvent[] = [];
+  const parser = createParser({
+    onError(error) { throw error; },
+    onEvent({ data }) {
+      const event: unknown = JSON.parse(data);
+      if (!event || typeof event !== 'object' || !('type' in event) || typeof event.type !== 'string') {
+        throw new Error('Invalid chat stream event');
       }
+      events.push(event as TEvent);
+    },
+  });
+  try {
+    while (true) {
+      const { value, done } = await reader.read();
+      parser.feed(decoder.decode(value, { stream: !done }));
+      yield* events;
+      events.length = 0;
+      if (done) return;
     }
-    if (done) break;
+  } finally {
+    void reader.cancel().catch(() => undefined);
+    reader.releaseLock();
   }
 }
 

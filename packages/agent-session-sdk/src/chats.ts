@@ -7,7 +7,7 @@ import type {
   CreateChatV2MessageRequest,
   CreateChatV2Request,
   UpdateChatV2Request,
-} from '@acongm/kb-types';
+} from '@acongm-peng/kb-types';
 import { ChatStreamError, parseSseStream } from './chat-stream';
 
 export const DEFAULT_CHATS_PROXY = '/api/chats';

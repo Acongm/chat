@@ -1,4 +1,4 @@
-import type { ChatUiMessage, ChatV2Message } from '@acongm/kb-types';
+import type { ChatUiMessage, ChatV2Message } from '@acongm-peng/kb-types';
 import { selectActiveChatBranch } from './chat-v2-history';
 
 export function textParts(message: ChatV2Message): string {

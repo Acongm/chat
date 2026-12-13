@@ -3,7 +3,7 @@
 import { useEffect, useState } from 'react';
 import Drawer from 'rc-drawer';
 import { X } from 'lucide-react';
-import type { ChatUiMessage } from '@acongm/kb-types';
+import type { ChatUiMessage } from '@acongm-peng/kb-types';
 import { DocChatRuntimeProvider } from './runtime/DocChatRuntimeProvider';
 import {
   AssistantThread,

@@ -1,8 +1,7 @@
 {
-  "name": "@acongm/agent-session-sdk",
-  "version": "0.1.0",
-  "private": true,
-  "description": "ChatV1 session / stream / summary SDK shared by portal and chat",
+  "name": "@acongm-peng/agent-session-sdk",
+  "version": "0.3.0",
+  "description": "Chat stream, history and summary client",
   "type": "module",
   "sideEffects": false,
   "exports": {
@@ -13,14 +12,25 @@
   },
   "main": "./src/index.ts",
   "types": "./src/index.ts",
-  "files": ["src"],
+  "files": [
+    "src"
+  ],
   "scripts": {
     "types:check": "tsc --noEmit"
   },
   "dependencies": {
-    "@acongm/kb-types": "workspace:*"
+    "@acongm-peng/kb-types": "workspace:*",
+    "eventsource-parser": "4.1.3"
   },
   "devDependencies": {
     "typescript": "^5.9.2"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Acongm/chat.git",
+    "directory": "packages/agent-session-sdk"
   }
 }

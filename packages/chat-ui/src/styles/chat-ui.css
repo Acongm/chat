@@ -1,4 +1,4 @@
-/* 宿主需引入 @acongm/assistant-ui-theme/assistant-ui.css（含 tokens） */
+/* 宿主需引入 @acongm-peng/assistant-ui-theme/assistant-ui.css（含 tokens） */
 /* 本文件：rc-drawer 壳 + FAB + assistant-ui Thread 布局 */
 @import 'rc-drawer/assets/index.css';
 @import './chatgpt.css';
@@ -1673,9 +1673,7 @@
   border-radius: 12px;
   background: var(--acongm-bg, #fff);
   box-shadow: 0 12px 40px color-mix(in srgb, #000 18%, transparent);
-  bottom: calc(92px + env(safe-area-inset-bottom));
-  left: 50%;
-  transform: translateX(-50%);
+
 }
 
 .acongm-mention-menu__head {

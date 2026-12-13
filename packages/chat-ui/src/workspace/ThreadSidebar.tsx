@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { PanelLeft, Plus, RefreshCw, Trash2 } from 'lucide-react';
-import type { ChatThreadRecord } from '@acongm/kb-types';
+import type { ChatThreadRecord } from '@acongm-peng/kb-types';
 
 export type ThreadSidebarProps = {
   threads: ChatThreadRecord[];

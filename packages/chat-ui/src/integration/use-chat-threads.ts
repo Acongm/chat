@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { ChatUiMessage, ChatV2Message, ChatV2Record } from '@acongm/kb-types';
+import type { ChatUiMessage, ChatV2Message, ChatV2Record } from '@acongm-peng/kb-types';
 import {
   createChatV2,
   deleteChatV2,
@@ -9,7 +9,7 @@ import {
   listChatMessagesV2,
   listChatsV2,
   mapDurableBranchToUiMessages,
-} from '@acongm/agent-session-sdk';
+} from '@acongm-peng/agent-session-sdk';
 
 const DEFAULT_CHATS_BASE = '/api/chats';
 const CHAT_PAGE_SIZE = 50;
@@ -33,12 +33,6 @@ type ThreadSeedCacheEntry = {
   messages: ChatUiMessage[];
   prevCursor: string | null;
   complete: boolean;
-};
-
-type IdentitySnapshot = {
-  threads: ChatV2Record[];
-  nextCursor: string | null;
-  seedCache: Map<string, ThreadSeedCacheEntry>;
 };
 
 export type UseChatThreadsResult = {
@@ -68,17 +62,14 @@ export type UseChatThreadsResult = {
     moduleKey?: string;
     pagePath?: string;
     preserveSeed?: boolean;
-  }) => Promise<ChatV2Record>;
+  }) => Promise<{ chat: ChatV2Record; accessToken: string }>;
   selectThread: (id: string) => Promise<void>;
   removeThread: (id: string) => Promise<void>;
   clearActive: () => void;
   touchThread: (chatId: string) => void;
 };
 
-function mergeUniqueChats(
-  current: ChatV2Record[],
-  incoming: ChatV2Record[],
-): ChatV2Record[] {
+function mergeUniqueChats(current: ChatV2Record[], incoming: ChatV2Record[]): ChatV2Record[] {
   const seen = new Set<string>();
   const result: ChatV2Record[] = [];
   for (const chat of [...current, ...incoming]) {
@@ -102,9 +93,7 @@ function toCacheEntry(
   };
 }
 
-export function useChatThreads(
-  options: UseChatThreadsOptions = {},
-): UseChatThreadsResult {
+export function useChatThreads(options: UseChatThreadsOptions = {}): UseChatThreadsResult {
   const {
     accessToken = null,
     identityKey = null,
@@ -114,9 +103,7 @@ export function useChatThreads(
   } = options;
   const [threads, setThreads] = useState<ChatV2Record[]>([]);
   const [nextCursor, setNextCursor] = useState<string | null>(null);
-  const [activeThreadId, setActiveThreadId] = useState<string | null>(
-    initialThreadId,
-  );
+  const [activeThreadId, setActiveThreadId] = useState<string | null>(initialThreadId);
   const [seedMessages, setSeedMessages] = useState<ChatUiMessage[] | null>(null);
   const [seedStatus, setSeedStatus] = useState<SeedStatus>(
     initialThreadId ? 'loading' : 'idle',
@@ -133,7 +120,6 @@ export function useChatThreads(
   const selectGen = useRef(0);
   const previousIdentity = useRef<string | null>(null);
   const threadSeedCache = useRef(new Map<string, ThreadSeedCacheEntry>());
-  const identitySnapshots = useRef(new Map<string, IdentitySnapshot>());
 
   const requestOptions = useMemo(
     () => ({
@@ -154,54 +140,9 @@ export function useChatThreads(
     if (previousIdentity.current === identityKey) return;
 
     previousIdentity.current = identityKey;
+    setLoadingOlder(false);
     refreshGen.current += 1;
     selectGen.current += 1;
-
-    if (!identityKey) {
-      threadSeedCache.current = new Map();
-      setThreads([]);
-      setNextCursor(null);
-      setActiveThreadId(initialThreadId);
-      setSeedMessages(null);
-      setSeedStatus(initialThreadId ? 'loading' : 'idle');
-      setHistorySyncing(false);
-      setLoadingOlder(false);
-      setSidebarError(null);
-      setHistoryError(null);
-      setLoading(false);
-      setRefreshing(false);
-      setLoadingMore(false);
-      return;
-    }
-
-    const restored = identitySnapshots.current.get(identityKey);
-    if (restored && (restored.threads.length > 0 || restored.seedCache.size > 0)) {
-      threadSeedCache.current = restored.seedCache;
-      setThreads(restored.threads);
-      setNextCursor(restored.nextCursor);
-      setActiveThreadId(initialThreadId);
-      if (initialThreadId) {
-        const cached = restored.seedCache.get(initialThreadId);
-        if (cached) {
-          setSeedMessages(cached.messages);
-          setSeedStatus('ready');
-        } else {
-          setSeedMessages(null);
-          setSeedStatus('loading');
-        }
-      } else {
-        setSeedMessages(null);
-        setSeedStatus('idle');
-      }
-      setHistorySyncing(false);
-      setLoadingOlder(false);
-      setSidebarError(null);
-      setHistoryError(null);
-      setLoading(false);
-      setRefreshing(false);
-      setLoadingMore(false);
-      return;
-    }
 
     threadSeedCache.current = new Map();
     setThreads([]);
@@ -218,46 +159,49 @@ export function useChatThreads(
     setLoadingMore(false);
   }, [identityKey, initialThreadId]);
 
-  const refresh = useCallback(async (options?: { background?: boolean }) => {
-    const background = options?.background ?? false;
-    if (!accessToken || !identityKey) {
+  const refresh = useCallback(
+    async (options?: { background?: boolean }) => {
+      const background = options?.background ?? false;
+      if (!accessToken || !identityKey) {
+        if (!background) {
+          setLoading(false);
+          setRefreshing(false);
+        }
+        return;
+      }
+      const gen = ++refreshGen.current;
+      setLoadingMore(false);
       if (!background) {
-        setLoading(false);
-        setRefreshing(false);
-      }
-      return;
-    }
-    const gen = ++refreshGen.current;
-    if (!background) {
-      setSidebarError(null);
-      setRefreshing(true);
-    }
-    try {
-      const page = await listChatsV2({ limit: CHAT_PAGE_SIZE }, requestOptions);
-      if (gen !== refreshGen.current) return;
-      setThreads(page.items);
-      setNextCursor(page.nextCursor || null);
-      if (background) {
         setSidebarError(null);
+        setRefreshing(true);
       }
-    } catch (err) {
-      if (gen !== refreshGen.current) return;
-      setSidebarError(err instanceof Error ? err.message : '加载会话失败');
-    } finally {
-      if (gen === refreshGen.current && !background) {
-        setRefreshing(false);
-        setLoading(false);
+      try {
+        const page = await listChatsV2({ limit: CHAT_PAGE_SIZE }, requestOptions);
+        if (gen !== refreshGen.current) return;
+        setThreads(page.items);
+        setNextCursor(page.nextCursor || null);
+        if (background) {
+          setSidebarError(null);
+        }
+      } catch (err) {
+        if (gen !== refreshGen.current) return;
+        setSidebarError(err instanceof Error ? err.message : '加载会话失败');
+      } finally {
+        if (gen === refreshGen.current && !background) {
+          setRefreshing(false);
+          setLoading(false);
+        }
       }
-    }
-  }, [accessToken, identityKey, requestOptions]);
+    },
+    [accessToken, identityKey, requestOptions],
+  );
 
   useEffect(() => {
     if (!accessToken || !identityKey) {
       setLoading(false);
       return;
     }
-    const restored = identitySnapshots.current.get(identityKey);
-    void refresh({ background: Boolean(restored) });
+    void refresh();
   }, [accessToken, identityKey, refresh]);
 
   useEffect(() => {
@@ -297,6 +241,7 @@ export function useChatThreads(
     const cached = threadSeedCache.current.get(activeThreadId);
     if (!cached || cached.complete || !cached.prevCursor) return;
 
+    const gen = selectGen.current;
     setLoadingOlder(true);
     setHistoryError(null);
     try {
@@ -309,16 +254,15 @@ export function useChatThreads(
         },
         requestOptions,
       );
-      const entry = toCacheEntry(
-        [...page.items, ...cached.rawMessages],
-        page.prevCursor,
-      );
+      if (gen !== selectGen.current) return;
+      const entry = toCacheEntry([...page.items, ...cached.rawMessages], page.prevCursor);
       threadSeedCache.current.set(activeThreadId, entry);
       setSeedMessages(entry.messages);
     } catch (err) {
-      setHistoryError(err instanceof Error ? err.message : '加载更早消息失败');
+      if (gen === selectGen.current)
+        setHistoryError(err instanceof Error ? err.message : '加载更早消息失败');
     } finally {
-      setLoadingOlder(false);
+      if (gen === selectGen.current) setLoadingOlder(false);
     }
   }, [accessToken, activeThreadId, identityKey, loadingOlder, requestOptions]);
 
@@ -336,9 +280,7 @@ export function useChatThreads(
         setThreads((prev) => {
           const exists = prev.some((chat) => chat.id === id);
           if (exists) {
-            return prev.map((chat) =>
-              chat.id === id ? { ...chat, ...detail.chat } : chat,
-            );
+            return prev.map((chat) => (chat.id === id ? { ...chat, ...detail.chat } : chat));
           }
           return [detail.chat, ...prev];
         });
@@ -358,6 +300,7 @@ export function useChatThreads(
         return;
       }
       const gen = ++selectGen.current;
+      setLoadingOlder(false);
       setActiveThreadId(id);
       setHistoryError(null);
 
@@ -386,9 +329,7 @@ export function useChatThreads(
         setThreads((prev) => {
           const exists = prev.some((chat) => chat.id === id);
           if (exists) {
-            return prev.map((chat) =>
-              chat.id === id ? { ...chat, ...detail.chat } : chat,
-            );
+            return prev.map((chat) => (chat.id === id ? { ...chat, ...detail.chat } : chat));
           }
           return [detail.chat, ...prev];
         });
@@ -403,21 +344,19 @@ export function useChatThreads(
   );
 
   useEffect(() => {
-    if (!initialThreadId) return;
-    if (!accessToken || !identityKey) {
-      if (prepareAuth) void prepareAuth();
-      return;
-    }
-    void selectThread(initialThreadId);
-  }, [accessToken, identityKey, initialThreadId, prepareAuth, selectThread]);
+    // Restoring a URL must never create another guest while Supabase reads its cookies.
+    if (initialThreadId && accessToken && identityKey) void selectThread(initialThreadId);
+  }, [accessToken, identityKey, initialThreadId, selectThread]);
 
   const createThread = useCallback(
-    async (input: {
-      title?: string;
-      moduleKey?: string;
-      pagePath?: string;
-      preserveSeed?: boolean;
-    } = {}) => {
+    async (
+      input: {
+        title?: string;
+        moduleKey?: string;
+        pagePath?: string;
+        preserveSeed?: boolean;
+      } = {},
+    ) => {
       let token = accessToken;
       let key = identityKey;
       if ((!token || !key) && prepareAuth) {
@@ -446,7 +385,7 @@ export function useChatThreads(
         setSeedMessages([]);
         setSeedStatus('ready');
       }
-      return chat;
+      return { chat, accessToken: token };
     },
     [accessToken, chatsBaseUrl, identityKey, prepareAuth],
   );
@@ -482,12 +421,13 @@ export function useChatThreads(
     (chatId: string) => {
       const now = new Date().toISOString();
       setThreads((prev) => {
+        if (!identityKey) return prev;
         const found = prev.find((chat) => chat.id === chatId);
         if (!found) {
           return [
             {
               id: chatId,
-              userId: identityKey || '',
+              userId: identityKey,
               title: '新对话',
               metadata: {},
               createdAt: now,
@@ -496,26 +436,13 @@ export function useChatThreads(
             ...prev,
           ];
         }
-        return [
-          { ...found, updatedAt: now },
-          ...prev.filter((chat) => chat.id !== chatId),
-        ];
+        return [{ ...found, updatedAt: now }, ...prev.filter((chat) => chat.id !== chatId)];
       });
     },
     [identityKey],
   );
 
-  useEffect(() => {
-    if (!identityKey) return;
-    identitySnapshots.current.set(identityKey, {
-      threads,
-      nextCursor,
-      seedCache: threadSeedCache.current,
-    });
-  }, [identityKey, nextCursor, threads]);
-
-  const activeThread =
-    threads.find((chat) => chat.id === activeThreadId) ?? null;
+  const activeThread = threads.find((chat) => chat.id === activeThreadId) ?? null;
 
   return {
     threads,
