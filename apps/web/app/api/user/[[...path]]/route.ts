@@ -2,7 +2,7 @@ import { NextRequest, NextResponse } from 'next/server';
 
 const USER_UPSTREAM =
   process.env.USER_API_UPSTREAM_URL?.trim() ||
-  'https://api.acongm.com/api/user';
+  (process.env.VERCEL_ENV === 'production' ? 'https://api.acongm.com/api/user' : '');
 
 const FORWARD_HEADERS = [
   'authorization',
@@ -20,6 +20,7 @@ function upstreamUrl(path: string[] | undefined, search: string): string {
 }
 
 async function proxy(request: NextRequest, path?: string[]) {
+  if (!USER_UPSTREAM) return new NextResponse(null, { status: 503 });
   const headers = new Headers();
   for (const name of FORWARD_HEADERS) {
     const value = request.headers.get(name);

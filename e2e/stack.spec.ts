@@ -6,6 +6,7 @@ test('guest starts a durable chat via Next, Nest and Supabase', async ({ page })
     'Requires the isolated Supabase stack',
   );
   expect(process.env.L5_SUPABASE_URL).toMatch(/^http:\/\/(127\.0\.0\.1|localhost):\d+$/);
+  test.setTimeout(120_000);
   const guestSignups: string[] = [];
   page.on('request', (request) => {
     if (request.url().includes('/auth/v1/signup') && request.method() === 'POST')
@@ -19,7 +20,7 @@ test('guest starts a durable chat via Next, Nest and Supabase', async ({ page })
     timeout: 15000,
   });
   expect(guestSignups).toHaveLength(0);
-  const turns = ['L5 ' + crypto.randomUUID(), 'Follow-up ' + crypto.randomUUID()];
+  const turns = Array.from({ length: 5 }, (_, i) => 'A' + i + '-' + crypto.randomUUID().slice(0, 8));
   const answers = page
     .locator('.acongm-gpt-msg.is-assistant')
     .filter({ hasText: 'Mock response:' });
@@ -36,7 +37,8 @@ test('guest starts a durable chat via Next, Nest and Supabase', async ({ page })
     const stream = page.waitForResponse((r) => r.url().endsWith('/messages/stream'));
     const model = page.getByRole('combobox', { name: 'DeepSeek 模型' });
     await expect(model).toHaveValue('deepseek-flash');
-    if (index === 1) await model.selectOption('deepseek-v4-pro');
+    const thinking = index % 2 === 1;
+    if (thinking) await model.selectOption('deepseek-v4-pro');
     await composer.fill(prompt);
     await page.getByTitle('发送').click();
     const response = await stream;
@@ -47,13 +49,13 @@ test('guest starts a durable chat via Next, Nest and Supabase', async ({ page })
       expect(body).not.toHaveProperty('parentMessageId');
       threadUrl = response.url();
     } else {
-      expect(body).toHaveProperty('model', 'deepseek-v4-pro');
+      expect(body).toHaveProperty('model', thinking ? 'deepseek-v4-pro' : 'deepseek-flash');
       expect(response.url()).toBe(threadUrl);
       expect(body).toHaveProperty('parentMessageId', expect.stringMatching(/\S/));
     }
     expect(streams).toHaveLength(index + 1);
     const events = streams[index];
-    if (index === 0) expect(events).not.toContain('event: thinking');
+    if (!thinking) expect(events).not.toContain('event: thinking');
     else expect(events).toContain('event: thinking');
     expect(events).toContain('event: persisted');
     expect(events).toContain('event: done');
@@ -66,8 +68,33 @@ test('guest starts a durable chat via Next, Nest and Supabase', async ({ page })
     await expect(answers).toHaveCount(index + 1);
     await expect(answers.last()).toBeVisible();
   }
-  await answers.last().getByRole('button', { name: '思考过程' }).click();
-  await expect(answers.last()).toContainText('Mock thinking:');
-  await expect(answers.first().getByText('思考过程')).toHaveCount(0);
+  const otherThreads = ['B-', 'C-'].map((prefix) => prefix + crypto.randomUUID().slice(0, 8));
+  for (const prompt of otherThreads) {
+    await page.getByRole('button', { name: '新对话' }).click();
+    await expect(page).toHaveURL(/\/$/);
+    await expect(answers).toHaveCount(0);
+    await composer.fill(prompt);
+    await page.getByTitle('发送').click();
+    await expect(answers).toHaveCount(1);
+    await expect(page.locator('.acongm-gpt-sidebar__item-title', { hasText: prompt })).toBeVisible();
+  }
+
+  const userMessages = page.locator('.acongm-gpt-msg.is-user');
+  for (const prompts of [turns, [otherThreads[0]], [otherThreads[1]], turns]) {
+    await page.locator('.acongm-gpt-sidebar__item-title', { hasText: prompts[0] }).click();
+    await expect(userMessages).toHaveCount(prompts.length);
+    await expect(userMessages).toContainText(prompts);
+    await expect(answers).toHaveCount(prompts.length);
+  }
+  for (const index of turns.keys()) {
+    const answer = answers.nth(index);
+    const reasoning = answer.getByRole('button', { name: '思考过程' });
+    if (index % 2 === 1) {
+      await reasoning.click();
+      await expect(answer).toContainText('Mock thinking:');
+    } else {
+      await expect(reasoning).toHaveCount(0);
+    }
+  }
   expect(guestSignups).toHaveLength(1);
 });

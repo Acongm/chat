@@ -2,8 +2,12 @@ import { NextResponse } from 'next/server';
 
 const UPSTREAMS = [
   process.env.AUTH_PUBLIC_CONFIG_URL?.trim(),
-  'https://auth.acongm.com/api/auth/public-config',
-  'https://api.acongm.com/api/auth/public-config',
+  ...(process.env.VERCEL_ENV === 'production'
+    ? [
+        'https://auth.acongm.com/api/auth/public-config',
+        'https://api.acongm.com/api/auth/public-config',
+      ]
+    : []),
 ].filter((url): url is string => Boolean(url));
 
 type PublicConfig = {

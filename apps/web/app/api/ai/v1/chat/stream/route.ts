@@ -9,7 +9,7 @@ export const dynamic = 'force-dynamic';
 
 const UPSTREAM =
   process.env.AI_CHAT_UPSTREAM_URL?.trim() ||
-  'https://api.acongm.com/api/ai/v1/chat/stream';
+  (process.env.VERCEL_ENV === 'production' ? 'https://api.acongm.com/api/ai/v1/chat/stream' : '');
 
 const FORWARD_HEADERS = [
   'content-type',
@@ -23,6 +23,7 @@ const FORWARD_HEADERS = [
 ] as const;
 
 export async function POST(request: NextRequest) {
+  if (!UPSTREAM) return new Response(null, { status: 503 });
   const body = await request.text();
   const headers = new Headers();
   for (const name of FORWARD_HEADERS) {
