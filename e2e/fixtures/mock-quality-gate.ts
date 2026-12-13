@@ -393,7 +393,7 @@ function createChatStore(options: QualityGateMockOptions = {}) {
       chat_id: chatId,
       user_id: userId,
       client_message_id: null,
-      parent_message_id: null,
+      parent_message_id: messagesFor(userId).get(chatId)?.at(-1)?.id ?? null,
       role: 'user',
       parts: [{ type: 'text', text: content }],
       metadata: {},
