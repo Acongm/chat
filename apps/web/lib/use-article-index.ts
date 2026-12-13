@@ -7,32 +7,26 @@ import {
 } from '@acongm-peng/kb-catalog';
 import { loadSummaryV1Snapshot } from '@acongm-peng/agent-session-sdk';
 
-export function useArticleIndex(summariesUrl: string) {
-  const [articles, setArticles] = useState<ArticleIndexEntry[]>([]);
-  const [loading, setLoading] = useState(true);
-  const [error, setError] = useState<string | null>(null);
+export function useArticleIndex(summariesUrl: string, open: boolean) {
+  const [index, setIndex] = useState<{ url: string; articles: ArticleIndexEntry[] }>();
 
   useEffect(() => {
+    if (!open || index?.url === summariesUrl) return;
     let cancelled = false;
-    setLoading(true);
-    setError(null);
     void loadSummaryV1Snapshot(summariesUrl)
       .then((snapshot) => {
-        if (cancelled) return;
-        setArticles(buildArticleIndex(snapshot.files ?? {}));
+        if (!cancelled) {
+          setIndex({ url: summariesUrl, articles: buildArticleIndex(snapshot.files ?? {}) });
+        }
       })
-      .catch((err) => {
-        if (cancelled) return;
-        setError(err instanceof Error ? err.message : '加载文章索引失败');
-        setArticles([]);
-      })
-      .finally(() => {
-        if (!cancelled) setLoading(false);
+      .catch((error: unknown) => {
+        // Module search stays available. Reopening retries via the SDK.
+        if (!cancelled) console.warn('[chat] Could not load article index', error);
       });
     return () => {
       cancelled = true;
     };
-  }, [summariesUrl]);
+  }, [open, summariesUrl, index?.url]);
 
-  return { articles, loading, error };
+  return index?.url === summariesUrl ? index.articles : undefined;
 }

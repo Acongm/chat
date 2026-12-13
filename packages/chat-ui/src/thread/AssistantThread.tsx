@@ -1,18 +1,17 @@
 'use client';
 
-import { useState, type FormEvent } from 'react';
+import { lazy, Suspense, useState, type FormEvent } from 'react';
 import {
   ActionBarPrimitive,
   AuiIf,
   useAuiState,
   ComposerPrimitive,
+  MessagePartPrimitive,
   MessagePrimitive,
   ThreadPrimitive,
   type ReasoningMessagePartProps,
   useMessagePartText,
 } from '@assistant-ui/react';
-import { MarkdownTextPrimitive } from '@assistant-ui/react-markdown';
-import remarkGfm from 'remark-gfm';
 import {
   ArrowUp,
   Brain,
@@ -31,15 +30,20 @@ import { ChatQuickTags } from './ChatQuickTags';
 
 import { assistantErrorText } from './assistant-error';
 
-function AssistantMarkdown() {
-  const running = useAuiState((s) => s.message.status?.type === 'running');
-  return (
-    <MarkdownTextPrimitive
-      remarkPlugins={[remarkGfm]}
-      className={running ? 'acongm-gpt-md is-streaming' : 'acongm-gpt-md'}
-    />
-  );
-}
+const PlainAnswer = () => <MessagePartPrimitive.Text className="acongm-gpt-md" />;
+
+const Markdown = lazy(() =>
+  import('./AssistantMarkdown').catch((error: unknown) => {
+    console.warn('[chat-ui] Could not load Markdown renderer', error);
+    return { default: PlainAnswer };
+  }),
+);
+
+const AssistantMarkdown = () => (
+  <Suspense fallback={<PlainAnswer />}>
+    <Markdown />
+  </Suspense>
+);
 
 function UserText() {
   const part = useMessagePartText();

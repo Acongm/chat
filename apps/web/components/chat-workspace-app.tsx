@@ -99,18 +99,17 @@ function MentionOverlay({
   summariesUrl: string;
 }) {
   const { mention, closeMention, toggleChip } = useKnowledgeUi();
-  const articleIndex = useArticleIndex(summariesUrl);
-  const mentionHits = useMemo(
-    () =>
-      searchKnowledgeCatalog({
-        registry,
-        isolation,
-        articles: articleIndex.articles,
-        query: mention.query,
-        limit: 16,
-      }),
-    [registry, isolation, articleIndex.articles, mention.query],
-  );
+  const articles = useArticleIndex(summariesUrl, mention.open);
+  const mentionHits = useMemo(() => {
+    if (!mention.open) return [];
+    return searchKnowledgeCatalog({
+      registry,
+      isolation,
+      articles,
+      query: mention.query,
+      limit: 16,
+    });
+  }, [registry, isolation, articles, mention.open, mention.query]);
 
   return (
     <KnowledgeMentionMenu

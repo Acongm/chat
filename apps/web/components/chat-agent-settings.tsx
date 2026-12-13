@@ -38,6 +38,7 @@ export function ChatAgentSettings() {
 
 function AgentSettingsForm({ session }: { session: ReturnType<typeof useSession> }) {
   const { accessToken, ensureGuestAuth, loading } = session;
+  const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
   const [dirty, setDirty] = useState({ prompt: false, skills: false });
   const [defaultPrompt, setDefaultPrompt] = useState('');
@@ -47,11 +48,12 @@ function AgentSettingsForm({ session }: { session: ReturnType<typeof useSession>
   const [saved, setSaved] = useState(false);
 
   useEffect(() => {
-    if (!accessToken || ready) return;
+    if (!open || !accessToken || ready) return;
     let cancelled = false;
     void getUserSettings({ accessToken })
       .then((settings) => {
         if (cancelled) return;
+        setError(null);
         setDefaultPrompt(settings.chat?.defaultPrompt ?? '');
         setSkills(settings.chat?.skills ?? []);
         setReady(true);
@@ -64,7 +66,7 @@ function AgentSettingsForm({ session }: { session: ReturnType<typeof useSession>
     return () => {
       cancelled = true;
     };
-  }, [accessToken, ready]);
+  }, [open, accessToken, ready]);
 
   async function saveAgentConfig() {
     if (busy || (!dirty.prompt && !dirty.skills)) return;
@@ -102,7 +104,10 @@ function AgentSettingsForm({ session }: { session: ReturnType<typeof useSession>
   const canAddSkill = skills.length < AGENT_SKILLS_MAX_COUNT;
 
   return (
-    <details className="space-y-2 rounded-md px-1 py-1">
+    <details
+      className="space-y-2 rounded-md px-1 py-1"
+      onToggle={(event) => setOpen(event.currentTarget.open)}
+    >
       <summary className="cursor-pointer text-sm text-muted-foreground hover:text-accent-foreground">
         Agent 配置
       </summary>

@@ -20,13 +20,49 @@ async function sendPrompt(page: Page, text: string) {
 }
 
 test.describe('Platform v2 quality gate browser smoke (#37)', () => {
-  test('opens a typable guest composer', async ({ page }) => {
+  test('opens a guest composer and loads knowledge and settings only on demand', async ({ page }) => {
     await installQualityGateMocks(page);
+    let snapshots = 0;
+    let settings = 0;
+    await page.route('**/summaries-v1.json', (route) => {
+      snapshots += 1;
+      return route.fulfill({
+        json: { version: 1, files: { '/JavaScript/FirstArticle.mdx': { status: 'success' } } },
+      });
+    });
+    page.on('request', (request) => {
+      if (new URL(request.url()).pathname === '/api/user/settings') settings += 1;
+    });
+    const restored = page.waitForResponse(/\/api\/chats(\?|$)/);
     await page.goto('/');
 
     const composer = await readyComposer(page);
     await expect(composer).toHaveAttribute('placeholder', /有什么可以帮忙的/);
     await expect(page.getByRole('button', { name: '登录' })).toBeVisible();
+    await restored;
+    await composer.fill('draft');
+    expect([snapshots, settings]).toEqual([0, 0]);
+
+    await page.getByRole('button', { name: '添加知识' }).click();
+    const article = page.getByRole('option', { name: /FirstArticle/ });
+    await expect(article).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('listbox')).toBeHidden();
+    await composer.fill('draft @FirstArticle');
+    await expect(article).toBeVisible();
+    await page.keyboard.press('Escape');
+    expect([snapshots, settings]).toEqual([1, 0]);
+
+    const agent = page.getByText('Agent 配置', { exact: true });
+    await agent.click();
+    const prompt = page.locator('#chat-default-prompt');
+    await prompt.fill('unsaved prompt');
+    await agent.click();
+    await expect(prompt).toBeHidden();
+    await agent.click();
+    await expect(prompt).toHaveValue('unsaved prompt');
+    await expect(composer).toHaveValue('draft @FirstArticle');
+    expect([snapshots, settings]).toEqual([1, 1]);
   });
 
   test('creates a chat, sends a message, and renders streamed assistant reply', async ({
@@ -39,6 +75,7 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     await expect(page.getByText(FIRST_ASSISTANT_REPLY)).toBeVisible({
       timeout: 30_000,
     });
+    await expect(page.locator('.acongm-gpt-md p')).toHaveText(FIRST_ASSISTANT_REPLY);
     await expect(page.getByText('hello quality gate').first()).toBeVisible();
   });
 
