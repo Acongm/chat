@@ -38,7 +38,7 @@ jobs:
         uses: actions/checkout@v7
         with:
           repository: Acongm/node-vercel-starter
-          ref: 0789b3cd43921a12dddcb123570f23459d58f4b5
+          ref: 91dec69ba59fb1fe66d2b090f2ff229029f3eeb8
           path: .l5-api
           persist-credentials: false
 
