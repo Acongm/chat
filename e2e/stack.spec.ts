@@ -1,0 +1,42 @@
+import { expect, test } from '@playwright/test';
+
+test('guest starts a durable chat via Next, Nest and Supabase', async ({ page }) => {
+  test.skip(
+    !process.env.L5_SUPABASE_URL && !process.env.CI,
+    'Requires the isolated Supabase stack',
+  );
+  expect(process.env.L5_SUPABASE_URL).toMatch(/^http:\/\/(127\.0\.0\.1|localhost):\d+$/);
+  const guestSignups: string[] = [];
+  page.on('request', (request) => {
+    if (request.url().includes('/auth/v1/signup') && request.method() === 'POST')
+      guestSignups.push(request.url());
+  });
+  await page.goto('/');
+
+  const composer = page.locator('.acongm-gpt-composer__input');
+  await expect(composer).toBeEnabled({ timeout: 30000 });
+  await expect(page.getByRole('button', { name: '登录', exact: true }).first()).toBeVisible({
+    timeout: 15000,
+  });
+  expect(guestSignups).toHaveLength(0);
+  const prompt = 'L5 ' + crypto.randomUUID();
+  const stream = page.waitForResponse((r) => r.url().endsWith('/messages/stream'));
+  await composer.fill(prompt);
+  await page.getByTitle('发送').click();
+  const response = await stream;
+  expect(response.status()).toBe(201);
+  const events = await response.text();
+  expect(events).toContain('event: persisted');
+  expect(events).toContain('event: done');
+  expect(events).not.toContain('event: error');
+  const answer = page
+    .locator('.acongm-gpt-msg.is-assistant')
+    .filter({ hasText: 'Mock response:' });
+  await expect(answer).toBeVisible();
+  await page.reload();
+
+  await expect(composer).toBeEnabled({ timeout: 30000 });
+  await expect(page.locator('.acongm-gpt-msg.is-user')).toContainText(prompt);
+  await expect(answer).toBeVisible();
+  expect(guestSignups).toHaveLength(1);
+});

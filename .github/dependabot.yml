@@ -5,7 +5,8 @@ updates:
     schedule:
       interval: weekly
     allow:
-      - dependency-name: "@assistant-ui/*"
+      - dependency-name: "@assistant-ui/react"
+      - dependency-name: "@assistant-ui/react-markdown"
     groups:
       assistant-ui:
         patterns: ["@assistant-ui/*"]

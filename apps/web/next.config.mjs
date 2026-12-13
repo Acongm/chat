@@ -10,7 +10,6 @@ const config = {
     '@acongm-peng/agent-session-sdk',
     '@acongm-peng/assistant-ui-theme',
     '@acongm-peng/auth-client',
-    '@acongm-peng/config',
   ],
 };
 
