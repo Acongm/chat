@@ -280,12 +280,6 @@ function WorkspaceInner({
     navigateWithChips('/', chips);
   };
 
-  const handleSelectThread = async (id: string) => {
-    await threads.selectThread(id);
-    setRuntimeKey(`chat:${id}`);
-    navigateWithChips(`/t/${id}`, chips);
-  };
-
   const handleDeleteThread = async (id: string) => {
     const wasActive = threads.activeThreadId === id;
     await threads.removeThread(id);
@@ -320,7 +314,11 @@ function WorkspaceInner({
           authSlot={<ChatAccountMenu auth={auth} onSignedOut={handleSignedOut} />}
           onNewThread={handleNewThread}
           onSelectThread={(id) => {
-            void handleSelectThread(id);
+            if (id === threads.activeThreadId) {
+              if (threads.historyError) void threads.selectThread(id);
+              return;
+            }
+            navigateWithChips(`/t/${id}`, chips);
           }}
           onDeleteThread={(id) => {
             void handleDeleteThread(id);

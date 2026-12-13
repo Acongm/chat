@@ -190,6 +190,60 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     });
   });
 
+  test('a failed history load can retry the same URL from the sidebar', async ({ page }) => {
+    await installQualityGateMocks(page, { paginatedMessages: true });
+    await page.route(
+      (url) => url.pathname === '/api/chats/' + MOCK_CHAT_ID,
+      (route) => route.fulfill({ status: 503, json: { message: 'history unavailable' } }),
+      { times: 1 },
+    );
+    await page.goto('/t/' + MOCK_CHAT_ID);
+    const input = page.locator('.acongm-gpt-composer__input');
+    await expect(input).toHaveAttribute('placeholder', 'history unavailable');
+    await expect(input).toBeDisabled();
+    await page.getByText('分页历史会话', { exact: true }).click();
+    await expect(page.getByText('历史消息 240', { exact: true })).toBeVisible();
+    await expect(input).toBeEnabled();
+  });
+
+  test('selecting history navigates once and a late page cannot replace a new draft', async ({ page }) => {
+    await installQualityGateMocks(page, { paginatedMessages: true });
+    const thread = '/t/' + MOCK_CHAT_ID;
+    const detail = '/api/chats/' + MOCK_CHAT_ID;
+    let reads = 0;
+    page.on('request', (request) => {
+      if (new URL(request.url()).pathname === detail && request.method() === 'GET') reads++;
+    });
+    await page.goto('/');
+    await page.getByText('分页历史会话', { exact: true }).click();
+    await expect(page).toHaveURL(thread);
+    await expect(page.getByText('历史消息 240', { exact: true })).toBeVisible();
+    await expect(page.getByText('历史消息 1', { exact: true })).toHaveCount(0);
+    expect(reads).toBe(1);
+
+    let release!: () => void;
+    const hold = new Promise<void>((resolve) => { release = resolve; });
+    const older = (url: URL) => url.pathname === detail + '/messages' && url.searchParams.has('before');
+    await page.route(older, async (route) => {
+      await hold;
+      await route.fallback();
+    });
+    const pending = page.waitForRequest((request) => older(new URL(request.url())));
+    const viewport = page.locator('.acongm-gpt-thread__viewport');
+    await viewport.evaluate((node) => node.scrollTo(0, 0));
+    await pending;
+    await page.getByRole('button', { name: '新对话' }).click();
+    await expect(page).toHaveURL('/');
+    const draft = await readyComposer(page);
+    await draft.fill('new draft');
+    const late = page.waitForResponse((response) => older(new URL(response.url())));
+    release();
+    await late;
+    await expect(draft).toHaveValue('new draft');
+    await expect(page.getByText(/^历史消息 /)).toHaveCount(0);
+    await expect(page.getByText('正在加载更早的消息…')).toHaveCount(0);
+  });
+
   test('sidebar list failure does not block composer send', async ({ page }) => {
     await installQualityGateMocks(page, { failSidebarList: true });
     await page.goto('/');
