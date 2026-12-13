@@ -96,5 +96,29 @@ test('guest starts a durable chat via Next, Nest and Supabase', async ({ page })
       await expect(reasoning).toHaveCount(0);
     }
   }
+  // The protocol checks above buffer SSE. Observe a live turn before releasing each next chunk.
+  await page.unroute('**/messages/stream');
+  const advance = async (stage: 'stage' | 'answer' | 'finish') => {
+    const response = await page.request.post('http://127.0.0.1:3103/' + stage);
+    expect(response.status()).toBe(204);
+  };
+  await advance('stage');
+  await page.getByRole('combobox', { name: 'DeepSeek 模型' }).selectOption('deepseek-v4-pro');
+  await composer.fill('Verify incremental rendering');
+  await page.getByTitle('发送').click();
+  const latest = page.locator('.acongm-gpt-msg.is-assistant').last();
+  await expect(latest.getByRole('button', { name: '思考中…' })).toBeVisible({ timeout: 15000 });
+  await expect(latest.getByText(/Mock thinking:/)).toBeVisible();
+  await expect(latest).not.toContainText('Mock response:');
+  const stop = page.getByTitle('停止');
+  await expect(stop).toBeVisible();
+  await advance('answer');
+  const answer = page.getByText('Mock response: staged answer', { exact: true });
+  await expect(answer).toBeVisible();
+  await expect(stop).toBeVisible();
+  await advance('finish');
+  await expect(stop).toHaveCount(0);
+  await page.reload();
+  await expect(answer).toBeVisible({ timeout: 15000 });
   expect(guestSignups).toHaveLength(1);
 });
