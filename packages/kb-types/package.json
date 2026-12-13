@@ -1,6 +1,6 @@
 {
   "name": "@acongm-peng/kb-types",
-  "version": "0.3.0",
+  "version": "0.3.1",
   "description": "ChatV1 / SummariesV1 shared types for acongm platform",
   "type": "module",
   "sideEffects": false,
