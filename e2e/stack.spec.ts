@@ -19,24 +19,45 @@ test('guest starts a durable chat via Next, Nest and Supabase', async ({ page })
     timeout: 15000,
   });
   expect(guestSignups).toHaveLength(0);
-  const prompt = 'L5 ' + crypto.randomUUID();
-  const stream = page.waitForResponse((r) => r.url().endsWith('/messages/stream'));
-  await composer.fill(prompt);
-  await page.getByTitle('发送').click();
-  const response = await stream;
-  expect(response.status()).toBe(201);
-  const events = await response.text();
-  expect(events).toContain('event: persisted');
-  expect(events).toContain('event: done');
-  expect(events).not.toContain('event: error');
-  const answer = page
+  const turns = ['L5 ' + crypto.randomUUID(), 'Follow-up ' + crypto.randomUUID()];
+  const answers = page
     .locator('.acongm-gpt-msg.is-assistant')
     .filter({ hasText: 'Mock response:' });
-  await expect(answer).toBeVisible();
-  await page.reload();
-
-  await expect(composer).toBeEnabled({ timeout: 30000 });
-  await expect(page.locator('.acongm-gpt-msg.is-user')).toContainText(prompt);
-  await expect(answer).toBeVisible();
+  // Chromium may release the SSE body when the SDK closes the reader at done.
+  // Capture the real upstream response before passing it unchanged to the UI.
+  const streams: string[] = [];
+  await page.route('**/messages/stream', async (route) => {
+    const upstream = await route.fetch();
+    streams.push(await upstream.text());
+    await route.fulfill({ response: upstream });
+  });
+  let threadUrl: string | undefined;
+  for (const [index, prompt] of turns.entries()) {
+    const stream = page.waitForResponse((r) => r.url().endsWith('/messages/stream'));
+    await composer.fill(prompt);
+    await page.getByTitle('发送').click();
+    const response = await stream;
+    expect(response.status()).toBe(201);
+    const body: unknown = response.request().postDataJSON();
+    if (index === 0) {
+      expect(body).not.toHaveProperty('parentMessageId');
+      threadUrl = response.url();
+    } else {
+      expect(response.url()).toBe(threadUrl);
+      expect(body).toHaveProperty('parentMessageId', expect.stringMatching(/\S/));
+    }
+    expect(streams).toHaveLength(index + 1);
+    const events = streams[index];
+    expect(events).toContain('event: persisted');
+    expect(events).toContain('event: done');
+    expect(events).not.toContain('event: error');
+    await expect(answers).toHaveCount(index + 1);
+    await expect(answers.last()).toBeVisible();
+    await page.reload();
+    await expect(composer).toBeEnabled({ timeout: 30000 });
+    await expect(page.locator('.acongm-gpt-msg.is-user')).toContainText(turns.slice(0, index + 1));
+    await expect(answers).toHaveCount(index + 1);
+    await expect(answers.last()).toBeVisible();
+  }
   expect(guestSignups).toHaveLength(1);
 });
