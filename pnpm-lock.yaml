@@ -19,8 +19,8 @@ importers:
         version: 19.2.8(react@19.2.8)
     devDependencies:
       '@acongm-peng/config':
-        specifier: git+https://github.com/Acongm/auth.git#a9f89dbdf1ff18f25a8aca50436566aad9a0b571&path:packages/config
-        version: https://codeload.github.com/Acongm/auth/tar.gz/a9f89dbdf1ff18f25a8aca50436566aad9a0b571#path:packages/config
+        specifier: 0.3.0
+        version: 0.3.0
       '@playwright/test':
         specifier: ^1.55.0
         version: 1.62.1
@@ -34,8 +34,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/assistant-ui-theme
       '@acongm-peng/auth-client':
-        specifier: git+https://github.com/Acongm/auth.git#a9f89dbdf1ff18f25a8aca50436566aad9a0b571&path:packages/auth-client
-        version: https://codeload.github.com/Acongm/auth/tar.gz/a9f89dbdf1ff18f25a8aca50436566aad9a0b571#path:packages/auth-client(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: 0.3.0
+        version: 0.3.0(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@acongm-peng/chat-ui':
         specifier: workspace:*
         version: link:../../packages/chat-ui
@@ -164,8 +164,8 @@ importers:
         version: 4.0.1
     devDependencies:
       '@acongm-peng/auth-client':
-        specifier: git+https://github.com/Acongm/auth.git#a9f89dbdf1ff18f25a8aca50436566aad9a0b571&path:packages/auth-client
-        version: https://codeload.github.com/Acongm/auth/tar.gz/a9f89dbdf1ff18f25a8aca50436566aad9a0b571#path:packages/auth-client(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: 0.3.0
+        version: 0.3.0(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@types/node':
         specifier: ^22.17.0
         version: 22.20.1
@@ -209,16 +209,14 @@ importers:
 
 packages:
 
-  '@acongm-peng/auth-client@https://codeload.github.com/Acongm/auth/tar.gz/a9f89dbdf1ff18f25a8aca50436566aad9a0b571#path:packages/auth-client':
-    resolution: {path: packages/auth-client, tarball: https://codeload.github.com/Acongm/auth/tar.gz/a9f89dbdf1ff18f25a8aca50436566aad9a0b571}
-    version: 0.3.0
+  '@acongm-peng/auth-client@0.3.0':
+    resolution: {integrity: sha512-fQ2mT0JEjdQO2GnEeJZjkrVBSbVxFMcJczHnmeVeQCyvPl6KT1MXtQymOJBl39yVsU5eg7Myyglw1iwpNyJpVQ==}
     peerDependencies:
       '@supabase/supabase-js': ^2.49.1
       react: ^19.0.0
 
-  '@acongm-peng/config@https://codeload.github.com/Acongm/auth/tar.gz/a9f89dbdf1ff18f25a8aca50436566aad9a0b571#path:packages/config':
-    resolution: {path: packages/config, tarball: https://codeload.github.com/Acongm/auth/tar.gz/a9f89dbdf1ff18f25a8aca50436566aad9a0b571}
-    version: 0.3.0
+  '@acongm-peng/config@0.3.0':
+    resolution: {integrity: sha512-taXOqQbXhEESsxPNYCVmTo+Xj4NHuNJX9vR4DuPBbhq6619WC7I3usgS0QHw0c7OPkmT+p6HJNj0xJ2OWGoa7A==}
     hasBin: true
 
   '@alloc/quick-lru@5.2.0':
@@ -2183,7 +2181,7 @@ onlyBuiltDependencies:
 
 snapshots:
 
-  '@acongm-peng/auth-client@https://codeload.github.com/Acongm/auth/tar.gz/a9f89dbdf1ff18f25a8aca50436566aad9a0b571#path:packages/auth-client(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@acongm-peng/auth-client@0.3.0(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@base-ui/react': 1.6.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@supabase/ssr': 0.6.1(@supabase/supabase-js@2.112.1)
@@ -2195,7 +2193,7 @@ snapshots:
       - date-fns
       - react-dom
 
-  '@acongm-peng/config@https://codeload.github.com/Acongm/auth/tar.gz/a9f89dbdf1ff18f25a8aca50436566aad9a0b571#path:packages/config':
+  '@acongm-peng/config@0.3.0':
     dependencies:
       yaml: 2.9.0
 

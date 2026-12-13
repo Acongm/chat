@@ -27,7 +27,7 @@
   },
   "devDependencies": {
     "@playwright/test": "^1.55.0",
-    "@acongm-peng/config": "git+https://github.com/Acongm/auth.git#a9f89dbdf1ff18f25a8aca50436566aad9a0b571&path:packages/config"
+    "@acongm-peng/config": "0.3.0"
   },
   "pnpm": {
     "onlyBuiltDependencies": [
