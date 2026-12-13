@@ -18,8 +18,7 @@
     "ui:diff": "acongm-ui diff core-ui",
     "ui:drift": "acongm-ui-check",
     "test:e2e": "playwright test",
-    "test:e2e:ui": "playwright test --ui",
-    "test:e2e:live": "playwright test --config=playwright.live.config.ts"
+    "test:e2e:ui": "playwright test --ui"
   },
   "dependencies": {
     "next": "^16.2.12",

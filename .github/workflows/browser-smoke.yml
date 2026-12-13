@@ -1,6 +1,7 @@
 name: Chat browser smoke (#37)
 
 on:
+  workflow_call:
   pull_request:
   push:
     branches:
@@ -12,7 +13,7 @@ permissions:
 jobs:
   browser-smoke:
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 25
     steps:
       - name: Checkout
         uses: actions/checkout@v7
@@ -30,5 +31,45 @@ jobs:
       - name: Install Playwright browsers
         run: pnpm exec playwright install chromium --with-deps
 
-      - name: Browser quality gate smoke
-        run: pnpm test:e2e
+      - name: Exercise browser failure and recovery paths
+        run: pnpm exec playwright test e2e/quality-gate-smoke.spec.ts
+
+      - name: Check out the verified Nest API and migrations
+        uses: actions/checkout@v7
+        with:
+          repository: Acongm/node-vercel-starter
+          ref: 0789b3cd43921a12dddcb123570f23459d58f4b5
+          path: .l5-api
+          persist-credentials: false
+
+      - uses: supabase/setup-cli@v3
+        with:
+          version: 2.112.0
+
+      - name: Start disposable Auth, PostgREST and Nest with a mock model
+        working-directory: .l5-api
+        env:
+          PORT: '3100'
+          DATA_MODE: memory
+          FILE_MODE: memory
+          AUTH_MODE: none
+          AI_PROVIDER: mock
+        run: |
+          npm ci
+          npm run build
+          supabase start -x studio,storage-api,imgproxy,edge-runtime,realtime,logflare,vector,supavisor
+          supabase status -o env > "$RUNNER_TEMP/stack.env"
+          source "$RUNNER_TEMP/stack.env"
+          test -n "$ANON_KEY" && test -n "$SERVICE_ROLE_KEY"
+          SUPABASE_URL="$API_URL" SUPABASE_PUBLISHABLE_KEY="$ANON_KEY" SUPABASE_SERVICE_ROLE_KEY="$SERVICE_ROLE_KEY" \
+            node dist/src/main.js > "$RUNNER_TEMP/api.log" 2>&1 &
+          echo "L5_SUPABASE_URL=$API_URL" >> "$GITHUB_ENV"
+          echo "L5_SUPABASE_KEY=$ANON_KEY" >> "$GITHUB_ENV"
+          for i in {1..30}; do
+            if [[ "$(curl -so /dev/null -w '%{http_code}' http://127.0.0.1:3100/api/user/me)" = 401 ]]; then exit 0; fi
+            sleep 1
+          done
+          exit 1
+
+      - name: Verify browser to Supabase through Next and Nest
+        run: pnpm exec playwright test e2e/stack.spec.ts --retries=0
