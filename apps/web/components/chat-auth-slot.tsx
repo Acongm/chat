@@ -2,4 +2,4 @@ export {
   ChatAuthSlot,
   type ChatAuthIdentity,
   type ChatAuthSlotProps,
-} from '@acongm/chat-ui/integration';
+} from '@acongm-peng/chat-ui/integration';

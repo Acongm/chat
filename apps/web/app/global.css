@@ -1,9 +1,9 @@
 @import 'tailwindcss';
-@import '@acongm/ui-theme/tokens.css';
-@import '@acongm/ui-theme/auth.css';
-@import '@acongm/ui-theme/chat.css';
-@import '@acongm/assistant-ui-theme/assistant-ui.css';
-@import '@acongm/chat-ui/styles.css';
+@import '@acongm-peng/ui-theme/tokens.css';
+@import '@acongm-peng/ui-theme/auth.css';
+@import '@acongm-peng/ui-theme/chat.css';
+@import '@acongm-peng/assistant-ui-theme/assistant-ui.css';
+@import '@acongm-peng/chat-ui/styles.css';
 
 html,
 body {

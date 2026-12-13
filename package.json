@@ -10,13 +10,13 @@
     "dev": "pnpm --filter web dev",
     "build": "pnpm --filter web build",
     "start": "pnpm --filter web start",
-    "types:check": "pnpm -r --filter @acongm/* --filter web types:check",
-    "ui:list": "node scripts/ui-registry.mjs list",
-    "ui:view": "node scripts/ui-registry.mjs view core-ui",
-    "ui:add": "node scripts/ui-registry.mjs add core-ui",
-    "ui:sync": "node scripts/ui-registry.mjs sync core-ui",
-    "ui:diff": "node scripts/ui-registry.mjs diff core-ui",
-    "ui:drift": "node scripts/check-ui-drift.mjs",
+    "types:check": "pnpm -r --filter '@acongm-peng/*' --filter web types:check",
+    "ui:list": "acongm-ui list",
+    "ui:view": "acongm-ui view core-ui",
+    "ui:add": "acongm-ui add core-ui",
+    "ui:sync": "acongm-ui sync core-ui",
+    "ui:diff": "acongm-ui diff core-ui",
+    "ui:drift": "acongm-ui-check",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui",
     "test:e2e:live": "playwright test --config=playwright.live.config.ts"
@@ -27,9 +27,17 @@
     "react-dom": "^19.2.0"
   },
   "devDependencies": {
-    "@playwright/test": "^1.55.0"
+    "@playwright/test": "^1.55.0",
+    "@acongm-peng/config": "0.3.0"
   },
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild", "sharp"]
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "sharp"
+    ],
+    "overrides": {
+      "@acongm-peng/config": "git+https://github.com/Acongm/auth.git#a9f89dbdf1ff18f25a8aca50436566aad9a0b571&path:packages/config",
+      "@acongm-peng/auth-client": "git+https://github.com/Acongm/auth.git#a9f89dbdf1ff18f25a8aca50436566aad9a0b571&path:packages/auth-client"
+    }
   }
 }

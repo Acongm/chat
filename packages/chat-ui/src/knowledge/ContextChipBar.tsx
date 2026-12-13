@@ -1,6 +1,6 @@
 'use client';
 
-import type { KnowledgeRef } from '@acongm/kb-catalog';
+import type { KnowledgeRef } from '@acongm-peng/kb-catalog';
 
 export type ContextChipBarProps = {
   chips: KnowledgeRef[];

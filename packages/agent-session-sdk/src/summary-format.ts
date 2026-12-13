@@ -1,4 +1,4 @@
-import type { SummaryV1Data } from '@acongm/kb-types';
+import type { SummaryV1Data } from '@acongm-peng/kb-types';
 
 const FALLBACK: SummaryV1Data = {
   summary: '暂无摘要',

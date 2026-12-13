@@ -1,6 +1,6 @@
 'use client';
 
-import type { ChatUiMessage } from '@acongm/kb-types';
+import type { ChatUiMessage } from '@acongm-peng/kb-types';
 import { DocChatRuntimeProvider } from './runtime/DocChatRuntimeProvider';
 import { AssistantThread } from './thread/AssistantThread';
 import { useChatUi } from './ChatUiProvider';

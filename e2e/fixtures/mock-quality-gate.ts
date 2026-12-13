@@ -53,6 +53,7 @@ type MessageRow = {
 
 export type QualityGateMockOptions = {
   streamDelayMs?: number;
+  truncated?: boolean;
   failFirstStream?: boolean;
   longFirstReply?: boolean;
   seedLongThread?: boolean;
@@ -614,7 +615,7 @@ function createChatStore(options: QualityGateMockOptions = {}) {
         return route.fulfill({
           status: 201,
           contentType: 'text/event-stream',
-          body: chunks.join(''),
+          body: (routeOptions.truncated ? chunks.slice(0, -2) : chunks).join(''),
         });
       } catch {
         return undefined;

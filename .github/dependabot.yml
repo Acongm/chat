@@ -1,0 +1,11 @@
+version: 2
+updates:
+  - package-ecosystem: npm
+    directory: /
+    schedule:
+      interval: weekly
+    allow:
+      - dependency-name: "@assistant-ui/*"
+    groups:
+      assistant-ui:
+        patterns: ["@assistant-ui/*"]

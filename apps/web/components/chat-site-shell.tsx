@@ -5,7 +5,7 @@ import {
   ChatFullscreen,
   ChatUiProvider,
   type DocChatContext,
-} from '@acongm/chat-ui';
+} from '@acongm-peng/chat-ui';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { portalDocUrl } from '@/lib/portal-links';

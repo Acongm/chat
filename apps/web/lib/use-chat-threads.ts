@@ -3,4 +3,4 @@ export {
   type SeedStatus,
   type UseChatThreadsOptions,
   type UseChatThreadsResult,
-} from '@acongm/chat-ui/integration';
+} from '@acongm-peng/chat-ui/integration';

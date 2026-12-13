@@ -1,10 +1,11 @@
 import type {
   SummariesV1Snapshot,
   SummaryV1LookupResult,
-} from '@acongm/kb-types';
+} from '@acongm-peng/kb-types';
 import { formatSummaryMessage, normalizeSummaryData } from './summary-format';
 
-let snapshotPromise: Promise<SummariesV1Snapshot> | null = null;
+export const DEFAULT_SUMMARIES_URL = '/summaries-v1.json';
+const snapshots = new Map<string, Promise<SummariesV1Snapshot>>();
 
 export function summaryPathVariants(pagePath: string): string[] {
   const normalized = pagePath.startsWith('/') ? pagePath : `/${pagePath}`;
@@ -47,21 +48,23 @@ export function findSummaryV1ByPath(
 }
 
 export async function loadSummaryV1Snapshot(
-  url = '/summaries-v1.json',
+  url = DEFAULT_SUMMARIES_URL,
   options: { signal?: AbortSignal } = {},
 ): Promise<SummariesV1Snapshot> {
-  if (!snapshotPromise) {
-    snapshotPromise = fetch(url, { signal: options.signal })
-      .then((response) => {
-        if (!response.ok) throw new Error('摘要快照加载失败');
-        return response.json() as Promise<SummariesV1Snapshot>;
-      })
-      .catch((error) => {
-        snapshotPromise = null;
-        throw error;
-      });
-  }
-  return snapshotPromise;
+  const load = async () => {
+    const response = await fetch(url, { signal: options.signal });
+    if (!response.ok) throw new Error('摘要快照加载失败');
+    return response.json() as Promise<SummariesV1Snapshot>;
+  };
+  if (options.signal) return load();
+  const cached = snapshots.get(url);
+  if (cached) return cached;
+  const pending = load().catch((error) => {
+    snapshots.delete(url);
+    throw error;
+  });
+  snapshots.set(url, pending);
+  return pending;
 }
 
 export async function loadSummaryV1(
@@ -101,5 +104,5 @@ export function buildSummaryCardContent(
 }
 
 export function clearSummaryV1Snapshot(): void {
-  snapshotPromise = null;
+  snapshots.clear();
 }

@@ -5,7 +5,7 @@ import {
   AuthAccountButton,
   useSession,
   type AuthSessionStatus,
-} from '@acongm/auth-client';
+} from '@acongm-peng/auth-client';
 
 export type ChatAuthIdentity = {
   userId: string;

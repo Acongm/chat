@@ -1,4 +1,4 @@
-import type { ChatV2Message } from '@acongm/kb-types';
+import type { ChatV2Message } from '@acongm-peng/kb-types';
 
 function latestPersistedMessage(
   messages: readonly ChatV2Message[],

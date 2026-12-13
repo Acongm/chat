@@ -9,7 +9,7 @@ import type {
   CreateThreadMessageRequest,
   CreateThreadMessageResponse,
   ChatV1StreamEvent,
-} from '@acongm/kb-types';
+} from '@acongm-peng/kb-types';
 import { getClientId } from './chat-client';
 import { ChatStreamError, parseSseStream } from './chat-stream';
 

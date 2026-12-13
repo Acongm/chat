@@ -1,7 +1,7 @@
 {
   "registry": "Acongm/shadcn-ui",
   "ref": "main",
-  "installRef": "c4dbd6d7ae129bef36f6ae43dc0e8050e54927d1",
+  "installRef": "db1bb10c72e7705a35fe4b0a744fb9a14105e016",
   "workspace": "apps/web",
   "items": [
     {
@@ -16,10 +16,9 @@
       "name": "theme-runtime",
       "source": "registry/acongm/lib/theme.ts",
       "local": "apps/web/lib/theme.ts",
-      "sourceSha": "ef9fc423f005013153986e8cc0674b645e8d2c2f",
-      "localSha": "1fd03fbd83de0ce2551978a2e5edaff08239f37b",
-      "policy": "customized",
-      "note": "Acongm platform integration remains app-local while preserving the shared theme contract."
+      "sourceSha": "84b0d3843caf71cd22ac8f439bb7ef58c7a7c25e",
+      "localSha": "84b0d3843caf71cd22ac8f439bb7ef58c7a7c25e",
+      "policy": "managed"
     },
     {
       "name": "button",

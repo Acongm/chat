@@ -1,6 +1,6 @@
 import { Suspense } from 'react';
 import catalogJson from '@/config/doc-modules.json';
-import type { DocModulesRegistry } from '@acongm/kb-catalog';
+import type { DocModulesRegistry } from '@acongm-peng/kb-catalog';
 import { ChatWorkspaceApp } from '@/components/chat-workspace-app';
 import { Skeleton } from '@/components/ui/skeleton';
 import { loadChatConfig } from '@/lib/chat-config';

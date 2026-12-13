@@ -4,8 +4,8 @@ import { useEffect, useState } from 'react';
 import {
   buildArticleIndex,
   type ArticleIndexEntry,
-} from '@acongm/kb-catalog';
-import { loadSummaryV1Snapshot } from '@acongm/agent-session-sdk';
+} from '@acongm-peng/kb-catalog';
+import { loadSummaryV1Snapshot } from '@acongm-peng/agent-session-sdk';
 
 export function useArticleIndex(summariesUrl: string) {
   const [articles, setArticles] = useState<ArticleIndexEntry[]>([]);

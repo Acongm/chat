@@ -3,14 +3,14 @@ const config = {
   reactStrictMode: true,
   allowedDevOrigins: ['127.0.0.1', 'localhost'],
   transpilePackages: [
-    '@acongm/chat-ui',
-    '@acongm/ui-theme',
-    '@acongm/kb-types',
-    '@acongm/kb-catalog',
-    '@acongm/agent-session-sdk',
-    '@acongm/assistant-ui-theme',
-    '@acongm/auth-client',
-    '@acongm/config',
+    '@acongm-peng/chat-ui',
+    '@acongm-peng/ui-theme',
+    '@acongm-peng/kb-types',
+    '@acongm-peng/kb-catalog',
+    '@acongm-peng/agent-session-sdk',
+    '@acongm-peng/assistant-ui-theme',
+    '@acongm-peng/auth-client',
+    '@acongm-peng/config',
   ],
 };
 
