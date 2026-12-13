@@ -111,8 +111,12 @@ function DocChatRuntimeInner({ context, initialMessages, children }: RuntimeInne
     const thread = runtime.thread;
     const prependHistory = () => {
       const { messages } = thread.getState();
-      if (!messages.length) {
-        if (initialMessages.length) thread.reset(initialMessages);
+      // The page summary can render before the persisted thread has loaded.
+      // It carries no live conversation and may be replaced on first restore.
+      if (messages.every((message) => message.metadata.custom?.isSummary)) {
+        if (initialMessages.length && initialMessages[0].id !== messages[0]?.id) {
+          thread.reset(initialMessages);
+        }
         return;
       }
       const start = initialMessages.findIndex((message) => message.id === messages[0].id);

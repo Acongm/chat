@@ -1,6 +1,6 @@
 {
   "name": "@acongm-peng/chat-ui",
-  "version": "0.3.3",
+  "version": "0.3.4",
   "description": "assistant-ui based ChatDrawer / ChatFullscreen for portal & chat",
   "type": "module",
   "sideEffects": [

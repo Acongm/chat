@@ -60,6 +60,7 @@ export function KnowledgeMentionMenu({
     const onKey = (event: KeyboardEvent) => {
       if (event.isComposing) return;
       if (event.key === 'Escape') {
+        event.stopPropagation();
         event.preventDefault();
         onClose();
         return;
