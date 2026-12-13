@@ -1,4 +1,4 @@
-export { ChatAuthSlot } from './chat-auth-slot';
+export { ChatAccountMenu, ChatAuthSlot } from './chat-auth-slot';
 export type {
   ChatAuthIdentity,
   ChatAuthSlotProps,

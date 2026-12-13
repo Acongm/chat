@@ -34,20 +34,27 @@ test('guest starts a durable chat via Next, Nest and Supabase', async ({ page })
   let threadUrl: string | undefined;
   for (const [index, prompt] of turns.entries()) {
     const stream = page.waitForResponse((r) => r.url().endsWith('/messages/stream'));
+    const model = page.getByRole('combobox', { name: 'DeepSeek 模型' });
+    await expect(model).toHaveValue('deepseek-flash');
+    if (index === 1) await model.selectOption('deepseek-v4-pro');
     await composer.fill(prompt);
     await page.getByTitle('发送').click();
     const response = await stream;
     expect(response.status()).toBe(201);
     const body: unknown = response.request().postDataJSON();
     if (index === 0) {
+      expect(body).toHaveProperty('model', 'deepseek-flash');
       expect(body).not.toHaveProperty('parentMessageId');
       threadUrl = response.url();
     } else {
+      expect(body).toHaveProperty('model', 'deepseek-v4-pro');
       expect(response.url()).toBe(threadUrl);
       expect(body).toHaveProperty('parentMessageId', expect.stringMatching(/\S/));
     }
     expect(streams).toHaveLength(index + 1);
     const events = streams[index];
+    if (index === 0) expect(events).not.toContain('event: thinking');
+    else expect(events).toContain('event: thinking');
     expect(events).toContain('event: persisted');
     expect(events).toContain('event: done');
     expect(events).not.toContain('event: error');
@@ -59,5 +66,8 @@ test('guest starts a durable chat via Next, Nest and Supabase', async ({ page })
     await expect(answers).toHaveCount(index + 1);
     await expect(answers.last()).toBeVisible();
   }
+  await answers.last().getByRole('button', { name: '思考过程' }).click();
+  await expect(answers.last()).toContainText('Mock thinking:');
+  await expect(answers.first().getByText('思考过程')).toHaveCount(0);
   expect(guestSignups).toHaveLength(1);
 });

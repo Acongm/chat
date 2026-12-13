@@ -21,8 +21,6 @@ isolation:
   allowedModules: []
 
 chat:
-  # 开启思考流并在对话中展示「思考过程」面板。
-  enableThinking: true
   historyMode: long
   callSourcePrefix: chat-site
   allowGeneralChat: true

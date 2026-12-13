@@ -15,10 +15,7 @@ function widthToBreakpoint(width: number): ChatBreakpoint {
  * 供 ChatWorkspace 与移动 PanelHost 共用。
  */
 export function useChatBreakpoints(): ChatBreakpoint {
-  const [bp, setBp] = useState<ChatBreakpoint>(() => {
-    if (typeof window === 'undefined') return 'wide';
-    return widthToBreakpoint(window.innerWidth);
-  });
+  const [bp, setBp] = useState<ChatBreakpoint>('wide');
 
   useEffect(() => {
     const sync = () => setBp(widthToBreakpoint(window.innerWidth));

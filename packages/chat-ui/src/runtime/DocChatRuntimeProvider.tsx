@@ -96,8 +96,9 @@ type RuntimeInnerProps = {
  * 仅注入薄 ChatModelAdapter + 初始摘要/历史。
  */
 function DocChatRuntimeInner({ context, initialMessages, children }: RuntimeInnerProps) {
-  const contextRef = useRef(context);
-  contextRef.current = context;
+  const [model, setModel] = useState(context.defaultModel);
+  const contextRef = useRef({ ...context, model });
+  contextRef.current = { ...context, model };
 
   const adapter = useMemo(() => createDocChatModelAdapter(() => contextRef.current), []);
 
@@ -160,7 +161,7 @@ function DocChatRuntimeInner({ context, initialMessages, children }: RuntimeInne
 
   return (
     <AssistantRuntimeProvider runtime={runtime}>
-      <DocChatConfigProvider enableThinking={context.enableThinking ?? true}>
+      <DocChatConfigProvider value={model ? { model, onModelChange: setModel } : null}>
         {children}
       </DocChatConfigProvider>
     </AssistantRuntimeProvider>
