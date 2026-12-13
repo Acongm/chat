@@ -243,6 +243,27 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     await expect(input).toBeEnabled();
   });
 
+  test('loading older history keeps the latest turn and its follow-up', async ({ page }) => {
+    await installQualityGateMocks(page, { paginatedMessages: true });
+    await page.goto('/t/' + MOCK_CHAT_ID);
+    const latest = page.getByText('历史消息 240', { exact: true });
+    await expect(latest).toBeVisible();
+    await sendPrompt(page, '翻页前的追问');
+    const answer = page.getByText(FIRST_ASSISTANT_REPLY, { exact: true });
+    await expect(answer).toBeVisible();
+    await page.locator('.acongm-gpt-thread__viewport').evaluate((node) => node.scrollTo(0, 0));
+    await expect(page.getByText('历史消息 100', { exact: true })).toBeVisible();
+    await expect(answer).toHaveCount(1);
+    await expect(latest).toHaveCount(1);
+    await sendPrompt(page, '翻页后的追问');
+    const followUp = page.getByText(RELOADED_ASSISTANT_REPLY, { exact: true });
+    await expect(followUp).toBeVisible();
+    await page.reload();
+    await expect(followUp).toBeVisible();
+    await expect(answer).toHaveCount(1);
+    await expect(latest).toHaveCount(1);
+  });
+
   test('selecting history navigates once and a late page cannot replace a new draft', async ({ page }) => {
     await installQualityGateMocks(page, { paginatedMessages: true });
     const thread = '/t/' + MOCK_CHAT_ID;

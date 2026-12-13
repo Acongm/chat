@@ -17,3 +17,5 @@ export type {
   UsePageBoundChatOptions,
   UsePageBoundChatResult,
 } from './use-page-bound-chat';
+
+export { useArticleIndex } from './use-article-index';

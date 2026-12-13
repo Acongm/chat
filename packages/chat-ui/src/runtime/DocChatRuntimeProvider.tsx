@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from 'react';
 import {
   AssistantRuntimeProvider,
+  ExportedMessageRepository,
   useLocalRuntime,
   type ThreadMessageLike,
 } from '@assistant-ui/react';
@@ -104,12 +105,40 @@ function DocChatRuntimeInner({ context, initialMessages, children }: RuntimeInne
 
   const runtime = useLocalRuntime(adapter, { initialMessages });
 
-  // Pagination adds older messages to an existing branch. Never reset a running stream.
+  // A history page describes the branch at restore time. Only prepend its missing
+  // ancestors, keeping the live repository (including retries) and selected head.
   useEffect(() => {
-    const { isRunning, messages } = runtime.thread.getState();
-    if (!isRunning && initialMessages.length > messages.length) {
-      runtime.thread.reset([...initialMessages]);
-    }
+    const thread = runtime.thread;
+    const prependHistory = () => {
+      const { messages } = thread.getState();
+      if (!messages.length) {
+        if (initialMessages.length) thread.reset(initialMessages);
+        return;
+      }
+      const start = initialMessages.findIndex((message) => message.id === messages[0].id);
+      if (start <= 0) return;
+
+      const older = ExportedMessageRepository.fromArray(initialMessages.slice(0, start));
+      const parentId = older.messages[start - 1].message.id;
+      const live = thread.export();
+      thread.import({
+        headId: live.headId,
+        messages: [
+          ...older.messages,
+          ...live.messages.map((item) =>
+            item.message.id === messages[0].id ? { ...item, parentId } : item,
+          ),
+        ],
+      });
+    };
+
+    if (!thread.getState().isRunning) return prependHistory();
+    const unsubscribe = thread.subscribe(() => {
+      if (thread.getState().isRunning) return;
+      unsubscribe();
+      prependHistory();
+    });
+    return unsubscribe;
   }, [initialMessages, runtime]);
 
   const durable = Boolean(context.ensureChat || context.chatId);
