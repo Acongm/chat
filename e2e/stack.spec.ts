@@ -23,6 +23,14 @@ test('guest starts a durable chat via Next, Nest and Supabase', async ({ page })
   const answers = page
     .locator('.acongm-gpt-msg.is-assistant')
     .filter({ hasText: 'Mock response:' });
+  // Chromium may release the SSE body when the SDK closes the reader at done.
+  // Capture the real upstream response before passing it unchanged to the UI.
+  const streams: string[] = [];
+  await page.route('**/messages/stream', async (route) => {
+    const upstream = await route.fetch();
+    streams.push(await upstream.text());
+    await route.fulfill({ response: upstream });
+  });
   let threadUrl: string | undefined;
   for (const [index, prompt] of turns.entries()) {
     const stream = page.waitForResponse((r) => r.url().endsWith('/messages/stream'));
@@ -38,7 +46,8 @@ test('guest starts a durable chat via Next, Nest and Supabase', async ({ page })
       expect(response.url()).toBe(threadUrl);
       expect(body).toHaveProperty('parentMessageId', expect.stringMatching(/\S/));
     }
-    const events = await response.text();
+    expect(streams).toHaveLength(index + 1);
+    const events = streams[index];
     expect(events).toContain('event: persisted');
     expect(events).toContain('event: done');
     expect(events).not.toContain('event: error');
