@@ -7,11 +7,11 @@ import {
 } from '@acongm-peng/kb-catalog';
 import { loadSummaryV1Snapshot } from '@acongm-peng/agent-session-sdk';
 
-export function useArticleIndex(summariesUrl: string, open: boolean) {
+export function useArticleIndex(summariesUrl: string | undefined, open: boolean) {
   const [index, setIndex] = useState<{ url: string; articles: ArticleIndexEntry[] }>();
 
   useEffect(() => {
-    if (!open || index?.url === summariesUrl) return;
+    if (!open || !summariesUrl || index?.url === summariesUrl) return;
     let cancelled = false;
     void loadSummaryV1Snapshot(summariesUrl)
       .then((snapshot) => {
@@ -28,5 +28,5 @@ export function useArticleIndex(summariesUrl: string, open: boolean) {
     };
   }, [open, summariesUrl, index?.url]);
 
-  return index?.url === summariesUrl ? index.articles : undefined;
+  return index && index.url === summariesUrl ? index.articles : undefined;
 }

@@ -1,8 +1,9 @@
 'use client';
 
-import { useEffect } from 'react';
-import type { KnowledgeRef, KnowledgeSearchHit } from '@acongm-peng/kb-catalog';
+import { useEffect, useMemo } from 'react';
+import type { ArticleIndexEntry, KnowledgeRef, KnowledgeSearchHit } from '@acongm-peng/kb-catalog';
 import type { ChatUiMessage } from '@acongm-peng/kb-types';
+import { useArticleIndex } from './integration/use-article-index';
 import { ChatDrawer, type ChatDrawerThreadProps } from './ChatDrawer';
 import { ChatTrigger } from './ChatTrigger';
 import { ChatUiProvider, useChatUi } from './ChatUiProvider';
@@ -16,7 +17,7 @@ export type DocsChatShellProps = {
   chips?: KnowledgeRef[];
   onChipsChange?: (chips: KnowledgeRef[]) => void;
   /** 按当前 @/+ 查询返回知识命中（宿主注入 catalog 搜索） */
-  resolveMentionHits?: (query: string) => KnowledgeSearchHit[];
+  resolveMentionHits?: (query: string, articles?: ArticleIndexEntry[]) => KnowledgeSearchHit[];
   mentionHits?: KnowledgeSearchHit[];
   onSelect?: (ref: KnowledgeRef) => void;
 } & ChatDrawerThreadProps;
@@ -69,7 +70,11 @@ function DocsChatShellContent({
     closeMention();
   };
 
-  const hits = resolveMentionHits?.(mention.query) ?? mentionHits ?? [];
+  const articles = useArticleIndex(context.summariesUrl, mention.open);
+  const hits = useMemo(() => {
+    if (!mention.open) return [];
+    return resolveMentionHits?.(mention.query, articles) ?? mentionHits ?? [];
+  }, [mention.open, mention.query, articles, resolveMentionHits, mentionHits]);
 
   return (
     <>

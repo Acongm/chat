@@ -20,10 +20,10 @@ import {
 } from '@acongm-peng/kb-catalog';
 import {
   ChatAccountMenu,
+  useArticleIndex,
   useChatThreads,
 } from '@acongm-peng/chat-ui/integration';
 import { useSession } from '@acongm-peng/auth-client';
-import { useArticleIndex } from '@/lib/use-article-index';
 import { ChatSettingsSlot } from '@/components/chat-settings-slot';
 
 export type ChatWorkspaceAppProps = {
