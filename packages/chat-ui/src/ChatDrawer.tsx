@@ -1,14 +1,11 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useState, type ReactNode } from 'react';
 import Drawer from 'rc-drawer';
 import { X } from 'lucide-react';
 import type { ChatUiMessage } from '@acongm-peng/kb-types';
 import { DocChatRuntimeProvider } from './runtime/DocChatRuntimeProvider';
-import {
-  AssistantThread,
-  type AssistantThreadProps,
-} from './thread/AssistantThread';
+import { AssistantThread, type AssistantThreadProps } from './thread/AssistantThread';
 import { useChatUi } from './ChatUiProvider';
 import type { DocChatContext } from './types';
 
@@ -19,7 +16,7 @@ export type ChatDrawerThreadProps = Pick<
   | 'hasOlderMessages'
   | 'loadingOlder'
   | 'onLoadOlderMessages'
->;
+> & { notice?: ReactNode };
 
 export type ChatDrawerProps = {
   context: DocChatContext;
@@ -54,8 +51,7 @@ function useDrawerLayout(): DrawerLayout {
 
 function ChatDrawerPanel({
   context,
-  seedMessages,
-  open,
+  notice,
   onClose,
   placeholder,
   composerDisabled,
@@ -64,8 +60,6 @@ function ChatDrawerPanel({
   onLoadOlderMessages,
 }: {
   context: DocChatContext;
-  seedMessages?: ChatUiMessage[] | null;
-  open: boolean;
   onClose: () => void;
 } & ChatDrawerThreadProps) {
   return (
@@ -73,9 +67,7 @@ function ChatDrawerPanel({
       <div className="acongm-chat-shell__header">
         <div className="acongm-chat-shell__titles">
           <h3>AI 阅读助手</h3>
-          <p title={context.title || '当前文档'}>
-            {context.title || '当前文档'}
-          </p>
+          <p title={context.title || '当前文档'}>{context.title || '当前文档'}</p>
         </div>
         <button
           type="button"
@@ -88,20 +80,15 @@ function ChatDrawerPanel({
           <span className="acongm-chat-shell__close-label">关闭</span>
         </button>
       </div>
+      {notice}
       <div className="acongm-chat-shell__body">
-        <DocChatRuntimeProvider
-          context={context}
-          active={open}
-          seedMessages={seedMessages}
-        >
-          <AssistantThread
-            placeholder={placeholder}
-            composerDisabled={composerDisabled}
-            hasOlderMessages={hasOlderMessages}
-            loadingOlder={loadingOlder}
-            onLoadOlderMessages={onLoadOlderMessages}
-          />
-        </DocChatRuntimeProvider>
+        <AssistantThread
+          placeholder={placeholder}
+          composerDisabled={composerDisabled}
+          hasOlderMessages={hasOlderMessages}
+          loadingOlder={loadingOlder}
+          onLoadOlderMessages={onLoadOlderMessages}
+        />
       </div>
     </div>
   );
@@ -117,6 +104,7 @@ function ChatDrawerPanel({
 export function ChatDrawer({
   context,
   seedMessages = null,
+  notice,
   placeholder,
   composerDisabled,
   hasOlderMessages,
@@ -137,49 +125,44 @@ export function ChatDrawer({
   const isDesktop = layout === 'desktop';
 
   return (
-    <Drawer
-      open={open}
-      onClose={closePanel}
-      placement={isMobile ? 'bottom' : 'right'}
-      width={
-        isMobile
-          ? '100%'
-          : isDesktop
-            ? 'var(--acongm-chat-width)'
-            : 'min(520px, 88vw)'
-      }
-      height={isMobile ? '100dvh' : undefined}
-      mask={!isDesktop}
-      maskClosable
-      keyboard
-      destroyOnClose
-      getContainer={() => document.body}
-      zIndex={1200}
-      rootClassName={`acongm-chat-rd is-${layout}`}
-      className="acongm-chat-rd__content acongm-chat-root acongm-aui-root"
-      maskClassName="acongm-chat-rd__mask"
-      styles={{
-        mask: {
-          background: 'rgba(20, 22, 31, 0.36)',
-        },
-        wrapper: isDesktop
-          ? {
-              boxShadow: 'var(--acongm-shadow)',
-            }
-          : undefined,
-      }}
-    >
-      <ChatDrawerPanel
-        context={context}
-        seedMessages={seedMessages}
+    <DocChatRuntimeProvider context={context} seedMessages={seedMessages}>
+      <Drawer
+        destroyOnClose
         open={open}
         onClose={closePanel}
-        placeholder={placeholder}
-        composerDisabled={composerDisabled}
-        hasOlderMessages={hasOlderMessages}
-        loadingOlder={loadingOlder}
-        onLoadOlderMessages={onLoadOlderMessages}
-      />
-    </Drawer>
+        placement={isMobile ? 'bottom' : 'right'}
+        width={isMobile ? '100%' : isDesktop ? 'var(--acongm-chat-width)' : 'min(520px, 88vw)'}
+        height={isMobile ? '100dvh' : undefined}
+        mask={!isDesktop}
+        maskClosable
+        keyboard
+        getContainer={() => document.body}
+        zIndex={1200}
+        rootClassName={`acongm-chat-rd is-${layout}`}
+        className="acongm-chat-rd__content acongm-chat-root acongm-aui-root"
+        maskClassName="acongm-chat-rd__mask"
+        styles={{
+          mask: {
+            background: 'rgba(20, 22, 31, 0.36)',
+          },
+          wrapper: isDesktop
+            ? {
+                boxShadow: 'var(--acongm-shadow)',
+              }
+            : undefined,
+        }}
+      >
+        <ChatDrawerPanel
+          context={context}
+          notice={notice}
+          onClose={closePanel}
+          placeholder={placeholder}
+          composerDisabled={composerDisabled}
+          hasOlderMessages={hasOlderMessages}
+          loadingOlder={loadingOlder}
+          onLoadOlderMessages={onLoadOlderMessages}
+        />
+      </Drawer>
+    </DocChatRuntimeProvider>
   );
 }

@@ -7,10 +7,7 @@ import { ChatDrawer, type ChatDrawerThreadProps } from './ChatDrawer';
 import { ChatTrigger } from './ChatTrigger';
 import { ChatUiProvider, useChatUi } from './ChatUiProvider';
 import { KnowledgeMentionMenu } from './knowledge/KnowledgeMentionMenu';
-import {
-  KnowledgeUiProvider,
-  useKnowledgeUi,
-} from './knowledge/KnowledgeUiContext';
+import { KnowledgeUiProvider, useKnowledgeUi } from './knowledge/KnowledgeUiContext';
 import type { DocChatContext } from './types';
 
 export type DocsChatShellProps = {
@@ -31,6 +28,7 @@ function DocsChatShellContent({
   resolveMentionHits,
   onSelect,
   placeholder,
+  notice,
   composerDisabled,
   hasOlderMessages,
   loadingOlder,
@@ -43,13 +41,13 @@ function DocsChatShellContent({
   | 'resolveMentionHits'
   | 'onSelect'
   | 'placeholder'
+  | 'notice'
   | 'composerDisabled'
   | 'hasOlderMessages'
   | 'loadingOlder'
   | 'onLoadOlderMessages'
 >) {
-  const { mention, toggleChip, closeMention, openAttachPicker } =
-    useKnowledgeUi();
+  const { mention, toggleChip, closeMention, openAttachPicker } = useKnowledgeUi();
   const { openPanel } = useChatUi();
 
   useEffect(() => {
@@ -71,8 +69,7 @@ function DocsChatShellContent({
     closeMention();
   };
 
-  const hits =
-    resolveMentionHits?.(mention.query) ?? mentionHits ?? [];
+  const hits = resolveMentionHits?.(mention.query) ?? mentionHits ?? [];
 
   return (
     <>
@@ -81,6 +78,7 @@ function DocsChatShellContent({
         context={context}
         seedMessages={seedMessages}
         placeholder={placeholder}
+        notice={notice}
         composerDisabled={composerDisabled}
         hasOlderMessages={hasOlderMessages}
         loadingOlder={loadingOlder}
@@ -111,6 +109,7 @@ export function DocsChatShell({
   resolveMentionHits,
   onSelect,
   placeholder,
+  notice,
   composerDisabled,
   hasOlderMessages,
   loadingOlder,
@@ -126,6 +125,7 @@ export function DocsChatShell({
           resolveMentionHits={resolveMentionHits}
           onSelect={onSelect}
           placeholder={placeholder}
+          notice={notice}
           composerDisabled={composerDisabled}
           hasOlderMessages={hasOlderMessages}
           loadingOlder={loadingOlder}
