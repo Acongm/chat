@@ -15,7 +15,15 @@ pnpm dev
 - [模块](http://localhost:3200/?module=react) 和 [文章](http://localhost:3200/?module=react&slug=react16) 通过查询参数提供知识上下文。旧链接 `/c/<moduleKey>/<slug>` 经 Next 代理重定向。显式快捷指令可覆盖本轮的默认文章或模块范围。
 - `chat.config.yaml` 配置模块隔离和可见范围。后端负责会话权限校验。
 
-## 0.5 接入边界
+## 独立站与联邦入口
+
+[独立站入口](apps/web/components/chat-workspace-page.tsx) 由 Next 提供页面、顶栏和路由。[联邦入口](apps/web/mf/Module.tsx) 以同一份工作区、SDK 和 React 19 运行。每个挂载点独占 ShadowRoot，弹层、清空事件与知识快捷键只作用于自己的容器。首次建立会话通过 `bridge.open(path, true)` 更新地址。宿主切换时只变更 `active`，保留草稿、流式回复和历史。显式切换会话或前进后退到另一条记录才按新路由恢复数据。
+
+`pnpm build` 与 `pnpm dev` 启动前都会构建远端，修改联邦入口后可单独运行 `pnpm --filter web build:remote`。同一次部署发布 [mf-manifest.json](https://chat.acongm.com/mf/mf-manifest.json) 与 Next 站点。容器 `chat` 暴露 `./Module` 的 `mount` 和 `unmount`，不共享宿主 React。跨域读取仅开放静态资源 `/mf/*`。宿主通过同源 `/api/chat/chats` 及 `/api/chat/user/*` 代理到 Chat 的 `/api/chats` 和 `/api/user/*`，保留请求身份和流式响应。auth-client 继续读取同源 `/api/auth/session` 和 `/api/auth/public-config`。
+
+文档侧可给 `DocsChatShell` 传 `portalContainer` 及 `active`，并将自定义事件发送至该容器。摘要客户端 `requestDocumentSummary(path, signal, url)` 可指定同源摘要代理地址。
+
+## 接入边界
 
 | 入口 | 用途 |
 | --- | --- |
@@ -49,7 +57,7 @@ pnpm ui:drift
 pnpm test:sdk
 pnpm types:check
 pnpm exec playwright install chromium
-pnpm exec playwright test e2e/quality-gate-smoke.spec.ts
+pnpm exec playwright test e2e/quality-gate-smoke.spec.ts e2e/remote.spec.ts
 pnpm build
 ```
 

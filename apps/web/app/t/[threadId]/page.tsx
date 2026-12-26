@@ -2,7 +2,7 @@ import { Suspense } from 'react';
 import catalogJson from '@/config/doc-modules.json';
 import type { DocModulesRegistry } from '@acongm-peng/kb-catalog';
 import { loadChatConfig } from '@/lib/chat-config';
-import { ChatWorkspaceApp } from '@/components/chat-workspace-app';
+import { ChatWorkspaceApp } from '@/components/chat-workspace-page';
 
 type PageProps = {
   params: Promise<{ threadId: string }>;
@@ -21,8 +21,6 @@ export default async function ThreadPage({ params }: PageProps) {
         summariesUrl={config.kb.summariesUrl}
         chat={config.chat}
         emptyTitle="我们从哪开始？"
-        portalBase={config.domains.portal}
-        apiBase={config.domains.api}
         initialThreadId={decodeURIComponent(threadId)}
       />
     </Suspense>

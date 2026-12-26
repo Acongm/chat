@@ -1,7 +1,7 @@
 import { Suspense } from 'react';
 import catalogJson from '@/config/doc-modules.json';
 import type { DocModulesRegistry } from '@acongm-peng/kb-catalog';
-import { ChatWorkspaceApp } from '@/components/chat-workspace-app';
+import { ChatWorkspaceApp } from '@/components/chat-workspace-page';
 import { Skeleton } from '@/components/ui/skeleton';
 import { loadChatConfig } from '@/lib/chat-config';
 
@@ -30,8 +30,6 @@ export default function HomePage() {
         summariesUrl={config.kb.summariesUrl}
         chat={config.chat}
         emptyTitle="我们从哪开始？"
-        portalBase={config.domains.portal}
-        apiBase={config.domains.api}
       />
     </Suspense>
   );

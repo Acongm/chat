@@ -54,6 +54,7 @@ type MessageRow = {
 };
 
 export type QualityGateMockOptions = {
+  apiBase?: '/api' | '/api/chat';
   firstReplySources?: Source[];
   streamDelayMs?: number;
   truncated?: boolean;
@@ -206,8 +207,8 @@ function createUserSettings(_userId: string) {
   };
 }
 
-function fulfillUser(route: Route, settings: ReturnType<typeof createUserSettings>, userId: string) {
-  const pathname = new URL(route.request().url()).pathname.replace(/\/$/, '');
+function fulfillUser(route: Route, settings: ReturnType<typeof createUserSettings>, userId: string, apiBase: string) {
+  const pathname = new URL(route.request().url()).pathname.replace(apiBase, '/api').replace(/\/$/, '');
   const method = route.request().method();
   const userInfo = {
     id: userId,
@@ -427,7 +428,7 @@ function createChatStore(options: QualityGateMockOptions = {}) {
   async function fulfillChats(route: Route, routeOptions: QualityGateMockOptions) {
     const url = new URL(route.request().url());
     const method = route.request().method();
-    const pathname = url.pathname.replace(/\/$/, '');
+    const pathname = url.pathname.replace(routeOptions.apiBase ?? '/api', '/api').replace(/\/$/, '');
     const userId = resolveUserId(route);
     const chats = chatsFor(userId);
     const messages = messagesFor(userId);
@@ -663,8 +664,11 @@ export async function installQualityGateMocks(
 
   await page.unroute(`${MOCK_SUPABASE_URL}/**`).catch(() => undefined);
   await page.unroute('**/api/auth/session').catch(() => undefined);
-  await page.unroute('**/api/chats**').catch(() => undefined);
-  await page.unroute('**/api/user/**').catch(() => undefined);
+  const apiBase = options.apiBase ?? '/api';
+  const chats = '**' + apiBase + '/chats**';
+  const user = '**' + apiBase + '/user/**';
+  await page.unroute(chats).catch(() => undefined);
+  await page.unroute(user).catch(() => undefined);
   await page.unroute('**/summaries-v1.json').catch(() => undefined);
   await page.route(`${MOCK_SUPABASE_URL}/**`, (route) =>
     fulfillSupabaseAuth(route, activeSession),
@@ -672,12 +676,12 @@ export async function installQualityGateMocks(
   await page.route('**/api/auth/session', (route) =>
     fulfillAuthSession(route, activeSession),
   );
-  await page.route('**/api/chats**', (route) => store.fulfillChats(route, options));
-  await page.route('**/api/user/**', (route) => {
+  await page.route(chats, (route) => store.fulfillChats(route, options));
+  await page.route(user, (route) => {
     const auth = route.request().headers()['authorization'] ?? '';
     const token = auth.replace(/^Bearer\s+/i, '').trim();
     const userId = resolveMockUser(token || activeSession.access_token).id;
-    fulfillUser(route, settingsByUser.get(userId) ?? createUserSettings(userId), userId);
+    fulfillUser(route, settingsByUser.get(userId) ?? createUserSettings(userId), userId, apiBase);
   });
   await page.route('**/summaries-v1.json', (route) =>
     json(route, 200, { version: 1, files: {} }),

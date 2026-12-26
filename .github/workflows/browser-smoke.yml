@@ -32,7 +32,7 @@ jobs:
         run: pnpm exec playwright install chromium --with-deps
 
       - name: Exercise browser failure and recovery paths
-        run: pnpm exec playwright test e2e/quality-gate-smoke.spec.ts
+        run: pnpm exec playwright test e2e/quality-gate-smoke.spec.ts e2e/remote.spec.ts
 
       - name: Check out the verified Nest API and migrations
         uses: actions/checkout@v7

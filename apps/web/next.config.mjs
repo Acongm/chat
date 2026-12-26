@@ -2,6 +2,15 @@
 const config = {
   reactStrictMode: true,
   allowedDevOrigins: ['127.0.0.1', 'localhost'],
+  async headers() {
+    return [{
+      source: '/mf/:path*',
+      headers: [
+        { key: 'Access-Control-Allow-Origin', value: '*' },
+        { key: 'Cache-Control', value: 'public, max-age=0, must-revalidate' },
+      ],
+    }];
+  },
   transpilePackages: [
     '@acongm-peng/chat-ui',
     '@acongm-peng/ui-theme',

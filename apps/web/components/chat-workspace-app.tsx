@@ -1,7 +1,6 @@
 'use client';
 
-import { useCallback, useEffect, useMemo, useState } from 'react';
-import { useRouter, useSearchParams } from 'next/navigation';
+import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import {
   ChatFullscreen,
   type DocChatContext,
@@ -24,8 +23,7 @@ import {
   type KnowledgeRef,
 } from '@acongm-peng/kb-catalog';
 import { ChatAccountError } from './chat-auth-slot';
-import { AuthAccountButton, useSession } from '@acongm-peng/auth-client';
-import { PlatformBar } from '@/components/platform-bar';
+import { useSession } from '@acongm-peng/auth-client';
 import { ChatAgentSettings } from '@/components/chat-agent-settings';
 
 export type ChatWorkspaceAppProps = {
@@ -36,14 +34,20 @@ export type ChatWorkspaceAppProps = {
   };
   summariesUrl: string;
   emptyTitle: string;
-  portalBase: string;
   chat: {
     historyMode: 'short' | 'long';
     callSourcePrefix: string;
   };
-  /** @deprecated Chat v2 uses same-origin `/api/chats` BFF. */
-  apiBase?: string;
   initialThreadId?: string | null;
+};
+
+type WorkspaceProps = ChatWorkspaceAppProps & {
+  apiBase: string;
+  searchParams: Pick<URLSearchParams, 'get'>;
+  navigate: (path: string, replace?: boolean) => void;
+  renderHeader?: (account: { logoutReturnTo: string; onSignedOut: () => void } | null) => ReactNode;
+  portalContainer?: HTMLElement;
+  active?: boolean;
 };
 
 function chipsQuery(chips: KnowledgeRef[]): string {
@@ -112,9 +116,11 @@ function WorkspaceInner({
   emptyTitle,
   chat,
   initialThreadId = null,
-}: ChatWorkspaceAppProps) {
-  const searchParams = useSearchParams();
-  const router = useRouter();
+  apiBase,
+  searchParams,
+  navigate,
+  renderHeader,
+}: WorkspaceProps) {
   const auth = useSession();
   const { accessToken, userId, status: authStatus, ensureGuestAuth } = auth;
   const [authBootstrapTimedOut, setAuthBootstrapTimedOut] = useState(false);
@@ -156,9 +162,10 @@ function WorkspaceInner({
   const threads = useChatThreads({
     pagePath: knowledge.moduleKey === '_general' ? undefined : knowledge.pagePath,
     moduleKey: knowledge.moduleKey === '_general' ? undefined : knowledge.moduleKey,
+    chatsBaseUrl: apiBase + '/chats',
     onChatCreated(id) {
-      // 由 Next 同步 usePathname，通知 Shell，同时保留首轮流式输出的运行时。
-      window.history.replaceState(null, '', `/t/${id}${chipsQuery(chips)}`);
+      // 首轮流式输出期间只替换地址，保留正在生成回复的运行时。
+      navigate(`/t/${id}${chipsQuery(chips)}`, true);
     },
     accessToken,
     identityKey: userId,
@@ -169,9 +176,9 @@ function WorkspaceInner({
   const navigateWithChips = useCallback(
     (path: string, nextChips: KnowledgeRef[]) => {
       const qs = chipsQuery(nextChips);
-      router.push(`${path}${qs}`);
+      navigate(`${path}${qs}`);
     },
-    [router],
+    [navigate],
   );
 
   const syncUrl = useCallback(
@@ -247,18 +254,10 @@ function WorkspaceInner({
 
   return (
     <>
-    <PlatformBar
-      actions={
-        auth.status !== 'error' && (
-          <AuthAccountButton
-            variant="icon"
-            menu
-            logoutReturnTo={'/' + chipsQuery(chips)}
-            onSignedOut={handleSignedOut}
-          />
-        )
-      }
-    />
+    {renderHeader?.(auth.status === 'error' ? null : {
+      logoutReturnTo: '/' + chipsQuery(chips),
+      onSignedOut: handleSignedOut,
+    })}
     <ChatWorkspace
       preset="siteFocus"
       emptyTitle={emptyTitle}
@@ -273,7 +272,7 @@ function WorkspaceInner({
           loadingMore={threads.loadingMore}
           hasMore={threads.hasMore}
           error={threads.sidebarError}
-          settingsSlot={<ChatAgentSettings />}
+          settingsSlot={<ChatAgentSettings session={auth} baseUrl={apiBase + '/user'} />}
           authSlot={<ChatAccountError status={auth.status} error={auth.error} retry={auth.retry} />}
           onNewThread={handleNewThread}
           onSelectThread={(id) => {
@@ -321,9 +320,9 @@ function WorkspaceInner({
   );
 }
 
-export function ChatWorkspaceApp(props: ChatWorkspaceAppProps) {
+export function ChatWorkspaceContent(props: WorkspaceProps) {
   return (
-    <ChatUiProvider defaultMode="fullscreen">
+    <ChatUiProvider defaultMode="fullscreen" portalContainer={props.portalContainer} active={props.active}>
       <WorkspaceInner {...props} />
     </ChatUiProvider>
   );

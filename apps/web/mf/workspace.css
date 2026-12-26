@@ -1,0 +1,28 @@
+@import 'tailwindcss' source(none);
+@source '../components';
+@import '@acongm-peng/ui-theme/tokens.css';
+@import '@acongm-peng/ui-theme/chat.css';
+@import '@acongm-peng/assistant-ui-theme/assistant-ui.css';
+@import '@acongm-peng/chat-ui/styles.css';
+
+:host {
+  display: block;
+  height: 100%;
+}
+.chat-surface {
+  position: relative;
+  height: 100%;
+  font-family: var(--acongm-font-sans);
+  background: var(--background);
+  color: var(--foreground);
+}
+.chat-surface > .acongm-workspace,
+.chat-surface .acongm-workspace__thread,
+.chat-surface .acongm-workspace__knowledge {
+  height: 100%;
+  max-height: 100%;
+}
+.chat-surface .acongm-workspace__thread,
+.chat-surface .acongm-workspace-sheet {
+  position: absolute;
+}

@@ -1,22 +1,26 @@
 {
   "name": "web",
+  "type": "module",
   "version": "0.1.0",
   "private": true,
   "engines": {
     "node": "22.x"
   },
   "scripts": {
-    "dev": "next dev --port 3200",
-    "build": "next build",
+    "dev": "pnpm build:remote && next dev --port 3200",
+    "build": "pnpm build:remote && next build",
+    "build:remote": "rsbuild build",
     "start": "next start --port 3200",
     "types:check": "next typegen && tsc --noEmit"
   },
   "dependencies": {
     "@acongm-peng/assistant-ui-theme": "workspace:*",
     "@acongm-peng/auth-client": "file:vendor/acongm-peng-auth-client-0.3.2.tgz",
+    "@acongm-peng/chat-sdk": "workspace:*",
     "@acongm-peng/chat-ui": "workspace:*",
     "@acongm-peng/kb-catalog": "workspace:*",
-    "@acongm-peng/platform-header": "file:vendor/acongm-peng-platform-header-0.6.0.tgz",
+    "@acongm-peng/platform-header": "file:vendor/acongm-peng-platform-header-0.7.0.tgz",
+    "@acongm-peng/platform-header-legacy": "file:vendor/acongm-peng-platform-header-0.6.0.tgz",
     "@acongm-peng/ui-theme": "workspace:*",
     "@base-ui/react": "1.6.0",
     "@supabase/ssr": "^0.6.1",
@@ -28,10 +32,12 @@
     "react": "^19.2.0",
     "react-dom": "^19.2.0",
     "tailwind-merge": "3.6.0",
-    "yaml": "^2.8.1",
-    "@acongm-peng/chat-sdk": "workspace:*"
+    "yaml": "^2.8.1"
   },
   "devDependencies": {
+    "@module-federation/rsbuild-plugin": "2.9.7",
+    "@rsbuild/core": "2.3.10",
+    "@rsbuild/plugin-react": "2.1.1",
     "@tailwindcss/postcss": "^4.1.13",
     "@types/node": "^22.17.0",
     "@types/react": "^19.1.9",

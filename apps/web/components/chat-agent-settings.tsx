@@ -4,7 +4,7 @@ import { useEffect, useState } from 'react';
 import {
   getUserSettings,
   updateUserSettings,
-  useSession,
+  type useSession,
   type AgentSkill,
 } from '@acongm-peng/auth-client';
 import { Button } from '@/components/ui/button';
@@ -31,12 +31,13 @@ function skillsForSave(skills: AgentSkill[]): AgentSkill[] {
     .filter((skill) => skill.name);
 }
 
-export function ChatAgentSettings() {
-  const session = useSession();
-  return <AgentSettingsForm key={session.userId} session={session} />;
-}
+type SettingsProps = { session: ReturnType<typeof useSession>; baseUrl: string };
 
-function AgentSettingsForm({ session }: { session: ReturnType<typeof useSession> }) {
+export const ChatAgentSettings = (props: SettingsProps) => (
+  <AgentSettingsForm key={props.session.userId} {...props} />
+);
+
+function AgentSettingsForm({ session, baseUrl }: SettingsProps) {
   const { accessToken, ensureGuestAuth, loading } = session;
   const [open, setOpen] = useState(false);
   const [ready, setReady] = useState(false);
@@ -50,7 +51,7 @@ function AgentSettingsForm({ session }: { session: ReturnType<typeof useSession>
   useEffect(() => {
     if (!open || !accessToken || ready) return;
     let cancelled = false;
-    void getUserSettings({ accessToken })
+    void getUserSettings({ accessToken, baseUrl })
       .then((settings) => {
         if (cancelled) return;
         setError(null);
@@ -66,7 +67,7 @@ function AgentSettingsForm({ session }: { session: ReturnType<typeof useSession>
     return () => {
       cancelled = true;
     };
-  }, [open, accessToken, ready]);
+  }, [open, accessToken, ready, baseUrl]);
 
   async function saveAgentConfig() {
     if (busy || (!dirty.prompt && !dirty.skills)) return;
@@ -82,7 +83,7 @@ function AgentSettingsForm({ session }: { session: ReturnType<typeof useSession>
           ...(dirty.prompt && { defaultPrompt: defaultPrompt.trim() || null }),
           ...(dirty.skills && { skills: nextSkills.length ? nextSkills : null }),
         },
-        { accessToken: token },
+        { accessToken: token, baseUrl },
       );
       setDefaultPrompt(result.settings.chat?.defaultPrompt ?? '');
       setSkills(result.settings.chat?.skills ?? []);
