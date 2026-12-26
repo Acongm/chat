@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import './global.css';
+import { ChatFrameProvider } from '@/components/platform-bar';
 import { ACONGM_THEME_BOOT_SCRIPT } from '@/lib/theme';
 
 export const metadata: Metadata = {
@@ -27,7 +28,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       <head>
         <script dangerouslySetInnerHTML={{ __html: ACONGM_THEME_BOOT_SCRIPT }} />
       </head>
-      <body>{children}</body>
+      <body>
+        <ChatFrameProvider>{children}</ChatFrameProvider>
+      </body>
     </html>
   );
 }

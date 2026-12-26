@@ -26,7 +26,6 @@ import {
 import { ChatAccountError } from './chat-auth-slot';
 import { AuthAccountButton, useSession } from '@acongm-peng/auth-client';
 import { PlatformBar } from '@/components/platform-bar';
-import { ChatHeaderThemeSwitch } from '@/components/ui/theme-toggle';
 import { ChatAgentSettings } from '@/components/chat-agent-settings';
 
 export type ChatWorkspaceAppProps = {
@@ -158,8 +157,8 @@ function WorkspaceInner({
     pagePath: knowledge.moduleKey === '_general' ? undefined : knowledge.pagePath,
     moduleKey: knowledge.moduleKey === '_general' ? undefined : knowledge.moduleKey,
     onChatCreated(id) {
-      // 保留当前草稿的运行时，首轮流式输出期间只更新地址。
-      window.history.replaceState(window.history.state, '', `/t/${id}${chipsQuery(chips)}`);
+      // 由 Next 同步 usePathname，通知 Shell，同时保留首轮流式输出的运行时。
+      window.history.replaceState(null, '', `/t/${id}${chipsQuery(chips)}`);
     },
     accessToken,
     identityKey: userId,
@@ -249,14 +248,10 @@ function WorkspaceInner({
   return (
     <>
     <PlatformBar
-      current="chat"
       actions={
-        <>
-          {auth.status !== 'error' && (
-            <AuthAccountButton variant="icon" menu onSignedOut={handleSignedOut} />
-          )}
-          <ChatHeaderThemeSwitch />
-        </>
+        auth.status !== 'error' && (
+          <AuthAccountButton variant="icon" menu onSignedOut={handleSignedOut} />
+        )
       }
     />
     <ChatWorkspace

@@ -2,7 +2,6 @@
 
 import { Monitor, Moon, Sun } from 'lucide-react';
 import { useEffect, useMemo, useSyncExternalStore } from 'react';
-import { PlatformThemeSwitch } from '@acongm-peng/platform-header';
 import { Button, type ButtonProps } from '@/components/ui/button';
 import {
   applyTheme,
@@ -50,13 +49,13 @@ const selectTheme = (theme: AcongmTheme) => {
   window.dispatchEvent(new Event('acongm-theme-change'));
 };
 
-export const ChatHeaderThemeSwitch = () => {
+export const useChatHeaderTheme = () => {
   const theme = useChatTheme();
   useEffect(
     () => watchSystemTheme(theme, () => window.dispatchEvent(new Event('acongm-theme-applied'))),
     [theme],
   );
-  return <PlatformThemeSwitch value={theme} onValueChange={selectTheme} />;
+  return { value: theme, onValueChange: selectTheme };
 };
 
 export function ThemeToggle({ showLabel = true, ...buttonProps }: ThemeToggleProps) {

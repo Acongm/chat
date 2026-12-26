@@ -43,8 +43,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/kb-catalog
       '@acongm-peng/platform-header':
-        specifier: file:vendor/acongm-peng-platform-header-0.4.0.tgz
-        version: file:apps/web/vendor/acongm-peng-platform-header-0.4.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: file:vendor/acongm-peng-platform-header-0.5.1.tgz
+        version: file:apps/web/vendor/acongm-peng-platform-header-0.5.1.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@acongm-peng/ui-theme':
         specifier: workspace:*
         version: link:../../packages/ui-theme
@@ -232,9 +232,9 @@ packages:
     resolution: {integrity: sha512-taXOqQbXhEESsxPNYCVmTo+Xj4NHuNJX9vR4DuPBbhq6619WC7I3usgS0QHw0c7OPkmT+p6HJNj0xJ2OWGoa7A==}
     hasBin: true
 
-  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.4.0.tgz':
-    resolution: {integrity: sha512-/Z0eggy9BNby84o7mx/Ckc65t9/FZQUWYHPjzQqEL20dTrg1Vx7KPnPDZYEL+aZ4TIOCNvc4mU2oi1wWQXQGIg==, tarball: file:apps/web/vendor/acongm-peng-platform-header-0.4.0.tgz}
-    version: 0.4.0
+  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.5.1.tgz':
+    resolution: {integrity: sha512-Hm/vBhS3KUVmZjt0EUYrXKzvnjDKMP2Mr1tFiGDOkhj67sX0ATDCqolF1fPpPg9JKDxyGQhKvQwyuy3CarVL2Q==, tarball: file:apps/web/vendor/acongm-peng-platform-header-0.5.1.tgz}
+    version: 0.5.1
     peerDependencies:
       react: ^18.3.1 || ^19.0.0
       react-dom: ^18.3.1 || ^19.0.0
@@ -2323,7 +2323,7 @@ snapshots:
     dependencies:
       yaml: 2.9.0
 
-  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.4.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.5.1.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@base-ui/react': 1.6.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react: 19.2.8

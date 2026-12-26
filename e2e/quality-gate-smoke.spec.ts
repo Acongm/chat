@@ -189,6 +189,65 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     await expect(modes.getByRole('button', { name: '切换到跟随系统' })).toHaveAttribute('aria-pressed', 'true');
   });
 
+  test('keeps the Shell header across draft, send and thread restoration', async ({ page }) => {
+    await installQualityGateMocks(page);
+    await page.setViewportSize({ width: 1280, height: 800 });
+    const shell = 'http://127.0.0.1:8127/';
+    await page.context().grantPermissions(['local-network-access'], { origin: shell });
+    await page.route(shell, (route) => route.fulfill({
+      contentType: 'text/html',
+      body: `<body style="margin:0">
+        <script>
+          addEventListener('message', ({ data, origin }) => {
+            if (origin !== 'http://127.0.0.1:3200') return;
+            if (data.type === 'acongm:hello') document.body.dataset.ready = data.app;
+            if (data.type === 'acongm:location') document.body.dataset.path = data.path;
+          });
+        </script>
+        <header style="height:56px"></header>
+        <iframe style="display:block;border:0;width:100%;height:calc(100dvh - 56px)"
+                src="http://127.0.0.1:3200/"></iframe>
+      </body>`,
+    }));
+    await page.goto(shell);
+    const host = page.locator('body');
+    const chat = page.frameLocator('iframe');
+    const header = chat.locator('header.ac-platform');
+    const input = chat.locator('.acongm-gpt-composer__input');
+    await expect(host).toHaveAttribute('data-ready', 'chat');
+    await expect(header).toBeVisible();
+    await input.fill('draft from Chat');
+    await page.evaluate(() => window.frames[0].postMessage(
+      { type: 'acongm:init', theme: 'system', header: 'host' }, 'http://127.0.0.1:3200',
+    ));
+    await expect(header).toHaveCount(0);
+    await expect(input).toHaveValue('draft from Chat');
+    await expect(chat.locator('.acongm-workspace')).toHaveCSS('height', '744px');
+    const sidebar = chat.locator('.acongm-workspace__thread');
+    await expect(sidebar).toHaveCSS('top', '0px');
+    await expect(sidebar).toHaveCSS('height', '744px');
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect(chat.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await chat.getByRole('button', { name: '添加知识' }).click();
+    await expect(chat.getByRole('listbox', { name: '关联知识' })).toHaveCSS('--ac-header-height', '0px');
+    await page.keyboard.press('Escape');
+
+    const thread = '/t/' + MOCK_CHAT_ID;
+    const reply = chat.getByText(FIRST_ASSISTANT_REPLY);
+    await chat.getByTitle('发送').click();
+    await expect(host).toHaveAttribute('data-path', thread);
+    await expect(reply).toBeVisible();
+    await sidebar.getByRole('button', { name: '新对话', exact: true }).click();
+    await expect(host).toHaveAttribute('data-path', '/');
+    await expect(reply).toBeHidden();
+    await page.evaluate((path) => window.frames[0].postMessage(
+      { type: 'acongm:replace', path }, 'http://127.0.0.1:3200',
+    ), thread);
+    await expect(host).toHaveAttribute('data-path', thread);
+    await expect(reply).toBeVisible();
+    await expect(header).toHaveCount(0);
+  });
+
   test('keeps valid source links scoped to their answer across reload', async ({ page }) => {
     const source = { title: 'CSS article', url: 'https://doc.acongm.com/core/css/scss' };
     await installQualityGateMocks(page, {

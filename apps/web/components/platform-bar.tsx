@@ -1,47 +1,54 @@
 'use client';
 
-import { useEffect, type ReactNode } from 'react';
+import { createContext, useContext, useEffect, type ReactNode } from 'react';
 import { usePathname, useRouter, useSearchParams } from 'next/navigation';
-import { PlatformHeader } from '@acongm-peng/platform-header';
+import { PlatformHeader, PlatformThemeSwitch } from '@acongm-peng/platform-header';
 import { useShellFrame } from '@acongm-peng/platform-header/bridge';
 import '@acongm-peng/platform-header/style.css';
+import { useChatHeaderTheme } from '@/components/ui/theme-toggle';
 import { setTheme } from '@/lib/theme';
 
+const ChatFrame = createContext<ReturnType<typeof useShellFrame> | null>(null);
 const home = process.env.NEXT_PUBLIC_SHELL_URL || 'https://acongm.com/';
 const urls = { home, docs: new URL('/doc/core', home).href, chat: new URL('/chat', home).href };
 
-// Subscribe after the handshake so standalone static pages remain prerenderable.
-const FrameLocation = ({ notify }: { notify: () => void }) => {
-  const pathname = usePathname();
-  const search = useSearchParams();
-  useEffect(notify, [notify, pathname, search]);
-  return null;
-};
-
-export const PlatformBar = ({ actions, current }: {
-  actions: ReactNode;
-  current: 'chat';
-}) => {
+// 首页与会话页切换会重新挂载工作区，握手由共享布局持有。
+export const ChatFrameProvider = ({ children }: { children: ReactNode }) => {
   const router = useRouter();
-  const { embedded, notify, openProject } = useShellFrame({
-    app: current,
+  const frame = useShellFrame({
+    app: 'chat',
     replace: router.replace,
     setTheme(theme) {
       setTheme(theme);
       window.dispatchEvent(new Event('acongm-theme-applied'));
     },
   });
+  return <ChatFrame value={frame}>{children}</ChatFrame>;
+};
+
+export const PlatformBar = ({ actions }: { actions: ReactNode }) => {
+  const frame = useContext(ChatFrame);
+  if (!frame) throw new Error('PlatformBar requires ChatFrameProvider');
+  const { embedded, hosted, notify, openProject } = frame;
+  const pathname = usePathname();
+  const search = useSearchParams();
+  const theme = useChatHeaderTheme();
+  useEffect(notify, [notify, pathname, search]);
+
+  if (hosted) return null;
   return (
-    <>
-      {embedded && <FrameLocation notify={notify} />}
-      <PlatformHeader
-        current={current}
-        urls={embedded ? { ...urls, edu: 'https://edu.acongm.com/' } : urls}
-        logo="/platform-logo.jpg"
-        actions={actions}
-        onProjectChange={openProject}
-        onHome={() => openProject('portal')}
-      />
-    </>
+    <PlatformHeader
+      current="chat"
+      urls={embedded ? { ...urls, edu: 'https://edu.acongm.com/' } : urls}
+      logo="/platform-logo.jpg"
+      actions={
+        <>
+          {actions}
+          <PlatformThemeSwitch {...theme} />
+        </>
+      }
+      onProjectChange={openProject}
+      onHome={() => openProject('portal')}
+    />
   );
 };

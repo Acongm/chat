@@ -26,6 +26,11 @@ body {
   box-shadow: none;
 }
 
+/* 关联知识菜单挂在 body 下，也需要使用子页面实际占用的顶栏高度。 */
+:root:not(:has(.ac-platform)) {
+  --ac-header-height: 0px;
+}
+
 .ac-platform + .acongm-workspace,
 .ac-platform + .acongm-workspace .acongm-workspace__thread,
 .ac-platform + .acongm-workspace .acongm-workspace__knowledge {
