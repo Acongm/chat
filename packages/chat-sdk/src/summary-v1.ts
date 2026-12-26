@@ -108,8 +108,8 @@ export function clearSummaryV1Snapshot(): void {
 }
 
 /** 按原始文档路径请求，正文、模型与缓存版本由 Portal 服务端决定。 */
-export async function requestDocumentSummary(path: string, signal?: AbortSignal) {
-  const response = await fetch('/api/ai/summary', {
+export async function requestDocumentSummary(path: string, signal?: AbortSignal, url = '/api/ai/summary') {
+  const response = await fetch(url, {
     method: 'POST',
     headers: { 'content-type': 'application/json' },
     body: JSON.stringify({ path }),

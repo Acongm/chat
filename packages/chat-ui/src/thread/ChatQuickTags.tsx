@@ -6,6 +6,7 @@ import {
   insertChatTag,
   type ChatTagKey,
 } from '@acongm-peng/chat-sdk/composer';
+import { useChatSurface } from '../ChatUiProvider';
 import { Select } from '@base-ui/react/select';
 import type { ChatModelId } from '@acongm-peng/chat-sdk';
 import { Check, ChevronDown } from 'lucide-react';
@@ -25,6 +26,7 @@ function isTagActive(key: ChatTagKey, value: string): boolean {
 }
 
 export function ChatQuickTags({ disabled = false }: { disabled?: boolean }) {
+  const { portalContainer, active = true } = useChatSurface();
   const aui = useAui();
   const selection = useDocChatConfig();
   const value = useAuiState((state) => state.composer.text);
@@ -34,6 +36,7 @@ export function ChatQuickTags({ disabled = false }: { disabled?: boolean }) {
     <div className="acongm-gpt-composer__tags" role="group" aria-label="快捷指令">
       {selection && (
         <Select.Root<ChatModelId>
+          key={String(active)}
           items={models}
           modal={false}
           value={selection.model}
@@ -46,7 +49,7 @@ export function ChatQuickTags({ disabled = false }: { disabled?: boolean }) {
             <Select.Value />
             <Select.Icon><ChevronDown size={14} aria-hidden /></Select.Icon>
           </Select.Trigger>
-          <Select.Portal>
+          <Select.Portal container={portalContainer}>
             <Select.Positioner
               className="acongm-gpt-model-positioner"
               side="top"

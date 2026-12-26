@@ -6,12 +6,12 @@ import type { ChatUiMessage } from '@acongm-peng/chat-sdk';
 import { useArticleIndex } from './integration/use-article-index';
 import { ChatDrawer, type ChatDrawerThreadProps } from './ChatDrawer';
 import { ChatTrigger } from './ChatTrigger';
-import { ChatUiProvider, useChatUi } from './ChatUiProvider';
+import { ChatUiProvider, useChatUi, type ChatSurface } from './ChatUiProvider';
 import { KnowledgeMentionMenu } from './knowledge/KnowledgeMentionMenu';
 import { KnowledgeUiProvider, useKnowledgeUi } from './knowledge/KnowledgeUiContext';
 import type { DocChatContext } from './types';
 
-export type DocsChatShellProps = {
+export type DocsChatShellProps = ChatSurface & {
   context: DocChatContext;
   seedMessages?: ChatUiMessage[] | null;
   onOpenChange?: (open: boolean) => void;
@@ -52,24 +52,27 @@ function DocsChatShellContent({
   | 'onLoadOlderMessages'
 >) {
   const { mention, toggleChip, closeMention, openAttachPicker } = useKnowledgeUi();
-  const { open, openPanel } = useChatUi();
+  const { open, openPanel, active, portalContainer } = useChatUi();
 
   useEffect(() => {
     onOpenChange?.(open);
   }, [open, onOpenChange]);
 
   useEffect(() => {
-    document.documentElement.classList.add('acongm-chat-ready');
+    if (!active) return;
+    const root = portalContainer ?? document.documentElement;
+    const events = portalContainer ?? window;
+    root.classList.add('acongm-chat-ready');
     const onAssociate = () => {
       openPanel();
       openAttachPicker();
     };
-    window.addEventListener('acongm-chat-associate', onAssociate);
+    events.addEventListener('acongm-chat-associate', onAssociate);
     return () => {
-      document.documentElement.classList.remove('acongm-chat-ready');
-      window.removeEventListener('acongm-chat-associate', onAssociate);
+      root.classList.remove('acongm-chat-ready');
+      events.removeEventListener('acongm-chat-associate', onAssociate);
     };
-  }, [openPanel, openAttachPicker]);
+  }, [active, portalContainer, openPanel, openAttachPicker]);
 
   const handleSelect = (ref: KnowledgeRef) => {
     toggleChip(ref);
@@ -113,6 +116,8 @@ function DocsChatShellContent({
  * 宿主负责根据路由构造 DocChatContext（pagePath / moduleKey）。
  */
 export function DocsChatShell({
+  portalContainer,
+  active,
   context,
   seedMessages,
   chips,
@@ -129,7 +134,7 @@ export function DocsChatShell({
   onLoadOlderMessages,
 }: DocsChatShellProps) {
   return (
-    <ChatUiProvider defaultMode="drawer">
+    <ChatUiProvider defaultMode="drawer" portalContainer={portalContainer} active={active}>
       <KnowledgeUiProvider chips={chips} onChipsChange={onChipsChange}>
         <DocsChatShellContent
           context={context}

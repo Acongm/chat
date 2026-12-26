@@ -11,13 +11,13 @@ export type ChatTriggerProps = {
 };
 
 /**
- * FAB portal 到 body；入场动画 + 轻脉冲提示可点。
+ * FAB portal 到当前应用容器；入场动画 + 轻脉冲提示可点。
  */
 export function ChatTrigger({
   label = 'AI 助手',
   title = 'AI 阅读助手',
 }: ChatTriggerProps) {
-  const { open, openPanel } = useChatUi();
+  const { open, openPanel, portalContainer, active } = useChatUi();
   const [mounted, setMounted] = useState(false);
   const [entered, setEntered] = useState(false);
 
@@ -27,7 +27,7 @@ export function ChatTrigger({
     return () => window.cancelAnimationFrame(id);
   }, []);
 
-  if (!mounted || open) return null;
+  if (!active || !mounted || open) return null;
 
   return createPortal(
     <button
@@ -43,6 +43,6 @@ export function ChatTrigger({
       </span>
       <span className="acongm-chat-fab__text">{label}</span>
     </button>,
-    document.body,
+    portalContainer ?? document.body,
   );
 }

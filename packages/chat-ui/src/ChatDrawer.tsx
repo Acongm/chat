@@ -92,7 +92,7 @@ export function ChatDrawer({
   loadingOlder,
   onLoadOlderMessages,
 }: ChatDrawerProps) {
-  const { open, closePanel, mode } = useChatUi();
+  const { open, closePanel, mode, portalContainer, active } = useChatUi();
   const layout = drawerLayouts[useChatBreakpoints()];
   const [mounted, setMounted] = useState(false);
 
@@ -109,7 +109,7 @@ export function ChatDrawer({
     <DocChatRuntimeProvider context={context} seedMessages={seedMessages}>
       <Drawer
         destroyOnClose
-        open={open}
+        open={active && open}
         onClose={closePanel}
         placement={isMobile ? 'bottom' : 'right'}
         width={isMobile ? '100%' : isDesktop ? 'var(--acongm-chat-width)' : 'min(520px, 88vw)'}
@@ -117,7 +117,7 @@ export function ChatDrawer({
         mask={!isDesktop}
         maskClosable
         keyboard
-        getContainer={() => document.body}
+        getContainer={portalContainer ?? document.body}
         zIndex={1200}
         rootClassName={`acongm-chat-rd is-${layout}`}
         className="acongm-chat-rd__content acongm-chat-root acongm-aui-root"

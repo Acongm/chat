@@ -17,6 +17,7 @@ import {
   saveChatHistory,
 } from '@acongm-peng/chat-sdk';
 import type { DocChatContext } from '../types';
+import { useChatSurface } from '../ChatUiProvider';
 import { DocChatConfigProvider } from './DocChatConfigContext';
 import { replyParts, toUiMessages } from './chat-message-parts';
 import { createDocChatModelAdapter } from './createDocChatModelAdapter';
@@ -157,16 +158,19 @@ function DocChatRuntimeInner({ context, initialMessages, children }: RuntimeInne
     });
   }, [durable, runtime, persist]);
 
+  const { portalContainer, active: enabled = true } = useChatSurface();
   useEffect(() => {
+    if (!enabled) return;
+    const events = portalContainer ?? window;
     const onClear = () => {
       runtime.thread.cancelRun();
       const cards = initialMessages.filter((m) => m.metadata?.custom?.isSummary);
       if (!durable) clearChatHistory(sessionStorage, historyKey(context));
       runtime.thread.reset([...cards]);
     };
-    window.addEventListener('acongm-chat-clear', onClear);
-    return () => window.removeEventListener('acongm-chat-clear', onClear);
-  }, [context, durable, initialMessages, runtime]);
+    events.addEventListener('acongm-chat-clear', onClear);
+    return () => events.removeEventListener('acongm-chat-clear', onClear);
+  }, [context, durable, enabled, initialMessages, portalContainer, runtime]);
 
   return (
     <AssistantRuntimeProvider runtime={runtime}>

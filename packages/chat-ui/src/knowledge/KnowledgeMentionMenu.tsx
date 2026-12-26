@@ -1,6 +1,7 @@
 'use client';
 
 import { autoUpdate, flip, offset, shift, size, useFloating } from '@floating-ui/react-dom';
+import { useChatSurface } from '../ChatUiProvider';
 import { createPortal } from 'react-dom';
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { KnowledgeRef } from '@acongm-peng/kb-catalog';
@@ -30,13 +31,15 @@ function titleForSource(source: KnowledgePickerSource): string {
 }
 
 export function KnowledgeMentionMenu({
-  open,
+  open: requested,
   query,
   source = 'at',
   hits,
   onSelect,
   onClose,
 }: KnowledgeMentionMenuProps) {
+  const { portalContainer, active: enabled = true } = useChatSurface();
+  const open = requested && enabled;
   const { refs, floatingStyles, isPositioned } = useFloating({
     open,
     strategy: 'fixed',
@@ -59,8 +62,8 @@ export function KnowledgeMentionMenu({
     whileElementsMounted: autoUpdate,
   });
   useEffect(() => {
-    if (open) refs.setReference(document.querySelector('.acongm-gpt-composer'));
-  }, [open, refs]);
+    if (open) refs.setReference((portalContainer ?? document).querySelector('.acongm-gpt-composer'));
+  }, [open, refs, portalContainer]);
   const [active, setActive] = useState(0);
   const activeOption = useRef<HTMLButtonElement>(null);
   const visible = useMemo(() => hits.slice(0, 12), [hits]);
@@ -100,9 +103,13 @@ export function KnowledgeMentionMenu({
         onSelect(visible[active].ref);
       }
     };
+    if (portalContainer) {
+      portalContainer.addEventListener('keydown', onKey, true);
+      return () => portalContainer.removeEventListener('keydown', onKey, true);
+    }
     window.addEventListener('keydown', onKey, true);
     return () => window.removeEventListener('keydown', onKey, true);
-  }, [open, visible, active, onClose, onSelect]);
+  }, [open, portalContainer, visible, active, onClose, onSelect]);
 
   if (!open) return null;
 
@@ -148,6 +155,6 @@ export function KnowledgeMentionMenu({
         </ul>
       )}
     </div>,
-    document.body,
+    portalContainer ?? document.body,
   );
 }
