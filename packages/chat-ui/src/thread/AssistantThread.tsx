@@ -10,6 +10,7 @@ import {
   MessagePrimitive,
   ThreadPrimitive,
   type ReasoningMessagePartProps,
+  type SourceMessagePartProps,
   useMessagePartText,
 } from '@assistant-ui/react';
 import {
@@ -25,7 +26,7 @@ import {
 } from 'lucide-react';
 import { ContextChipBar } from '../knowledge/ContextChipBar';
 import { useKnowledgeUi } from '../knowledge/KnowledgeUiContext';
-import { normalizeComposerText } from '@acongm-peng/agent-session-sdk';
+import { normalizeComposerText } from '@acongm-peng/chat-sdk/composer';
 import { ChatQuickTags } from './ChatQuickTags';
 
 import { assistantErrorText } from './assistant-error';
@@ -76,6 +77,20 @@ const ReasoningPart = ({ text, status }: ReasoningMessagePartProps) => {
         </div>
       )}
     </div>
+  );
+};
+
+const SourcePart = ({ sourceType, url, title }: SourceMessagePartProps) => {
+  if (sourceType !== 'url' || !/^https?:\/\//i.test(url)) return null;
+  return (
+    <a
+      className="acongm-gpt-source"
+      href={url}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
+      {title?.trim() || url}
+    </a>
   );
 };
 
@@ -150,6 +165,7 @@ function AssistantMessage() {
           components={{
             Text: AssistantMarkdown,
             Reasoning: ReasoningPart,
+            Source: SourcePart,
             Empty: PendingAnswer,
           }}
         />

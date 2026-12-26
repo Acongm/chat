@@ -1,4 +1,5 @@
 import type { ChatUiMessage, ChatV2Message } from '@acongm-peng/kb-types';
+import { normalizeChatSources } from './chat-sources';
 import { selectActiveChatBranch } from './chat-v2-history';
 
 export function textParts(message: ChatV2Message): string {
@@ -41,11 +42,17 @@ export function mapDurableBranchToUiMessages(
     const thinking = reasoningParts(message);
     if (!content && !thinking) continue;
 
+    const sources = message.role === 'assistant'
+      ? normalizeChatSources(message.parts.flatMap((part) =>
+          part.type === 'source' && 'source' in part ? [part.source] : [],
+        ))
+      : [];
     result.push({
       id: message.clientMessageId || message.id,
       role: message.role,
       content,
       ...(thinking ? { thinking } : {}),
+      ...(sources.length ? { sources } : {}),
     });
   }
 

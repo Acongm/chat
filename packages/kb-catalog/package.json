@@ -1,6 +1,6 @@
 {
   "name": "@acongm-peng/kb-catalog",
-  "version": "0.3.1",
+  "version": "0.5.0",
   "description": "Unified doc-modules catalog, KnowledgeRef, and ChatV1 context resolver",
   "type": "module",
   "sideEffects": false,

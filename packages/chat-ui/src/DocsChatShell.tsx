@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo } from 'react';
 import type { ArticleIndexEntry, KnowledgeRef, KnowledgeSearchHit } from '@acongm-peng/kb-catalog';
-import type { ChatUiMessage } from '@acongm-peng/kb-types';
+import type { ChatUiMessage } from '@acongm-peng/chat-sdk';
 import { useArticleIndex } from './integration/use-article-index';
 import { ChatDrawer, type ChatDrawerThreadProps } from './ChatDrawer';
 import { ChatTrigger } from './ChatTrigger';
@@ -14,6 +14,7 @@ import type { DocChatContext } from './types';
 export type DocsChatShellProps = {
   context: DocChatContext;
   seedMessages?: ChatUiMessage[] | null;
+  onOpenChange?: (open: boolean) => void;
   chips?: KnowledgeRef[];
   onChipsChange?: (chips: KnowledgeRef[]) => void;
   /** 按当前 @/+ 查询返回知识命中（宿主注入 catalog 搜索） */
@@ -28,6 +29,7 @@ function DocsChatShellContent({
   mentionHits,
   resolveMentionHits,
   onSelect,
+  onOpenChange,
   placeholder,
   notice,
   composerDisabled,
@@ -41,6 +43,7 @@ function DocsChatShellContent({
   | 'mentionHits'
   | 'resolveMentionHits'
   | 'onSelect'
+  | 'onOpenChange'
   | 'placeholder'
   | 'notice'
   | 'composerDisabled'
@@ -49,7 +52,11 @@ function DocsChatShellContent({
   | 'onLoadOlderMessages'
 >) {
   const { mention, toggleChip, closeMention, openAttachPicker } = useKnowledgeUi();
-  const { openPanel } = useChatUi();
+  const { open, openPanel } = useChatUi();
+
+  useEffect(() => {
+    onOpenChange?.(open);
+  }, [open, onOpenChange]);
 
   useEffect(() => {
     document.documentElement.classList.add('acongm-chat-ready');
@@ -113,6 +120,7 @@ export function DocsChatShell({
   mentionHits,
   resolveMentionHits,
   onSelect,
+  onOpenChange,
   placeholder,
   notice,
   composerDisabled,
@@ -129,6 +137,7 @@ export function DocsChatShell({
           mentionHits={mentionHits}
           resolveMentionHits={resolveMentionHits}
           onSelect={onSelect}
+          onOpenChange={onOpenChange}
           placeholder={placeholder}
           notice={notice}
           composerDisabled={composerDisabled}

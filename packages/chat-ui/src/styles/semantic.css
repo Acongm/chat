@@ -117,3 +117,12 @@ html[data-theme='dark'] .acongm-gpt-composer:focus-within {
 .acongm-workspace-sheet__backdrop {
   background: color-mix(in oklab, #000 45%, transparent);
 }
+
+.acongm-gpt-source {
+  display: block;
+  margin-block-start: 0.5rem;
+  color: var(--primary);
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: 0.18em;
+}

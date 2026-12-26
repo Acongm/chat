@@ -3,10 +3,11 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import Drawer from 'rc-drawer';
 import { X } from 'lucide-react';
-import type { ChatUiMessage } from '@acongm-peng/kb-types';
+import type { ChatUiMessage } from '@acongm-peng/chat-sdk';
 import { DocChatRuntimeProvider } from './runtime/DocChatRuntimeProvider';
 import { AssistantThread, type AssistantThreadProps } from './thread/AssistantThread';
 import { useChatUi } from './ChatUiProvider';
+import { useChatBreakpoints, type ChatBreakpoint } from './workspace/useChatBreakpoints';
 import type { DocChatContext } from './types';
 
 export type ChatDrawerThreadProps = Pick<
@@ -23,31 +24,11 @@ export type ChatDrawerProps = {
   seedMessages?: ChatUiMessage[] | null;
 } & ChatDrawerThreadProps;
 
-type DrawerLayout = 'desktop' | 'tablet' | 'mobile';
-
-function useDrawerLayout(): DrawerLayout {
-  const [layout, setLayout] = useState<DrawerLayout>(() => {
-    if (typeof window === 'undefined') return 'desktop';
-    const width = window.innerWidth;
-    if (width >= 1180) return 'desktop';
-    if (width >= 768) return 'tablet';
-    return 'mobile';
-  });
-
-  useEffect(() => {
-    const sync = () => {
-      const width = window.innerWidth;
-      if (width >= 1180) setLayout('desktop');
-      else if (width >= 768) setLayout('tablet');
-      else setLayout('mobile');
-    };
-    sync();
-    window.addEventListener('resize', sync);
-    return () => window.removeEventListener('resize', sync);
-  }, []);
-
-  return layout;
-}
+const drawerLayouts = {
+  compact: 'mobile',
+  medium: 'tablet',
+  wide: 'desktop',
+} as const satisfies Record<ChatBreakpoint, string>;
 
 function ChatDrawerPanel({
   context,
@@ -112,7 +93,7 @@ export function ChatDrawer({
   onLoadOlderMessages,
 }: ChatDrawerProps) {
   const { open, closePanel, mode } = useChatUi();
-  const layout = useDrawerLayout();
+  const layout = drawerLayouts[useChatBreakpoints()];
   const [mounted, setMounted] = useState(false);
 
   useEffect(() => {

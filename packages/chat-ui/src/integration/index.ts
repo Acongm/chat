@@ -1,10 +1,3 @@
-export { ChatAccountMenu, ChatAuthSlot } from './chat-auth-slot';
-export type {
-  ChatAuthIdentity,
-  ChatAuthSlotProps,
-  EnsureGuestAuth,
-} from './chat-auth-slot';
-
 export { useChatThreads } from './use-chat-threads';
 export type {
   SeedStatus,

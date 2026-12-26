@@ -1,17 +1,18 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { ChatUiMessage, ChatV2Message } from '@acongm-peng/kb-types';
 import {
   ChatStreamError,
-  createChatV2,
+  type ChatHistoryPage,
+  type ChatUiMessage,
+  type ChatBinding,
+  type PrepareChatIdentity,
+  startChat,
   getChatV2,
-  listChatMessagesV2,
-  mapDurableBranchToUiMessages,
+  loadOlderChatPage,
+  projectChatHistory,
   type ChatV2RequestOptions,
-} from '@acongm-peng/agent-session-sdk';
-
-const MESSAGE_HISTORY_PAGE_SIZE = 100;
+} from '@acongm-peng/chat-sdk';
 
 export type UsePageBoundChatOptions = {
   userId?: string | null;
@@ -25,7 +26,7 @@ export type UsePageBoundChatOptions = {
   chips?: Array<{ title?: string; pagePath?: string; moduleKey?: string }>;
   metadata?: Record<string, unknown>;
   /** Create guest auth on first send instead of page view. */
-  prepareAuth?: () => Promise<{ userId: string; accessToken: string } | null>;
+  prepareAuth?: PrepareChatIdentity;
 };
 
 export type UsePageBoundChatResult = {
@@ -37,9 +38,8 @@ export type UsePageBoundChatResult = {
   hasOlderMessages: boolean;
   loadingOlder: boolean;
   loadOlderMessages: () => Promise<void>;
-  ensureChat: (input?: {
-    title?: string;
-  }) => Promise<string | { chatId: string; accessToken: string }>;
+  binding: ChatBinding;
+  ensureChat: ChatBinding['ensureChat'];
   persistPointer: (nextChatId: string, uid?: string | null) => void;
 };
 
@@ -69,13 +69,11 @@ export function usePageBoundChat(options: UsePageBoundChatOptions): UsePageBound
   }, []);
 
   const [chatId, setChatId] = useState<string | null>(null);
-  const [rawMessages, setRawMessages] = useState<ChatV2Message[]>([]);
-  const [seedMessages, setSeedMessages] = useState<ChatUiMessage[] | null>(null);
+  const [history, setHistory] = useState<ChatHistoryPage | null>(null);
   const [attempt, setAttempt] = useState(0);
   const retryRestore = useCallback(() => setAttempt((value) => value + 1), []);
   const [ready, setReady] = useState(false);
   const [restoreError, setRestoreError] = useState<string | null>(null);
-  const [prevCursor, setPrevCursor] = useState<string | null>(null);
   const [loadingOlder, setLoadingOlder] = useState(false);
 
   const requestOptions = useMemo<ChatV2RequestOptions>(
@@ -92,11 +90,9 @@ export function usePageBoundChat(options: UsePageBoundChatOptions): UsePageBound
     setLoadingOlder(false);
     let cancelled = false;
     setChatId(null);
-    setRawMessages([]);
-    setSeedMessages(null);
+    setHistory(null);
     setReady(false);
     setRestoreError(null);
-    setPrevCursor(null);
 
     if (!userId || !accessToken) {
       setReady(true);
@@ -117,21 +113,17 @@ export function usePageBoundChat(options: UsePageBoundChatOptions): UsePageBound
           (detail.chat.pagePath && detail.chat.pagePath !== pagePath)
         ) {
           localStorage.removeItem(resolvePointerKey(userId));
-          setSeedMessages(null);
           setReady(true);
           return;
         }
         setChatId(detail.chat.id);
-        setRawMessages(detail.messages);
-        setSeedMessages(mapDurableBranchToUiMessages(detail.messages));
-        setPrevCursor(detail.prevCursor ?? null);
+        setHistory(projectChatHistory(detail.messages, detail.prevCursor));
         setReady(true);
       })
       .catch((error) => {
         if (cancelled) return;
         if (error instanceof ChatStreamError && error.status === 404) {
           localStorage.removeItem(resolvePointerKey(userId));
-          setSeedMessages(null);
           setReady(true);
           return;
         }
@@ -157,24 +149,13 @@ export function usePageBoundChat(options: UsePageBoundChatOptions): UsePageBound
   );
 
   const loadOlderMessages = useCallback(async () => {
-    if (!chatId || !prevCursor || loadingOlder) return;
+    if (!chatId || !history?.prevCursor || loadingOlder) return;
     const generation = pageGeneration.current;
     setLoadingOlder(true);
     try {
-      const page = await listChatMessagesV2(
-        chatId,
-        {
-          order: 'desc',
-          before: prevCursor,
-          limit: MESSAGE_HISTORY_PAGE_SIZE,
-        },
-        requestOptions,
-      );
+      const older = await loadOlderChatPage(chatId, history, requestOptions);
       if (generation !== pageGeneration.current) return;
-      const nextRaw = [...page.items, ...rawMessages];
-      setRawMessages(nextRaw);
-      setSeedMessages(mapDurableBranchToUiMessages(nextRaw));
-      setPrevCursor(page.prevCursor ?? null);
+      setHistory(older);
     } catch (error) {
       if (generation === pageGeneration.current) {
         setRestoreError(
@@ -184,29 +165,18 @@ export function usePageBoundChat(options: UsePageBoundChatOptions): UsePageBound
     } finally {
       if (generation === pageGeneration.current) setLoadingOlder(false);
     }
-  }, [chatId, loadingOlder, prevCursor, rawMessages, requestOptions]);
+  }, [chatId, history, loadingOlder, requestOptions]);
 
-  const ensureChat = useCallback(
-    async (input?: { title?: string }) => {
+  const ensureChat = useCallback<ChatBinding['ensureChat']>(
+    async (input) => {
       if (!ready) throw new Error('正在加载会话历史…');
       if (restoreError) {
         throw new Error(`无法恢复已有会话：${restoreError}`);
       }
       if (chatId) return chatId;
 
-      let uid = userId;
-      let token = accessToken;
-      if ((!uid || !token) && prepareAuthRef.current) {
-        const prepared = await prepareAuthRef.current();
-        uid = prepared?.userId ?? uid;
-        token = prepared?.accessToken ?? token;
-      }
-      if (!uid || !token) {
-        throw new Error('安全会话尚未准备完成，请稍后重试。');
-      }
-
       const primary = chips[0];
-      const created = await createChatV2(
+      const { chat, accessToken: token } = await startChat(
         {
           title: input?.title?.trim().slice(0, 80) || primary?.title || title || undefined,
           pagePath,
@@ -215,11 +185,15 @@ export function usePageBoundChat(options: UsePageBoundChatOptions): UsePageBound
         },
         {
           baseUrl: chatsBaseUrl,
-          accessToken: token,
+          userId,
+          accessToken,
+          prepareAuth: prepareAuthRef.current,
+          signal: input?.signal,
+          unavailableMessage: '安全会话尚未准备完成，请稍后重试。',
         },
       );
-      persistPointer(created.id, uid);
-      return { chatId: created.id, accessToken: token };
+      persistPointer(chat.id, chat.userId);
+      return { chatId: chat.id, accessToken: token };
     },
     [
       accessToken,
@@ -237,13 +211,18 @@ export function usePageBoundChat(options: UsePageBoundChatOptions): UsePageBound
     ],
   );
 
+  const binding = useMemo<ChatBinding>(() => ({
+    chatId: chatId ?? undefined, accessToken, chatsBaseUrl, ensureChat,
+  }), [chatId, accessToken, chatsBaseUrl, ensureChat]);
+
   return {
+    binding,
     chatId,
-    seedMessages,
+    seedMessages: history?.messages ?? null,
     ready,
     retryRestore,
     restoreError,
-    hasOlderMessages: Boolean(prevCursor),
+    hasOlderMessages: Boolean(history?.prevCursor),
     loadingOlder,
     loadOlderMessages,
     ensureChat,

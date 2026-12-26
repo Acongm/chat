@@ -38,6 +38,9 @@ jobs:
           GITHUB_TOKEN: ${{ github.token }}
         run: pnpm ui:drift
 
+      - name: Check generated API and chat SDK
+        run: pnpm test:sdk
+
       - name: Typecheck
         run: pnpm types:check
 

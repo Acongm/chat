@@ -7,6 +7,7 @@ export type {
   ChatModelId,
   ChatV1Request,
   ChatV1Source,
+  ChatSource,
   ChatV1JsonResponse,
   ChatV1StreamMetaEvent,
   ChatV1StreamSourcesEvent,

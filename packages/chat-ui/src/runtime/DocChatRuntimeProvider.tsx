@@ -7,28 +7,25 @@ import {
   useLocalRuntime,
   type ThreadMessageLike,
 } from '@assistant-ui/react';
-import type { ChatUiMessage } from '@acongm-peng/kb-types';
+import type { ChatUiMessage } from '@acongm-peng/chat-sdk';
 import {
   buildSummaryCardContent,
   clearChatHistory,
   loadChatHistory,
   loadSummaryV1,
+  normalizeChatSources,
   saveChatHistory,
-} from '@acongm-peng/agent-session-sdk';
+} from '@acongm-peng/chat-sdk';
 import type { DocChatContext } from '../types';
 import { DocChatConfigProvider } from './DocChatConfigContext';
+import { replyParts, toUiMessages } from './chat-message-parts';
 import { createDocChatModelAdapter } from './createDocChatModelAdapter';
 
 function toThreadMessage(message: ChatUiMessage): ThreadMessageLike {
   // assistant-ui：status 仅允许出现在 assistant 消息上
-  const thinking = message.thinking?.trim() || '';
-  const text = message.content || '';
-  const content = [
-    ...(thinking && message.role === 'assistant'
-      ? [{ type: 'reasoning' as const, text: thinking }]
-      : []),
-    ...(text ? [{ type: 'text' as const, text }] : []),
-  ];
+  const content = message.role === 'assistant'
+    ? replyParts({ ...message, sources: normalizeChatSources(message.sources) })
+    : [{ type: 'text' as const, text: message.content }];
 
   const base: ThreadMessageLike = {
     id: message.id,
@@ -149,28 +146,7 @@ function DocChatRuntimeInner({ context, initialMessages, children }: RuntimeInne
   const persist = useCallback(() => {
     if (typeof sessionStorage === 'undefined') return;
     const messages = runtime.thread.getState().messages;
-    const ui = messages.map((message) => {
-      const text = message.content
-        .filter((part): part is { type: 'text'; text: string } => part.type === 'text')
-        .map((part) => part.text)
-        .join('');
-      const thinking = message.content
-        .filter(
-          (part): part is { type: 'reasoning'; text: string } => part.type === 'reasoning',
-        )
-        .map((part) => part.text)
-        .join('')
-        .trim();
-      return {
-        id: message.id,
-        role: (message.role === 'assistant' ? 'assistant' : 'user') as 'user' | 'assistant',
-        content: text,
-        ...(thinking ? { thinking } : {}),
-        isSummary: Boolean(message.metadata?.custom?.isSummary),
-        isError: message.status?.type === 'incomplete',
-      };
-    });
-    saveChatHistory(sessionStorage, historyKey(context), ui);
+    saveChatHistory(sessionStorage, historyKey(context), toUiMessages(messages));
   }, [context, runtime]);
 
   useEffect(() => {

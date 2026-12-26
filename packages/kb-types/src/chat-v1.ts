@@ -1,56 +1,25 @@
-/**
- * AI Chat v1 契约类型 — 对齐 node-vercel-starter Chat API
- * （portal PR #87 ↔ starter PR #22）
- *
- * POST /api/ai/v1/chat
- * POST /api/ai/v1/chat/stream
- * /api/chat/threads*（长对话，chat 站）
- */
+import type { components } from '@acongm-peng/agent-session-sdk/generated/types';
 
-export type ChatRole = 'user' | 'assistant';
+export type ChatV1Message = components['schemas']['ChatV1MessageDto'];
+export type ChatRole = ChatV1Message['role'];
+export type ChatHistoryMode = NonNullable<ChatV1Request['historyMode']>;
+export type ChatScope = NonNullable<components['schemas']['ChatV1ContextDto']['scope']>;
+export type ChatModelId = NonNullable<ChatV1Request['model']>;
 
-export type ChatScope = 'article' | 'module';
-
-export type ChatHistoryMode = 'short' | 'long';
-
-export type ChatV1Message = {
-  role: ChatRole;
-  content: string;
-};
-
-export type ChatV1Context = {
-  scope: ChatScope;
-  pagePath: string;
-  moduleKey: string;
-  title: string;
-  tags: string[];
-  /** 裁剪后的当前文章正文；仅首轮或需要时附带 */
-  content?: string;
-  contentHash?: string;
-};
-
-/** 仅用于本轮的 DeepSeek 模型标识。 */
-export type ChatModelId = 'deepseek-flash' | 'deepseek-v4-pro';
-
-export type ChatV1Request = {
-  model?: ChatModelId;
-  messages?: ChatV1Message[];
-  prompt?: string;
-  context: ChatV1Context;
-  enableWebSearch?: boolean;
-  /** 启用思考流（SSE `thinking` → assistant-ui reasoning part） */
-  enableThinking?: boolean;
-  /** 1–8192 */
-  maxTokens?: number;
-  /** short=文档问答；long=多轮长对话 */
-  historyMode?: ChatHistoryMode;
-  conversationId?: string;
-};
+/** 业务模块接入时须明确知识定位，正文与哈希可按需附加。 */
+type ContextDto = components['schemas']['ChatV1ContextDto'];
+export type ChatV1Context = ContextDto & Required<
+  Pick<ContextDto, 'scope' | 'pagePath' | 'moduleKey' | 'title' | 'tags'>
+>;
+export type ChatV1Request = components['schemas']['ChatV1Dto'] & { context: ChatV1Context };
 
 export type ChatV1Source = {
   title?: string;
   url?: string;
 };
+
+/** 已验证、可用于答复展示的检索来源。 */
+export type ChatSource = Required<ChatV1Source>;
 
 export type ChatV1JsonResponse = {
   provider: string;
@@ -142,6 +111,7 @@ export type ChatUiMessage = {
   role: ChatRole;
   content: string;
   thinking?: string;
+  sources?: ChatSource[];
   isSummary?: boolean;
   isError?: boolean;
   streaming?: boolean;

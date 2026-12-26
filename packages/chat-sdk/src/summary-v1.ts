@@ -106,3 +106,22 @@ export function buildSummaryCardContent(
 export function clearSummaryV1Snapshot(): void {
   snapshots.clear();
 }
+
+/** 按原始文档路径请求，正文、模型与缓存版本由 Portal 服务端决定。 */
+export async function requestDocumentSummary(path: string, signal?: AbortSignal) {
+  const response = await fetch('/api/ai/summary', {
+    method: 'POST',
+    headers: { 'content-type': 'application/json' },
+    body: JSON.stringify({ path }),
+    signal,
+  });
+  if (!response.ok) throw new Error('摘要快照加载失败');
+  const data: unknown = await response.json();
+  if (!data || typeof data !== 'object' || !('summary' in data) ||
+      typeof data.summary !== 'string' || !data.summary.trim()) {
+    throw new Error('摘要快照加载失败');
+  }
+  return normalizeSummaryData(data);
+}
+
+export { formatSummaryMessage };

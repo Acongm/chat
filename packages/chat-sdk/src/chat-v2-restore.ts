@@ -23,6 +23,35 @@ export type ChatV2HistoryProgress = ChatV2HistoryDetail & {
   complete: boolean;
 };
 
+export type ChatHistoryPage = {
+  rawMessages: ChatV2Message[];
+  messages: ChatUiMessage[];
+  prevCursor: string | null;
+};
+
+/** 保留完整的分支关系，翻页时再按同一个末端投影。 */
+export function projectChatHistory(
+  rawMessages: ChatV2Message[],
+  prevCursor?: string | null,
+): ChatHistoryPage {
+  return { rawMessages, messages: mapDurableBranchToUiMessages(rawMessages), prevCursor: prevCursor ?? null };
+}
+
+export async function loadOlderChatPage(
+  chatId: string,
+  current: ChatHistoryPage,
+  options: ChatV2RequestOptions,
+): Promise<ChatHistoryPage> {
+  if (!current.prevCursor) return current;
+  const page = await listChatMessagesV2(chatId, {
+    order: 'desc', before: current.prevCursor, limit: DEFAULT_CHAT_RESTORE_PAGE_SIZE,
+  }, options);
+  if (current.prevCursor === page.prevCursor) {
+    throw new Error('会话历史分页游标重复，已停止恢复以避免错误历史。');
+  }
+  return projectChatHistory([...page.items, ...current.rawMessages], page.prevCursor);
+}
+
 async function paginateOlderTailMessages(
   chatId: string,
   initialMessages: readonly ChatV2Message[],

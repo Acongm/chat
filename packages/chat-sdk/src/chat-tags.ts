@@ -51,7 +51,7 @@ export function stripChatTagPrefixes(prompt: string): string {
   return normalizeComposerText(text);
 }
 
-export function deriveTagOptions(prompt: string): {
+export function deriveTagOptions(prompt: string, defaultScope: 'article' | 'module' = 'article'): {
   scope: 'article' | 'module';
   enableWebSearch: boolean;
   /** Prompt with tag prefixes stripped — use for API requests. */
@@ -61,8 +61,9 @@ export function deriveTagOptions(prompt: string): {
   const enableWebSearch = inferWebSearchIntent(value);
   const promptForApi = stripChatTagPrefixes(value);
 
+  const scopeTag = CHAT_V1_TAGS.find((tag) => tag.key !== 'web' && value.includes(tag.prefix));
   return {
-    scope: value.includes('结合本模块，') ? 'module' : 'article',
+    scope: scopeTag && scopeTag.key !== 'web' ? scopeTag.key : defaultScope,
     enableWebSearch,
     promptForApi,
   };

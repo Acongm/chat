@@ -1,5 +1,5 @@
-import type { ChatScope } from '@acongm-peng/kb-types';
-import type { DocChatContext } from '@acongm-peng/chat-ui';
+import type { ChatScope } from '@acongm-peng/chat-sdk';
+import type { DocChatContext } from '@acongm-peng/chat-ui/react';
 import { loadChatConfig, getSummariesUrl } from './chat-config';
 import { findModuleEntry, isModuleAllowed } from './module-catalog';
 

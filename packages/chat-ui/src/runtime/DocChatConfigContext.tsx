@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, useContext } from 'react';
-import type { ChatModelId } from '@acongm-peng/kb-types';
+import type { ChatModelId } from '@acongm-peng/chat-sdk';
 
 const DocChatConfigContext = createContext<{
   model: ChatModelId;

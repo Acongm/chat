@@ -1,4 +1,5 @@
 import type { ChatUiMessage } from '@acongm-peng/kb-types';
+import { normalizeChatSources } from './chat-sources';
 
 const CLIENT_ID_KEY = 'acongm_client_id';
 
@@ -89,13 +90,17 @@ export function saveChatHistory(
   for (let index = selected.length - 1; index >= 0; index -= 1) {
     const message = selected[index];
     const thinking = message.thinking?.trim() || undefined;
-    const weight = message.content.length + (thinking?.length ?? 0);
+    const sources = normalizeChatSources(message.sources);
+    const weight = message.content.length + (thinking?.length ?? 0) +
+      sources.reduce((total, source) => total + source.title.length + source.url.length, 0);
     if (chars + weight > MAX_STORED_CHARS) break;
     bounded.unshift({
       id: message.id,
       role: message.role,
       content: message.content,
       ...(thinking ? { thinking } : {}),
+      ...(sources.length ? { sources } : {}),
+      ...(message.isError ? { isError: true } : {}),
       isSummary: Boolean(message.isSummary),
     });
     chars += weight;

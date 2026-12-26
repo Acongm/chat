@@ -1,4 +1,4 @@
-/* 宿主需引入 @acongm-peng/assistant-ui-theme/assistant-ui.css（含 tokens） */
+/* 宿主依次加载 ui-theme/tokens.css、assistant-ui-theme/assistant-ui.css 和本包 styles.css。 */
 /* 本文件：rc-drawer 壳 + FAB + assistant-ui Thread 布局 */
 @import 'rc-drawer/assets/index.css';
 @import './chatgpt.css';
@@ -584,15 +584,6 @@
 
 /* PC：无遮罩，浮在右侧并给正文让宽 */
 @media (min-width: 1180px) {
-  html.acongm-chat-open #nd-page {
-    margin-right: calc(var(--acongm-chat-width) + 24px);
-    transition: margin-right 0.42s var(--acongm-ease);
-  }
-
-  html.acongm-chat-open #nd-toc {
-    display: none;
-  }
-
   .acongm-chat-rd.is-desktop.rc-drawer-right .rc-drawer-content-wrapper {
     top: calc(var(--fd-nav-height, 3.5rem) + 12px);
     right: 16px;
@@ -1026,8 +1017,7 @@
   .acongm-chat-rd .rc-drawer-mask,
   .acongm-chat-rd .rc-drawer-content-wrapper,
   .acongm-chat-message,
-  .acongm-aui-msg,
-  html.acongm-chat-open #nd-page {
+  .acongm-aui-msg {
     animation: none !important;
     transition-duration: 0.01ms !important;
   }
@@ -1326,13 +1316,13 @@
 }
 
 .acongm-workspace-sheet__body .acongm-thread-sidebar,
-.acongm-workspace-sheet__body .workspace-panel {
+.acongm-workspace-sheet__body .acongm-workspace-panel {
   height: 100%;
 }
 
 /* —— Thread sidebar —— */
 
-.workspace-panel {
+.acongm-workspace-panel {
   display: flex;
   flex-direction: column;
   min-height: 0;
@@ -1341,7 +1331,7 @@
   gap: 0.65rem;
 }
 
-.workspace-panel__head {
+.acongm-workspace-panel__head {
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1349,7 +1339,7 @@
   flex-shrink: 0;
 }
 
-.workspace-panel__new {
+.acongm-workspace-panel__new {
   border: 1px solid color-mix(in srgb, currentColor 12%, transparent);
   border-radius: 999px;
   background: color-mix(in srgb, var(--acongm-bg, #fff) 88%, transparent);
@@ -1361,16 +1351,16 @@
   padding: 0.3rem 0.55rem;
 }
 
-.workspace-panel__new:hover:not(:disabled) {
+.acongm-workspace-panel__new:hover:not(:disabled) {
   background: color-mix(in srgb, currentColor 8%, transparent);
 }
 
-.workspace-panel__new:disabled {
+.acongm-workspace-panel__new:disabled {
   cursor: default;
   opacity: 0.45;
 }
 
-.workspace-panel__hint {
+.acongm-workspace-panel__hint {
   margin: 0;
   color: var(--acongm-text-muted, currentColor);
   font-size: 0.78rem;
@@ -1378,7 +1368,7 @@
   opacity: 0.72;
 }
 
-.workspace-panel__link {
+.acongm-workspace-panel__link {
   color: inherit;
   font-size: 0.78rem;
   line-height: 1.35;
@@ -1386,7 +1376,7 @@
   text-decoration: none;
 }
 
-.workspace-panel__link:hover {
+.acongm-workspace-panel__link:hover {
   opacity: 1;
   text-decoration: underline;
 }
@@ -1540,7 +1530,7 @@
   background: color-mix(in srgb, currentColor 8%, transparent);
 }
 
-.workspace-panel__hint.is-error {
+.acongm-workspace-panel__hint.is-error {
   color: var(--acongm-danger, #c2410c);
 }
 

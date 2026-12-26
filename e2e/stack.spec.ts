@@ -36,9 +36,12 @@ test('guest starts a durable chat via Next, Nest and Supabase', async ({ page })
   for (const [index, prompt] of turns.entries()) {
     const stream = page.waitForResponse((r) => r.url().endsWith('/messages/stream'));
     const model = page.getByRole('combobox', { name: 'DeepSeek 模型' });
-    await expect(model).toHaveValue('deepseek-flash');
+    await expect(model).toHaveText('DeepSeek Flash');
     const thinking = index % 2 === 1;
-    if (thinking) await model.selectOption('deepseek-v4-pro');
+    if (thinking) {
+      await model.click();
+      await page.getByRole('option', { name: 'DeepSeek Pro · 思考' }).click();
+    }
     await composer.fill(prompt);
     await page.getByTitle('发送').click();
     const response = await stream;
@@ -103,7 +106,8 @@ test('guest starts a durable chat via Next, Nest and Supabase', async ({ page })
     expect(response.status()).toBe(204);
   };
   await advance('stage');
-  await page.getByRole('combobox', { name: 'DeepSeek 模型' }).selectOption('deepseek-v4-pro');
+  await page.getByRole('combobox', { name: 'DeepSeek 模型' }).click();
+  await page.getByRole('option', { name: 'DeepSeek Pro · 思考' }).click();
   await composer.fill('Verify incremental rendering');
   await page.getByTitle('发送').click();
   const latest = page.locator('.acongm-gpt-msg.is-assistant').last();

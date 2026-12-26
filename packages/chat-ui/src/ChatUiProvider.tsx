@@ -23,11 +23,6 @@ type ChatUiContextValue = {
 
 const ChatUiContext = createContext<ChatUiContextValue | null>(null);
 
-function syncOpenClass(open: boolean) {
-  if (typeof document === 'undefined') return;
-  document.documentElement.classList.toggle('acongm-chat-open', open);
-}
-
 export type ChatUiProviderProps = {
   children: ReactNode;
   defaultMode?: ChatLayoutMode;
@@ -45,17 +40,11 @@ export function ChatUiProvider({
   const togglePanel = useCallback(() => setOpen((v) => !v), []);
 
   useEffect(() => {
-    syncOpenClass(open);
-    // PC 分栏：给正文让出右侧宽度；遮罩/滚动锁交给 rc-drawer
-    return () => syncOpenClass(false);
-  }, [open]);
-
-  useEffect(
-    () => () => {
-      syncOpenClass(false);
-    },
-    [],
-  );
+    if (!open || mode !== 'drawer') return;
+    const root = document.documentElement;
+    root.classList.add('acongm-chat-open');
+    return () => root.classList.remove('acongm-chat-open');
+  }, [open, mode]);
 
   const value = useMemo(
     () => ({

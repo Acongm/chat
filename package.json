@@ -17,6 +17,7 @@
     "ui:sync": "acongm-ui sync core-ui",
     "ui:diff": "acongm-ui diff core-ui",
     "ui:drift": "acongm-ui-check",
+    "test:sdk": "pnpm --filter @acongm-peng/agent-session-sdk api:check && playwright test --config packages/chat-sdk/test --output test-results/sdk --reporter=list",
     "test:e2e": "playwright test",
     "test:e2e:ui": "playwright test --ui"
   },

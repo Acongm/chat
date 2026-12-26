@@ -1,11 +1,10 @@
 import assert from 'node:assert/strict';
-import test from 'node:test';
+import { test } from '@playwright/test';
 import {
-  CHAT_V1_TAGS,
   deriveTagOptions,
   insertChatTag,
   stripChatTagPrefixes,
-} from '../packages/agent-session-sdk/src/chat-tags.ts' with { type: 'module' };
+} from '../src/composer';
 
 test('insertChatTag inserts web prefix', () => {
   assert.equal(insertChatTag('请解释 Fiber', 'web'), '联网检索最新资料后，请解释 Fiber');

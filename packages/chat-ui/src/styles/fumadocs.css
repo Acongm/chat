@@ -1,0 +1,17 @@
+/* 仅 Fumadocs 文档宿主需要为打开的桌面抽屉让出正文空间。 */
+@media (min-width: 1180px) {
+  html.acongm-chat-open #nd-page {
+    margin-right: calc(var(--acongm-chat-width) + 24px);
+    transition: margin-right 0.42s var(--acongm-ease);
+  }
+
+  html.acongm-chat-open #nd-toc {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html.acongm-chat-open #nd-page {
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -2,10 +2,12 @@
 
 import type { ReactNode } from 'react';
 import { PanelLeft, Plus, RefreshCw, Trash2 } from 'lucide-react';
-import type { ChatThreadRecord } from '@acongm-peng/kb-types';
+import type { ChatV2Record } from '@acongm-peng/chat-sdk';
+
+type SidebarThread = Pick<ChatV2Record, 'id' | 'title' | 'moduleKey'>;
 
 export type ThreadSidebarProps = {
-  threads: ChatThreadRecord[];
+  threads: SidebarThread[];
   activeThreadId?: string | null;
   /** 首屏列表加载 */
   loading?: boolean;
@@ -28,7 +30,7 @@ export type ThreadSidebarProps = {
   onCloseMobile?: () => void;
 };
 
-function formatThreadTitle(thread: ChatThreadRecord): string {
+function formatThreadTitle(thread: SidebarThread): string {
   const title = thread.title?.trim();
   if (title) return title;
   if (thread.moduleKey) return thread.moduleKey;

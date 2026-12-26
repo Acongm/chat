@@ -22,7 +22,7 @@ export function buildArticleIndex(
   const entries: ArticleIndexEntry[] = [];
   for (const [pagePath, file] of Object.entries(files)) {
     if (!pagePath.startsWith('/')) continue;
-    if (file.status && file.status !== 'success' && file.status !== 'short') {
+    if (file.status && !['success', 'short', 'missing', 'error'].includes(file.status)) {
       continue;
     }
     const parts = pagePath.replace(/^\//, '').replace(/\.mdx?$/i, '').split('/');

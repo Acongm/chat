@@ -36,12 +36,12 @@ export function KnowledgePanel({
   }, [modules]);
 
   return (
-    <div className="acongm-kb-panel workspace-panel">
-      <div className="workspace-panel__head">
+    <div className="acongm-kb-panel acongm-workspace-panel">
+      <div className="acongm-workspace-panel__head">
         <strong>知识目录</strong>
       </div>
       {loadingArticles ? (
-        <p className="workspace-panel__hint">加载文章索引…</p>
+        <p className="acongm-workspace-panel__hint">加载文章索引…</p>
       ) : null}
       <div className="acongm-kb-tree">
         {grouped.map(([domainTitle, items]) => (

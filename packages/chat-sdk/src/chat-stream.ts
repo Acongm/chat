@@ -1,3 +1,4 @@
+import { createApiClient } from '@acongm-peng/agent-session-sdk';
 import { createParser } from 'eventsource-parser';
 import type {
   ChatRateLimitErrorBody,
@@ -168,18 +169,17 @@ export async function streamChatV1(
     context.content = context.content.trim();
   }
 
-  const response = await fetch(options.url || resolveChatStreamUrl(), {
-    method: 'POST',
+  const client = createApiClient({
+    baseUrl: options.url || resolveChatStreamUrl(),
+    pathPrefix: DEFAULT_CHAT_STREAM_PROXY,
+  });
+  const response = await client.request('AiV1Controller_stream', {
     headers: {
       'Content-Type': 'application/json',
       Accept: 'text/event-stream',
       ...buildChatHeaders({ pagePath, callSource }),
     },
-    body: JSON.stringify({
-      ...payload,
-      conversationId,
-      context,
-    }),
+    body: { ...payload, conversationId, context },
     signal: options.signal,
   });
 

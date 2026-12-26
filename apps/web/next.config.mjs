@@ -8,6 +8,7 @@ const config = {
     '@acongm-peng/kb-types',
     '@acongm-peng/kb-catalog',
     '@acongm-peng/agent-session-sdk',
+    '@acongm-peng/chat-sdk',
     '@acongm-peng/assistant-ui-theme',
     '@acongm-peng/auth-client',
   ],

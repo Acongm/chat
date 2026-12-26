@@ -1,6 +1,6 @@
 {
   "name": "@acongm-peng/kb-types",
-  "version": "0.3.1",
+  "version": "0.5.0",
   "description": "ChatV1 / SummariesV1 shared types for acongm platform",
   "type": "module",
   "sideEffects": false,
@@ -28,5 +28,8 @@
     "type": "git",
     "url": "git+https://github.com/Acongm/chat.git",
     "directory": "packages/kb-types"
+  },
+  "dependencies": {
+    "@acongm-peng/agent-session-sdk": "workspace:*"
   }
 }

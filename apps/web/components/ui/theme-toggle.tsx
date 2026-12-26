@@ -33,6 +33,9 @@ export function ThemeToggle({ showLabel = true, ...buttonProps }: ThemeTogglePro
     const initial = readTheme();
     setCurrentTheme(initial);
     applyTheme(initial);
+    const sync = () => setCurrentTheme(readTheme());
+    window.addEventListener('acongm-theme-applied', sync);
+    return () => window.removeEventListener('acongm-theme-applied', sync);
   }, []);
 
   useEffect(
@@ -57,6 +60,7 @@ export function ThemeToggle({ showLabel = true, ...buttonProps }: ThemeTogglePro
       onClick={() => {
         setTheme(nextTheme);
         setCurrentTheme(nextTheme);
+        window.dispatchEvent(new Event('acongm-theme-change'));
       }}
     >
       <Icon className="size-4" aria-hidden />

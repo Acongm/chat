@@ -4,25 +4,26 @@ import { useCallback, useEffect, useMemo, useState } from 'react';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
   ChatFullscreen,
+  type DocChatContext,
+  useArticleIndex,
+  useChatThreads,
+} from '@acongm-peng/chat-ui/react';
+import {
   ChatUiProvider,
   ChatWorkspace,
   KnowledgeMentionMenu,
   ThreadSidebar,
   useKnowledgeUi,
-  type DocChatContext,
-} from '@acongm-peng/chat-ui';
+} from '@acongm-peng/chat-ui/ui';
 import {
   resolveChatV1Context,
+  primaryKnowledgeRef,
   resolveKnowledgeFromUrl,
   searchKnowledgeCatalog,
   type DocModulesRegistry,
   type KnowledgeRef,
 } from '@acongm-peng/kb-catalog';
-import {
-  ChatAccountMenu,
-  useArticleIndex,
-  useChatThreads,
-} from '@acongm-peng/chat-ui/integration';
+import { ChatAccountError } from './chat-auth-slot';
 import { AuthAccountButton, useSession } from '@acongm-peng/auth-client';
 import { PlatformBar } from '@/components/platform-bar';
 import { ThemeToggle } from '@/components/ui/theme-toggle';
@@ -46,34 +47,9 @@ export type ChatWorkspaceAppProps = {
   initialThreadId?: string | null;
 };
 
-function buildDocContext(
-  refs: KnowledgeRef[],
-  summariesUrl: string,
-  chat: ChatWorkspaceAppProps['chat'],
-  chatId?: string | null,
-): Omit<DocChatContext, 'runtimeKey' | 'ensureChat' | 'accessToken' | 'onChatPersisted'> {
-  const base = resolveChatV1Context(refs);
-  return {
-    ...base,
-    // Do not send empty content — API rejects Length(1) on "".
-    content: undefined,
-    summariesUrl,
-    defaultModel: 'deepseek-flash',
-    historyMode: chat.historyMode,
-    defaultScope: base.scope,
-    callSourcePrefix: chat.callSourcePrefix,
-    streamUrl: '/api/ai/v1/chat/stream',
-    chatsBaseUrl: '/api/chats',
-    chatId: chatId ?? undefined,
-  };
-}
-
 function chipsQuery(chips: KnowledgeRef[]): string {
   const params = new URLSearchParams();
-  const primary =
-    chips.find((c) => c.level === 'article') ??
-    chips.find((c) => c.level === 'module') ??
-    chips[0];
+  const primary = primaryKnowledgeRef(chips);
   if (primary?.moduleKey) params.set('module', primary.moduleKey);
   if (primary?.pagePath) {
     const parts = primary.pagePath
@@ -177,7 +153,14 @@ function WorkspaceInner({
 
   const [chips, setChips] = useState<KnowledgeRef[]>(initialChips);
 
+  const knowledge = resolveChatV1Context(chips);
   const threads = useChatThreads({
+    pagePath: knowledge.moduleKey === '_general' ? undefined : knowledge.pagePath,
+    moduleKey: knowledge.moduleKey === '_general' ? undefined : knowledge.moduleKey,
+    onChatCreated(id) {
+      // 保留当前草稿的运行时，首轮流式输出期间只更新地址。
+      window.history.replaceState(window.history.state, '', `/t/${id}${chipsQuery(chips)}`);
+    },
     accessToken,
     identityKey: userId,
     initialThreadId,
@@ -201,49 +184,16 @@ function WorkspaceInner({
     [navigateWithChips, threads.activeThreadId],
   );
 
-  const ensureChat = useCallback(
-    async (input?: { title?: string }) => {
-      if (threads.activeThreadId) return threads.activeThreadId;
-      const primary =
-        chips.find((c) => c.level === 'article') ?? chips.find((c) => c.moduleKey);
-      const title = input?.title?.trim().slice(0, 80) || undefined;
-      const { chat, accessToken } = await threads.createThread({
-        title,
-        moduleKey: primary?.moduleKey,
-        pagePath:
-          primary?.pagePath ||
-          (primary?.moduleKey ? `/${primary.moduleKey}/README.md` : undefined),
-        preserveSeed: true,
-      });
-      // Soft URL update — avoid Next remount mid-stream (runtimeKey stays stable).
-      const nextPath = `/t/${chat.id}${chipsQuery(chips)}`;
-      window.history.replaceState(window.history.state, '', nextPath);
-      return { chatId: chat.id, accessToken };
-    },
-    [chips, threads.activeThreadId, threads.createThread],
-  );
-
-  const context = useMemo(
-    (): DocChatContext => ({
-      ...buildDocContext(chips, summariesUrl, chat, threads.activeThreadId),
-      runtimeKey,
-      accessToken,
-      ensureChat,
-      onChatPersisted: (chatId) => {
-        threads.touchThread(chatId);
-      },
-    }),
-    [
-      chips,
-      summariesUrl,
-      chat,
-      threads.activeThreadId,
-      threads.touchThread,
-      runtimeKey,
-      accessToken,
-      ensureChat,
-    ],
-  );
+  const context: DocChatContext = {
+    ...knowledge,
+    ...threads.binding,
+    runtimeKey,
+    summariesUrl,
+    defaultModel: 'deepseek-flash',
+    defaultScope: knowledge.scope,
+    historyMode: chat.historyMode,
+    callSourcePrefix: chat.callSourcePrefix,
+  };
 
   const composerDisabled =
     authStatus === 'error' ||
@@ -317,7 +267,7 @@ function WorkspaceInner({
           hasMore={threads.hasMore}
           error={threads.sidebarError}
           settingsSlot={<ChatAgentSettings />}
-          authSlot={auth.status === 'error' && <ChatAccountMenu auth={auth} onSignedOut={handleSignedOut} />}
+          authSlot={<ChatAccountError status={auth.status} error={auth.error} retry={auth.retry} />}
           onNewThread={handleNewThread}
           onSelectThread={(id) => {
             if (id === threads.activeThreadId) {

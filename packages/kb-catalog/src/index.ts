@@ -33,7 +33,7 @@ export {
   legacyChatPathToQuery,
 } from './url';
 
-export { GENERAL_CONTEXT, resolveChatV1Context } from './resolve-context';
+export { GENERAL_CONTEXT, primaryKnowledgeRef, resolveChatV1Context } from './resolve-context';
 
 export {
   buildArticleIndex,

@@ -79,19 +79,78 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     await expect(page.getByText('hello quality gate').first()).toBeVisible();
   });
 
+  test('isolates chat styling and follows the host theme', async ({ page }) => {
+    await installQualityGateMocks(page);
+    await page.goto('/');
+    await readyComposer(page);
+    const theme = () => page.locator('.acongm-chat-root').evaluate((root) => {
+      const hostPanel = document.createElement('div');
+      hostPanel.className = 'aui-root workspace-panel';
+      document.body.append(hostPanel);
+      const hostStyles = getComputedStyle(hostPanel);
+      const palette = {
+        host: hostStyles.getPropertyValue('--aui-background').trim(),
+        layout: hostStyles.display,
+        chat: getComputedStyle(root).getPropertyValue('--aui-background').trim(),
+      };
+      hostPanel.remove();
+      return palette;
+    });
+    await page.getByRole('button', { name: /切换到浅色模式/ }).click();
+    const light = await theme();
+    expect(light).toMatchObject({ host: '', layout: 'block' });
+    expect(light.chat).toBeTruthy();
+    await page.getByRole('button', { name: /切换到深色模式/ }).click();
+    const dark = await theme();
+    expect(dark).toMatchObject({ host: '', layout: 'block' });
+    expect(dark.chat).toBeTruthy();
+    expect(dark.chat).not.toBe(light.chat);
+  });
+
+  test('keeps valid source links scoped to their answer across reload', async ({ page }) => {
+    const source = { title: 'CSS article', url: 'https://doc.acongm.com/core/css/scss' };
+    await installQualityGateMocks(page, {
+      firstReplySources: [
+        source,
+        { ...source, title: 'Duplicate article' },
+        { title: 'Unsafe', url: 'javascript:alert(1)' },
+      ],
+    });
+    await page.goto('/');
+    await sendPrompt(page, 'show the source');
+    const replies = page.locator('.acongm-gpt-msg.is-assistant');
+    const link = replies.first().getByRole('link');
+    const checkSource = async () => {
+      await expect(link).toHaveCount(1);
+      await expect(link).toHaveText(source.title);
+      await expect(link).toHaveAttribute('href', source.url);
+      await expect(replies.first().locator('.acongm-gpt-md p')).toHaveText(FIRST_ASSISTANT_REPLY);
+    };
+    await checkSource();
+    await sendPrompt(page, 'follow-up without sources');
+    await expect(replies.last()).toContainText(RELOADED_ASSISTANT_REPLY);
+    await expect(replies.last().getByRole('link')).toHaveCount(0);
+    await page.reload();
+    await expect(replies).toHaveCount(2);
+    await checkSource();
+    await expect(replies.last().getByRole('link')).toHaveCount(0);
+  });
+
   test('switches Flash and Pro within the same draft and conversation', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await installQualityGateMocks(page);
     await page.goto('/');
     const input = await readyComposer(page);
     const select = page.getByRole('combobox', { name: 'DeepSeek 模型' });
-    await expect(select).toHaveValue('deepseek-flash');
+    await expect(select).toHaveText('DeepSeek Flash');
     const models = ['deepseek-flash', 'deepseek-v4-pro', 'deepseek-flash'];
     let threadUrl: string | undefined;
     for (const [index, model] of models.entries()) {
       const prompt = 'Question ' + index;
       await input.fill(prompt);
-      await select.selectOption(model);
+      const label = model === 'deepseek-flash' ? 'DeepSeek Flash' : 'DeepSeek Pro · 思考';
+      await select.click();
+      await page.getByRole('option', { name: label }).click();
       await expect(input).toHaveValue(prompt);
       const sending = page.waitForRequest('**/messages/stream');
       await page.getByTitle('发送').click();
@@ -103,7 +162,7 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
       await expect(replies).toHaveCount(index + 1);
       await expect(replies.last()).toContainText(index ? RELOADED_ASSISTANT_REPLY : FIRST_ASSISTANT_REPLY);
       await expect(select).toBeEnabled();
-      await expect(select).toHaveValue(model);
+      await expect(select).toHaveText(label);
       await expect(replies.last().getByText('思考中…')).toHaveCount(0);
       const panel = replies.last().getByRole('button', { name: '思考过程' });
       if (model === 'deepseek-v4-pro') {
@@ -117,24 +176,28 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     const footer = await page.locator('.acongm-gpt-thread__footer').boundingBox();
     const bar = await page.getByRole('navigation', { name: '面板切换' }).boundingBox();
     expect(footer && bar && footer.y >= 0 && footer.y + footer.height <= bar.y + 1).toBe(true);
-    await select.selectOption('deepseek-v4-pro');
+    await select.click();
+    await page.getByRole('option', { name: 'DeepSeek Pro · 思考' }).click();
     await page.getByRole('button', { name: '会话', exact: true }).click();
     await page.getByRole('button', { name: '新对话' }).click();
-    await expect(select).toHaveValue('deepseek-flash');
+    await expect(select).toHaveText('DeepSeek Flash');
   });
 
   test('module page sends the selected model and renders its reasoning', async ({ page }) => {
     await installQualityGateMocks(page);
     await page.goto('/c/JavaScript');
     const model = page.getByRole('combobox', { name: 'DeepSeek 模型' });
-    await expect(model).toHaveValue('deepseek-flash');
-    await model.selectOption('deepseek-v4-pro');
+    await expect(model).toHaveText('DeepSeek Flash');
+    await model.press('Enter');
+    await page.keyboard.press('End');
+    await page.keyboard.press('Enter');
+    await expect(model).toHaveText('DeepSeek Pro · 思考');
     const sending = page.waitForRequest('**/messages/stream');
     await sendPrompt(page, '分析当前模块');
     const payload = (await sending).postDataJSON();
     expect(payload).toMatchObject({
       model: 'deepseek-v4-pro',
-      context: { moduleKey: 'JavaScript', pagePath: '/JavaScript/README.md' },
+      context: { scope: 'module', moduleKey: 'JavaScript', pagePath: '/JavaScript/README.md' },
     });
     await expect(page.getByText(FIRST_ASSISTANT_REPLY)).toBeVisible();
     await page.getByRole('button', { name: '思考过程' }).click();

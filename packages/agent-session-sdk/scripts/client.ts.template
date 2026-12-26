@@ -1,0 +1,97 @@
+import type { operations } from './types';
+
+export const apiOperations = {
+/* OPERATIONS */
+} as const satisfies Record<keyof operations, {
+  method: string;
+  path: string;
+  group: string;
+  groupLabel: string;
+  guard: string;
+  roles: readonly string[];
+  requestType: string | null;
+  status: number;
+  contentType: string | null;
+}>;
+
+export type ApiOperationId = keyof operations;
+type ApiOperation = (typeof apiOperations)[ApiOperationId];
+type Options = Pick<RequestInit, 'headers' | 'credentials' | 'signal'>;
+type ApiInputs = {
+  /* INPUTS */
+};
+export type ApiInput<Id extends ApiOperationId> = ApiInputs[Id];
+type Args<Id extends ApiOperationId> = {} extends ApiInput<Id>
+  ? [input?: ApiInput<Id>] : [input: ApiInput<Id>];
+type JsonOperation = {
+  [Id in ApiOperationId]: (typeof apiOperations)[Id]['contentType'] extends 'application/json' ? Id : never
+}[ApiOperationId];
+export type ApiResponse<Id extends JsonOperation> = operations[Id]['responses'] extends
+  Record<(typeof apiOperations)[Id]['status'], { content: { 'application/json': infer Data } }> ? Data : never;
+
+export type ApiClientOptions = Pick<Options, 'headers' | 'credentials'> & {
+  baseUrl?: string;
+  /** 只替换匹配的路径前缀，可用于将一组接口转发到同源 BFF。 */
+  pathPrefix?: string;
+  fetch?: (url: string, init: RequestInit) => Promise<Response>;
+};
+
+export class ApiResponseError extends Error {
+  readonly response: Response;
+  constructor(response: Response) {
+    super('HTTP ' + response.status);
+    this.response = response;
+  }
+}
+
+type RequestOptions = Options & { path?: Record<string, string>; query?: object; body?: unknown };
+
+function buildUrl(route: string, options: ApiClientOptions, input: RequestOptions): string {
+  const base = options.baseUrl?.replace(/\/+$/, '') ?? '';
+  const prefix = options.pathPrefix?.replace(/\/+$/, '') ?? '';
+  if (prefix && route !== prefix && !route.startsWith(prefix + '/')) {
+    throw new TypeError('Operation is outside the configured path prefix');
+  }
+  const path = route.slice(prefix.length).replace(/\{(\w+)\}/g, (_, name: string) => {
+    const value = input.path?.[name];
+    if (!value || value === '.' || value === '..') throw new TypeError('Invalid path parameter: ' + name);
+    return encodeURIComponent(value);
+  });
+  const query = new URLSearchParams();
+  for (const [key, value] of Object.entries(input.query ?? {})) {
+    if (value !== undefined && value !== null) query.set(key, String(value));
+  }
+  return (base + path || '/') + (query.size ? '?' + query.toString() : '');
+}
+
+export function createApiClient(options: ApiClientOptions = {}) {
+  // Keep raw responses available for SSE, downloads, redirects and domain errors.
+  async function request<Id extends ApiOperationId>(id: Id, ...args: Args<Id>): Promise<Response> {
+    const operation: ApiOperation = apiOperations[id];
+    const input: RequestOptions = args[0] ?? {};
+    const headers = new Headers(options.headers);
+    new Headers(input.headers).forEach((value, key) => headers.set(key, value));
+    let body: BodyInit | undefined;
+    if (operation.requestType === 'multipart/form-data') {
+      if (!(input.body instanceof FormData)) throw new TypeError('Expected FormData');
+      headers.delete('content-type');
+      body = input.body;
+    } else if (operation.requestType === 'application/json') {
+      headers.set('content-type', 'application/json');
+      body = JSON.stringify(input.body);
+    }
+    const send = options.fetch ?? globalThis.fetch;
+    return send(buildUrl(operation.path, options, input), {
+      method: operation.method, headers, body, signal: input.signal,
+      credentials: input.credentials ?? options.credentials,
+    });
+  }
+
+  async function json<Id extends JsonOperation>(id: Id, ...args: Args<Id>): Promise<ApiResponse<Id>> {
+    const response = await request<Id>(id, ...args);
+    if (!response.ok) throw new ApiResponseError(response);
+    return response.json();
+  }
+
+  return { request, json };
+}

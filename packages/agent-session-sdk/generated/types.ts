@@ -1,0 +1,5273 @@
+// Generated from contracts/openapi.json. Run api:generate to refresh.
+export interface paths {
+    "/api/admin/chat/conversations": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 管理 · 对话 · listConversations */
+        get: operations["ChatAdminController_listConversations"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/chat/conversations/{chatId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 管理 · 对话 · getConversation */
+        get: operations["ChatAdminController_getConversation"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/chat/logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 管理 · 对话 · listChatLogs */
+        get: operations["ChatAdminController_listChatLogs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/kb/analysis": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 管理 · 知识库 · listAnalysis */
+        get: operations["KbAdminController_listAnalysis"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/kb/chunks": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 管理 · 知识库 · listChunks */
+        get: operations["KbAdminController_listChunks"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/kb/failures": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 管理 · 知识库 · listFailures */
+        get: operations["KbAdminController_listFailures"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/kb/jobs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 管理 · 知识库 · listJobs */
+        get: operations["KbAdminController_listJobs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/kb/usage": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 管理 · 知识库 · getUsage */
+        get: operations["KbAdminController_getUsage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/overview": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 管理 · 概览 · getOverview */
+        get: operations["OverviewController_getOverview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/platform-config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 管理 · 平台配置 · getConfig */
+        get: operations["PlatformConfigAdminController_getConfig"];
+        /** 管理 · 平台配置 · updateConfig */
+        put: operations["PlatformConfigAdminController_updateConfig"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/request-logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 管理 · 接口监控 · listLogs */
+        get: operations["RequestLogsController_listLogs"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/request-logs/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 管理 · 接口监控 · getStats */
+        get: operations["RequestLogsController_getStats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/routes": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 管理 · 接口调试 · listRoutes */
+        get: operations["RoutesController_listRoutes"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/tables": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 管理 · 数据表 · listTables */
+        get: operations["AdminDataController_listTables"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/tables/{tableKey}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 管理 · 数据表 · listRows */
+        get: operations["AdminDataController_listRows"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/tables/{tableKey}/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 管理 · 数据表 · getRow */
+        get: operations["AdminDataController_getRow"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/users": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 管理 · 用户 · listPlatformUsers */
+        get: operations["UsersAdminController_listPlatformUsers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/users/local": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 管理 · 用户 · listLocalUsers */
+        get: operations["UsersAdminController_listLocalUsers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/admin/users/purge-ghosts": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 管理 · 用户 · purgeGhostUsers */
+        post: operations["UsersAdminController_purgeGhostUsers"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ai/chat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** AI · chat */
+        post: operations["AiController_chat"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ai/chat/client-labels": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** AI · list */
+        get: operations["ClientLabelsController_list"];
+        put?: never;
+        /** AI · create */
+        post: operations["ClientLabelsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ai/chat/client-labels/{clientId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** AI · get */
+        get: operations["ClientLabelsController_get"];
+        put?: never;
+        post?: never;
+        /** AI · delete */
+        delete: operations["ClientLabelsController_delete"];
+        options?: never;
+        head?: never;
+        /** AI · update */
+        patch: operations["ClientLabelsController_update"];
+        trace?: never;
+    };
+    "/api/ai/chat/logs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** AI · list */
+        get: operations["ChatLogsController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ai/chat/logs/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** AI · get */
+        get: operations["ChatLogsController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ai/summary": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** AI · createSummary */
+        post: operations["AiController_createSummary"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ai/v1/chat": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** AI · chat */
+        post: operations["AiV1Controller_chat"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/ai/v1/chat/stream": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** AI · stream */
+        post: operations["AiV1Controller_stream"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/login": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 认证 · login */
+        post: operations["AuthController_login"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 认证 · me */
+        get: operations["AuthController_me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/mode": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 认证 · mode */
+        get: operations["AuthController_mode"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/oauth/{provider}/callback": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 认证 · callback */
+        get: operations["OAuthController_callback"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/oauth/{provider}/exchange": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 认证 · exchange */
+        post: operations["OAuthController_exchange"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/oauth/{provider}/start": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 认证 · start */
+        get: operations["OAuthController_start"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/oauth/claim": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 认证 · claim */
+        post: operations["OAuthController_claim"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/oauth/providers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 认证 · providers */
+        get: operations["OAuthController_providers"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/public-config": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 认证 · publicConfig */
+        get: operations["AuthController_publicConfig"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/roles/admin-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 认证 · adminCheck */
+        get: operations["AuthController_adminCheck"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/roles/editor-check": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 认证 · editorCheck */
+        get: operations["AuthController_editorCheck"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/session": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 认证 · session */
+        get: operations["AuthController_session"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/userinfo": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 认证 · userinfo */
+        get: operations["AuthController_userinfo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/chat/threads": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 对话 · list */
+        get: operations["ChatThreadsController_list"];
+        put?: never;
+        /** 对话 · create */
+        post: operations["ChatThreadsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/chat/threads/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 对话 · get */
+        get: operations["ChatThreadsController_get"];
+        put?: never;
+        post?: never;
+        /** 对话 · remove */
+        delete: operations["ChatThreadsController_remove"];
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/chat/threads/{id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 对话 · appendMessage */
+        post: operations["ChatThreadsController_appendMessage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/chat/threads/{id}/messages/stream": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 对话 · streamMessage */
+        post: operations["ChatThreadsController_streamMessage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/chats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 对话 · list */
+        get: operations["ChatController_list"];
+        put?: never;
+        /** 对话 · create */
+        post: operations["ChatController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/chats/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 对话 · get */
+        get: operations["ChatController_get"];
+        put?: never;
+        post?: never;
+        /** 对话 · remove */
+        delete: operations["ChatController_remove"];
+        options?: never;
+        head?: never;
+        /** 对话 · update */
+        patch: operations["ChatController_update"];
+        trace?: never;
+    };
+    "/api/chats/{id}/messages": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 对话 · messages */
+        get: operations["ChatController_messages"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/chats/{id}/messages/stream": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 对话 · streamMessage */
+        post: operations["ChatController_streamMessage"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/comments": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 评论 · list */
+        get: operations["CommentsController_list"];
+        put?: never;
+        /** 评论 · create */
+        post: operations["CommentsController_create"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/comments/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 评论 · get */
+        get: operations["CommentsController_get"];
+        put?: never;
+        post?: never;
+        /** 评论 · delete */
+        delete: operations["CommentsController_delete"];
+        options?: never;
+        head?: never;
+        /** 评论 · update */
+        patch: operations["CommentsController_update"];
+        trace?: never;
+    };
+    "/api/config/site": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 站点配置 · getSiteConfig */
+        get: operations["SiteConfigController_getSiteConfig"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/health": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 健康检查 · getHealth */
+        get: operations["HealthController_getHealth"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/openai/v1/chat/completions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 其他 · createChatCompletion */
+        post: operations["OpenAiCompatibleController_createChatCompletion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/proxy/{provider}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 代理 · forward */
+        post: operations["ProxyController_forward"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/upload": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 上传 · upload */
+        post: operations["UploadController_upload"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/upload/{key}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 上传 · get */
+        get: operations["UploadController_get"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/user/info": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 用户中心 · getUserInfo */
+        get: operations["UserController_getUserInfo"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/user/me": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 用户中心 · me */
+        get: operations["UserController_me"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/user/profile": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 用户中心 · getProfile */
+        get: operations["UserController_getProfile"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** 用户中心 · updateProfile */
+        patch: operations["UserController_updateProfile"];
+        trace?: never;
+    };
+    "/api/user/settings": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 用户中心 · getSettings */
+        get: operations["UserController_getSettings"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        /** 用户中心 · updateSettings */
+        patch: operations["UserController_updateSettings"];
+        trace?: never;
+    };
+    "/v1/chat/completions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** OpenAPI · createChatCompletion */
+        post: operations["OpenAiCompatibleController_createChatCompletion_v1"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+}
+export type webhooks = Record<string, never>;
+export interface components {
+    schemas: {
+        AdminListChatLogsDto: {
+            clientId?: string;
+            conversationId?: string;
+            from?: string;
+            page?: number;
+            pagePath?: string;
+            pageSize?: number;
+            q?: string;
+            to?: string;
+            userId?: string;
+        };
+        AdminRouteEntry: {
+            controllerName: string;
+            group: string;
+            groupLabel: string;
+            handlerName: string;
+            method: string;
+            path: string;
+        };
+        AiStreamEvent: {
+            conversationId?: string;
+            enableThinking?: boolean;
+            model: string;
+            provider: string;
+            requestId?: string;
+            /** @constant */
+            type: "meta";
+        } | {
+            sources: components["schemas"]["ChatSource"][];
+            /** @constant */
+            type: "sources";
+        } | {
+            content: string;
+            /** @constant */
+            type: "thinking";
+        } | {
+            content: string;
+            /** @constant */
+            type: "delta";
+        } | {
+            completionTokens: number;
+            promptTokens: number;
+            totalTokens: number;
+            /** @constant */
+            type: "usage";
+        } | {
+            /** @constant */
+            type: "done";
+        } | {
+            message: string;
+            /** @constant */
+            type: "error";
+        };
+        AuthUserRow: {
+            avatar_url: null | string;
+            created_at: string;
+            disabled: boolean;
+            email: string;
+            id: string;
+            name: null | string;
+            provider: string;
+            provider_user_id: null | string;
+            role: string;
+            updated_at: string;
+            username: null | string;
+        };
+        ChatContextDto: {
+            moduleKey?: string;
+            pagePath?: string;
+            /** @enum {string} */
+            scope?: "article" | "module";
+            tags?: string[];
+            title?: string;
+        };
+        ChatDto: {
+            context?: components["schemas"]["ChatContextDto"];
+            enableWebSearch?: boolean;
+            messages?: components["schemas"]["ChatMessageDto"][];
+            prompt?: string;
+        };
+        ChatLogClientLabel: {
+            label: string;
+            note?: string;
+        };
+        ChatLogContext: {
+            contentHash?: string;
+            moduleKey?: string;
+            pagePath?: string;
+            scope?: string;
+            tags?: string[];
+            title?: string;
+        };
+        ChatLogRecord: {
+            assistantMessage: string;
+            callSource: string;
+            clientId?: string;
+            completionTokens?: number;
+            context?: components["schemas"]["ChatLogContext"];
+            conversationId?: string;
+            createdAt: string;
+            enableWebSearch: boolean;
+            endpoint: string;
+            id: string;
+            model?: string;
+            origin?: string;
+            promptTokens?: number;
+            provider?: string;
+            requestId?: string;
+            sources?: components["schemas"]["ChatLogSource"][];
+            thinking?: string;
+            totalTokens?: number;
+            updatedAt: string;
+            userAgent?: string;
+            userId?: string;
+            userMessage: string;
+        };
+        ChatLogSource: {
+            title: string;
+            url: string;
+        };
+        ChatMessageDto: {
+            content: string;
+            /** @enum {string} */
+            role: "user" | "system" | "assistant";
+        };
+        ChatMessageRecord: {
+            chat_id: string;
+            client_message_id: null | string;
+            created_at: string;
+            id: string;
+            metadata: {
+                [key: string]: unknown;
+            };
+            parent_message_id: null | string;
+            parts: (({
+                source?: unknown;
+                text?: unknown;
+                type: string;
+            } & {
+                [key: string]: unknown;
+            }) | ({
+                source?: unknown;
+                text: string;
+                /** @constant */
+                type: "text";
+            } & {
+                [key: string]: unknown;
+            }) | ({
+                source?: unknown;
+                text: string;
+                /** @constant */
+                type: "reasoning";
+            } & {
+                [key: string]: unknown;
+            }) | ({
+                source: components["schemas"]["ChatSource"];
+                text?: unknown;
+                /** @constant */
+                type: "source";
+            } & {
+                [key: string]: unknown;
+            }))[];
+            /** @enum {string} */
+            role: "user" | "system" | "assistant" | "tool";
+            user_id: string;
+        };
+        ChatPageQueryDto: {
+            after?: string;
+            before?: string;
+            limit?: number;
+            /** @enum {string} */
+            order?: "asc" | "desc";
+        };
+        ChatRecord: {
+            created_at: string;
+            id: string;
+            metadata: {
+                [key: string]: unknown;
+            };
+            module_key: null | string;
+            page_path: null | string;
+            title: null | string;
+            updated_at: string;
+            user_id: string;
+        };
+        ChatSource: {
+            snippet?: string;
+            title: string;
+            url: string;
+        };
+        ChatStreamEvent: {
+            conversationId?: string;
+            enableThinking?: boolean;
+            model: string;
+            provider: string;
+            requestId?: string;
+            /** @constant */
+            type: "meta";
+        } | {
+            sources: components["schemas"]["ChatSource"][];
+            /** @constant */
+            type: "sources";
+        } | {
+            content: string;
+            /** @constant */
+            type: "thinking";
+        } | {
+            content: string;
+            /** @constant */
+            type: "delta";
+        } | {
+            completionTokens: number;
+            promptTokens: number;
+            totalTokens: number;
+            /** @constant */
+            type: "usage";
+        } | {
+            message: string;
+            /** @constant */
+            type: "error";
+        } | {
+            code: string;
+            message: string;
+            /** @constant */
+            type: "error";
+        } | {
+            sources: {
+                title: string;
+                url: string;
+            }[];
+            /** @constant */
+            type: "sources";
+        } | {
+            chatId: string;
+            clientMessageId?: string;
+            messageId: string;
+            replayed: boolean;
+            runId: string;
+            /** @constant */
+            type: "persisted";
+        } | {
+            replayed: boolean;
+            runId: string;
+            /** @constant */
+            status: "complete";
+            /** @constant */
+            type: "done";
+        } | {
+            chatId: string;
+            clientMessageId?: string;
+            messageId: string;
+            reused: boolean;
+            runId: string;
+            /** @constant */
+            type: "user-persisted";
+        } | {
+            chatId: string;
+            clientMessageId?: string;
+            messageId: string;
+            runId: string;
+            /** @constant */
+            type: "persisted";
+        } | {
+            runId: string;
+            /** @constant */
+            status: "complete";
+            /** @constant */
+            type: "done";
+        };
+        ChatThreadRecord: {
+            callSource: string;
+            clientId?: string;
+            conversationId?: string;
+            createdAt: string;
+            id: string;
+            metadata?: {
+                [key: string]: unknown;
+            };
+            moduleKey?: string;
+            pagePath?: string;
+            title?: string;
+            updatedAt: string;
+            userId?: string;
+        };
+        ChatV1ContextDto: {
+            content?: string;
+            contentHash?: string;
+            moduleKey?: string;
+            pagePath?: string;
+            /** @enum {string} */
+            scope?: "article" | "module";
+            tags?: string[];
+            title?: string;
+        };
+        ChatV1Dto: {
+            context?: components["schemas"]["ChatV1ContextDto"];
+            conversationId?: string;
+            enableThinking?: boolean;
+            enableWebSearch?: boolean;
+            /** @enum {string} */
+            historyMode?: "short" | "long";
+            maxTokens?: number;
+            messages?: components["schemas"]["ChatV1MessageDto"][];
+            /** @enum {string} */
+            model?: "deepseek-flash" | "deepseek-v4-pro";
+            prompt?: string;
+        };
+        ChatV1MessageDto: {
+            content: string;
+            /** @enum {string} */
+            role: "user" | "assistant";
+        };
+        ClaimOAuthThreadsDto: {
+            clientId?: string;
+        };
+        ClientLabelRecord: {
+            clientId: string;
+            createdAt: string;
+            id: string;
+            label: string;
+            note?: string;
+            updatedAt: string;
+        };
+        CommentRecord: {
+            author: string;
+            content: string;
+            createdAt: string;
+            id: string;
+            updatedAt: string;
+        };
+        CountAggregate: {
+            count: number;
+            key: string;
+        };
+        CoverageAggregate: {
+            chunkCount: number;
+            path: string;
+            tokenSum: number;
+        };
+        CreateChatDto: {
+            metadata?: {
+                [key: string]: unknown;
+            };
+            moduleKey?: string;
+            pagePath?: string;
+            title?: string;
+        };
+        CreateChatMessageDto: {
+            assistantMessageId?: string;
+            clientMessageId?: string;
+            content: string;
+            context?: components["schemas"]["ChatV1ContextDto"];
+            enableThinking?: boolean;
+            enableWebSearch?: boolean;
+            maxTokens?: number;
+            /** @enum {string} */
+            model?: "deepseek-flash" | "deepseek-v4-pro";
+            parentMessageId?: string;
+            /** Format: uuid */
+            runId?: string;
+        };
+        CreateChatThreadDto: {
+            conversationId?: string;
+            moduleKey?: string;
+            pagePath?: string;
+            title?: string;
+        };
+        CreateClientLabelDto: {
+            clientId: string;
+            label: string;
+            note?: string;
+        };
+        CreateCommentDto: {
+            author?: string;
+            content: string;
+        };
+        CreateThreadMessageDto: {
+            content: string;
+            context?: components["schemas"]["ChatV1ContextDto"];
+            enableThinking?: boolean;
+            enableWebSearch?: boolean;
+            maxTokens?: number;
+        };
+        HttpError: {
+            code?: string;
+            message: string | string[];
+            /** @constant */
+            ok: false;
+            path: string;
+            requestId: string;
+            statusCode: number;
+            timestamp: string;
+        } & {
+            [key: string]: unknown;
+        };
+        KbAnalysisRow: {
+            content_type: null | string;
+            created_at: string;
+            difficulty: null | string;
+            id: string;
+            key_points?: string[];
+            keywords: unknown;
+            path: string;
+            /** @enum {string} */
+            source?: "supabase" | "portal-static";
+            status?: null | string;
+            summary: null | string;
+            tech_stack?: string[];
+            title: null | string;
+            updated_at: string;
+        };
+        KbChunkRow: {
+            chunk_index: number;
+            content: string;
+            created_at: string;
+            heading: null | string;
+            id: string;
+            path: string;
+            token_count: null | number;
+        };
+        KbUsageQueryDto: {
+            days?: number;
+            limit?: number;
+        };
+        ListAdminTableDto: {
+            page?: number;
+            pageSize?: number;
+            search?: string;
+        };
+        ListChatLogsDto: {
+            clientId?: string;
+            conversationId?: string;
+            endpoint?: string;
+            from?: string;
+            page?: number;
+            pagePath?: string;
+            to?: string;
+        };
+        ListConversationsDto: {
+            page?: number;
+            pageSize?: number;
+            search?: string;
+        };
+        ListKbAnalysisDto: {
+            page?: number;
+            pageSize?: number;
+            search?: string;
+        };
+        ListKbChunksDto: {
+            page?: number;
+            pageSize?: number;
+            path?: string;
+        };
+        ListKbFailuresDto: {
+            page?: number;
+            pageSize?: number;
+            path?: string;
+        };
+        ListKbJobsDto: {
+            jobType?: string;
+            page?: number;
+            pageSize?: number;
+            status?: string;
+        };
+        ListLocalUsersDto: {
+            page?: number;
+            pageSize?: number;
+        };
+        ListPlatformUsersDto: {
+            /** @enum {string} */
+            activity?: "active" | "ghost" | "all";
+            /** @enum {string} */
+            anonymous?: "true" | "false";
+            page?: number;
+            pageSize?: number;
+            q?: string;
+        };
+        ListRequestLogsDto: {
+            limit?: number;
+            path?: string;
+            sinceId?: number;
+            status?: number;
+        };
+        LoginDto: {
+            email?: string;
+            password?: string;
+            username?: string;
+        };
+        OAuthExchangeDto: {
+            code: string;
+            redirectUri?: string;
+        };
+        OpenAiChatCompletionRequest: {
+            messages: {
+                content?: unknown;
+                role: string;
+            }[];
+            model?: string;
+        } & {
+            [key: string]: unknown;
+        };
+        PlatformUserItem: {
+            cid?: string;
+            createdAt?: string;
+            email?: string;
+            hasChats?: boolean;
+            id: string;
+            isAnonymous: boolean;
+            isGhost?: boolean;
+            lastSignInAt?: string;
+            providers: string[];
+            /** @enum {string} */
+            role: "anonymous" | "viewer" | "editor" | "admin";
+        };
+        ProxyRequestDto: {
+            body?: unknown;
+            headers?: {
+                [key: string]: string;
+            };
+            /** @enum {string} */
+            method?: "GET" | "POST" | "PUT" | "PATCH" | "DELETE";
+            path?: string;
+        };
+        PurgeGhostUsersDto: {
+            /** @enum {string} */
+            dryRun?: "true" | "false";
+        };
+        RequestLogCallerKindStat: {
+            avg_duration_ms: number;
+            caller_kind: string;
+            count: number;
+        };
+        RequestLogCallSourceStat: {
+            avg_duration_ms: number;
+            call_source: string;
+            count: number;
+        };
+        RequestLogPathStat: {
+            avg_duration_ms: number;
+            count: number;
+            errors: number;
+            max_duration_ms?: number;
+            method: string;
+            p95_ms?: number;
+            path: string;
+        };
+        RequestLogRouteGroupStat: {
+            avg_duration_ms: number;
+            count: number;
+            errors: number;
+            p95_ms?: number;
+            route_group: string;
+        };
+        RequestLogRow: {
+            call_source: null | string;
+            caller_kind: null | string;
+            client_id: null | string;
+            created_at: string;
+            duration_ms: number;
+            error_message: null | string;
+            id: number;
+            is_stream: boolean;
+            method: string;
+            origin: null | string;
+            path: string;
+            request_id: null | string;
+            route_group: null | string;
+            status_code: number;
+            user_agent: null | string;
+            user_id: null | string;
+        };
+        RequestLogStatsDto: {
+            excludeStream?: boolean;
+            pathLimit?: number;
+            /** @enum {string} */
+            pathSort?: "count" | "avg_duration" | "p95" | "max_duration" | "errors";
+            /** @enum {string} */
+            pathSortOrder?: "asc" | "desc";
+            /** @enum {string} */
+            window?: "24h" | "7d" | "30d";
+        };
+        ServiceCallerKeyDto: {
+            id: string;
+            key?: null | string;
+        };
+        SiteDomainsConfig: {
+            api: string;
+            auth: string;
+            chat: string;
+            dochub: string;
+            portal: string;
+        };
+        SiteLimitBucket: {
+            chatPerDay: number;
+        };
+        SiteLimitsConfig: {
+            anon: components["schemas"]["SiteLimitBucket"];
+            user: components["schemas"]["SiteLimitBucket"];
+        };
+        SiteOAuthConfig: {
+            claimThreads: boolean;
+            providers: ("github" | "google")[];
+        };
+        SkillDto: {
+            content: string;
+            enabled: boolean;
+            id: string;
+            name: string;
+        };
+        StoredFile: {
+            contentType: string;
+            filename: string;
+            key: string;
+            size: number;
+            url?: string;
+        };
+        SummaryDto: {
+            content: string;
+            path?: string;
+            title?: string;
+        };
+        SyncFailureRow: {
+            context: unknown;
+            created_at: string;
+            failure_code: string;
+            id: string;
+            job_id: null | string;
+            next_retry_at: null | string;
+            path: null | string;
+            reason: string;
+            resolved_at: null | string;
+            retry_count: number;
+        };
+        SyncJobRow: {
+            created_at: string;
+            error: null | string;
+            finished_at: null | string;
+            id: string;
+            job_type: string;
+            payload: unknown;
+            result: unknown;
+            /** @enum {string} */
+            source?: "supabase" | "portal-static";
+            started_at: null | string;
+            status: string;
+            trigger_source: string;
+            updated_at: string;
+        };
+        SyncJobSummary: {
+            created_at: string;
+            finished_at: null | string;
+            id: string;
+            job_type: string;
+            /** @enum {string} */
+            source?: "supabase" | "portal-static";
+            status: string;
+        };
+        ThreadMessageRecord: {
+            content: string;
+            createdAt: string;
+            id: string;
+            metadata?: {
+                [key: string]: unknown;
+            };
+            model?: string;
+            provider?: string;
+            /** @enum {string} */
+            role: "user" | "system" | "assistant" | "tool";
+            sources?: {
+                title: string;
+                url: string;
+            }[];
+            thinking?: string;
+            threadId: string;
+            tokenInput?: number;
+            tokenOutput?: number;
+            updatedAt: string;
+        };
+        ThreadStreamEvent: {
+            conversationId?: string;
+            enableThinking?: boolean;
+            model: string;
+            provider: string;
+            requestId?: string;
+            /** @constant */
+            type: "meta";
+        } | {
+            sources: components["schemas"]["ChatSource"][];
+            /** @constant */
+            type: "sources";
+        } | {
+            content: string;
+            /** @constant */
+            type: "thinking";
+        } | {
+            content: string;
+            /** @constant */
+            type: "delta";
+        } | {
+            completionTokens: number;
+            promptTokens: number;
+            totalTokens: number;
+            /** @constant */
+            type: "usage";
+        } | {
+            /** @constant */
+            type: "done";
+        } | {
+            message: string;
+            /** @constant */
+            type: "error";
+        } | {
+            messageId: string;
+            threadId: string;
+            /** @constant */
+            type: "persisted";
+        };
+        UpdateChatDto: {
+            metadata?: {
+                [key: string]: unknown;
+            };
+            moduleKey?: string;
+            pagePath?: string;
+            title?: string;
+        };
+        UpdateClientLabelDto: {
+            label?: string;
+            note?: string;
+        };
+        UpdateCommentDto: {
+            author?: string;
+            content?: string;
+        };
+        UpdatePlatformRuntimeConfigDto: {
+            config?: {
+                [key: string]: unknown;
+            };
+            secrets?: {
+                [key: string]: null | string;
+            };
+            serviceCallerKeys?: components["schemas"]["ServiceCallerKeyDto"][];
+        };
+        UpdateUserProfileDto: {
+            /** Format: uri */
+            avatarUrl?: null | string;
+            displayName?: null | string;
+            preferences?: {
+                [key: string]: unknown;
+            };
+        };
+        UpdateUserSettingsDto: {
+            defaultModel?: string;
+            defaultPrompt?: null | string;
+            language?: string;
+            preferences?: {
+                [key: string]: unknown;
+            };
+            skills?: null | components["schemas"]["SkillDto"][];
+            /** @enum {string} */
+            theme?: "system" | "light" | "dark";
+        };
+    };
+    responses: never;
+    parameters: never;
+    requestBodies: never;
+    headers: never;
+    pathItems: never;
+}
+export type $defs = Record<string, never>;
+export interface operations {
+    ChatAdminController_listConversations: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        enabled: false;
+                        reason: string;
+                    } | {
+                        items: {
+                            createdAt: string;
+                            id: string;
+                            isAnonymous: boolean;
+                            messageCount: number;
+                            moduleKey: null | string;
+                            pagePath: null | string;
+                            title: null | string;
+                            updatedAt: string;
+                            userEmail?: string;
+                            userId: string;
+                        }[];
+                        page: number;
+                        pageSize: number;
+                        total: number;
+                        totalPages: number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ChatAdminController_getConversation: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                chatId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        enabled: false;
+                        reason: string;
+                    } | {
+                        chat: {
+                            createdAt: string;
+                            id: string;
+                            isAnonymous: boolean;
+                            moduleKey: null | string;
+                            pagePath: null | string;
+                            title: null | string;
+                            updatedAt: string;
+                            userEmail?: string;
+                            userId: string;
+                        };
+                        messageCount: number;
+                        messageLimit: number;
+                        messages: {
+                            createdAt: string;
+                            id: string;
+                            metadata: unknown;
+                            parts: unknown;
+                            role: string;
+                            textPreview: string;
+                        }[];
+                        messagesTruncated: boolean;
+                        runs: {
+                            completedAt: null | string;
+                            error: null | string;
+                            id: string;
+                            startedAt: string;
+                            status: string;
+                        }[];
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ChatAdminController_listChatLogs: {
+        parameters: {
+            query?: {
+                clientId?: string;
+                conversationId?: string;
+                from?: string;
+                page?: number;
+                pagePath?: string;
+                pageSize?: number;
+                q?: string;
+                to?: string;
+                userId?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            anonKey?: string;
+                            assistantMessage: string;
+                            clientId: null | string;
+                            clientLabel?: string;
+                            completionTokens: null | number;
+                            conversationId: null | string;
+                            createdAt: string;
+                            endpoint: string;
+                            id: string;
+                            isAnonymous: boolean;
+                            origin?: string;
+                            pagePath?: string;
+                            promptTokens: null | number;
+                            sources: unknown;
+                            totalTokens: null | number;
+                            userAgent?: string;
+                            userEmail?: string;
+                            userId: null | string;
+                            userMessage: string;
+                        }[];
+                        page: number;
+                        pageSize: number;
+                        total: number;
+                        totalPages: number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    KbAdminController_listAnalysis: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                search?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["KbAnalysisRow"][];
+                        page: number;
+                        pageSize: number;
+                        source: null;
+                        total: number;
+                        totalPages: number;
+                    } | {
+                        items: {
+                            content_type: null | string;
+                            created_at: string;
+                            difficulty: null | string;
+                            id: string;
+                            key_points: string[];
+                            keywords: string[];
+                            path: string;
+                            /** @constant */
+                            source: "portal-static";
+                            status: null | string;
+                            summary: null | string;
+                            tech_stack: string[];
+                            title: null | string;
+                            updated_at: string;
+                        }[];
+                        page: number;
+                        pageSize: number;
+                        /** @constant */
+                        source: "portal-static";
+                        total: number;
+                        totalPages: number;
+                    } | {
+                        items: {
+                            content_type: null | string;
+                            created_at: string;
+                            difficulty: null | string;
+                            id: string;
+                            key_points?: string[];
+                            keywords: unknown;
+                            path: string;
+                            /** @constant */
+                            source: "supabase";
+                            status?: null | string;
+                            summary: null | string;
+                            tech_stack?: string[];
+                            title: null | string;
+                            updated_at: string;
+                        }[];
+                        page: number;
+                        pageSize: number;
+                        /** @constant */
+                        source: "supabase";
+                        total: number;
+                        totalPages: number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    KbAdminController_listChunks: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                path?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        enabled: false;
+                        reason: string;
+                    } | {
+                        items: components["schemas"]["KbChunkRow"][];
+                        page: number;
+                        pageSize: number;
+                        total: number;
+                        totalPages: number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    KbAdminController_listFailures: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                path?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        enabled: false;
+                        reason: string;
+                    } | {
+                        items: components["schemas"]["SyncFailureRow"][];
+                        page: number;
+                        pageSize: number;
+                        total: number;
+                        totalPages: number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    KbAdminController_listJobs: {
+        parameters: {
+            query?: {
+                jobType?: string;
+                page?: number;
+                pageSize?: number;
+                status?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["SyncJobRow"][];
+                        page: number;
+                        pageSize: number;
+                        source: null;
+                        total: number;
+                        totalPages: number;
+                    } | {
+                        items: components["schemas"]["SyncJobRow"][];
+                        page: number;
+                        pageSize: number;
+                        /** @constant */
+                        source: "portal-static";
+                        total: number;
+                        totalPages: number;
+                    } | {
+                        items: {
+                            created_at: string;
+                            error: null | string;
+                            finished_at: null | string;
+                            id: string;
+                            job_type: string;
+                            payload: unknown;
+                            result: unknown;
+                            /** @constant */
+                            source: "supabase";
+                            started_at: null | string;
+                            status: string;
+                            trigger_source: string;
+                            updated_at: string;
+                        }[];
+                        page: number;
+                        pageSize: number;
+                        /** @constant */
+                        source: "supabase";
+                        total: number;
+                        totalPages: number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    KbAdminController_getUsage: {
+        parameters: {
+            query?: {
+                days?: number;
+                limit?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        enabled: false;
+                        reason: string;
+                    } | {
+                        chatPages: components["schemas"]["CountAggregate"][];
+                        citations: components["schemas"]["CountAggregate"][];
+                        coverage: components["schemas"]["CoverageAggregate"][];
+                        days: number;
+                        limit: number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    OverviewController_getOverview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        chatLogs24hCount: null | number;
+                        chatLogsTodayCount: null | number;
+                        chatsCount: null | number;
+                        kbAnalysisCount: null | number;
+                        kbChunksCount: null | number;
+                        kbSource: null | "supabase" | "portal-static";
+                        latestSyncJob: null | components["schemas"]["SyncJobSummary"];
+                        messagesCount: null | number;
+                        requestLogErrorRate24h: null | number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    PlatformConfigAdminController_getConfig: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        config: {
+                            callers: {
+                                allowedCallSources: string[];
+                                serviceCallers: {
+                                    id: string;
+                                }[];
+                            };
+                            chat: {
+                                baseUrl: string;
+                                maxTokensDefault: number;
+                                model: string;
+                                /** @enum {string} */
+                                provider: "mock" | "openai" | "custom";
+                                thinkingMaxTokens: number;
+                            };
+                            knowledgeBase: {
+                                portalServiceId: string;
+                                summariesUrl: string;
+                            };
+                            openApi: {
+                                completionsPathEnabled: boolean;
+                                enabled: boolean;
+                            };
+                            webSearch: {
+                                enabled: boolean;
+                            };
+                        };
+                        schemaVersion: number;
+                        secrets: {
+                            [key: string]: {
+                                configured: boolean;
+                                preview: null | string;
+                            };
+                        };
+                        serviceCallerSecrets: {
+                            configured: boolean;
+                            id: string;
+                            preview: null | string;
+                        }[];
+                        /** @enum {string} */
+                        source: "database" | "environment";
+                        updatedAt: null | string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    PlatformConfigAdminController_updateConfig: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdatePlatformRuntimeConfigDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        config: {
+                            callers: {
+                                allowedCallSources: string[];
+                                serviceCallers: {
+                                    id: string;
+                                }[];
+                            };
+                            chat: {
+                                baseUrl: string;
+                                maxTokensDefault: number;
+                                model: string;
+                                /** @enum {string} */
+                                provider: "mock" | "openai" | "custom";
+                                thinkingMaxTokens: number;
+                            };
+                            knowledgeBase: {
+                                portalServiceId: string;
+                                summariesUrl: string;
+                            };
+                            openApi: {
+                                completionsPathEnabled: boolean;
+                                enabled: boolean;
+                            };
+                            webSearch: {
+                                enabled: boolean;
+                            };
+                        };
+                        schemaVersion: number;
+                        secrets: {
+                            [key: string]: {
+                                configured: boolean;
+                                preview: null | string;
+                            };
+                        };
+                        serviceCallerSecrets: {
+                            configured: boolean;
+                            id: string;
+                            preview: null | string;
+                        }[];
+                        /** @enum {string} */
+                        source: "database" | "environment";
+                        updatedAt: null | string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    RequestLogsController_listLogs: {
+        parameters: {
+            query?: {
+                limit?: number;
+                path?: string;
+                sinceId?: number;
+                status?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        enabled: false;
+                    } | {
+                        /** @constant */
+                        enabled: false;
+                        /** @constant */
+                        reason: "migration_missing";
+                    } | {
+                        /** @constant */
+                        enabled: true;
+                        items: components["schemas"]["RequestLogRow"][];
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    RequestLogsController_getStats: {
+        parameters: {
+            query?: {
+                excludeStream?: boolean;
+                pathLimit?: number;
+                pathSort?: "count" | "avg_duration" | "p95" | "max_duration" | "errors";
+                pathSortOrder?: "asc" | "desc";
+                window?: "24h" | "7d" | "30d";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        enabled: false;
+                    } | {
+                        /** @constant */
+                        enabled: false;
+                        /** @constant */
+                        reason: "migration_missing";
+                    } | {
+                        /** @constant */
+                        enabled: false;
+                        /** @constant */
+                        reason: "stats_fn_missing";
+                    } | {
+                        /** @constant */
+                        enabled: true;
+                        stats: {
+                            avgDurationMs: number;
+                            byCallerKind: components["schemas"]["RequestLogCallerKindStat"][];
+                            byCallSource: components["schemas"]["RequestLogCallSourceStat"][];
+                            byPath: components["schemas"]["RequestLogPathStat"][];
+                            byRouteGroup: components["schemas"]["RequestLogRouteGroupStat"][];
+                            errorCount: number;
+                            errorRate: number;
+                            excludeStream: boolean;
+                            /** @enum {string} */
+                            pathSort: "count" | "avg_duration" | "p95" | "max_duration" | "errors";
+                            /** @enum {string} */
+                            pathSortOrder: "asc" | "desc";
+                            since: string;
+                            total: number;
+                            /** @enum {string} */
+                            window: "7d" | "24h" | "30d";
+                        };
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    RoutesController_listRoutes: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: components["schemas"]["AdminRouteEntry"][];
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    AdminDataController_listTables: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            description: string;
+                            key: string;
+                            label: string;
+                            table: string;
+                        }[];
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    AdminDataController_listRows: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+                search?: string;
+            };
+            header?: never;
+            path: {
+                tableKey: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            [key: string]: unknown;
+                        }[];
+                        page: number;
+                        pageSize: number;
+                        table: {
+                            description: string;
+                            key: string;
+                            label: string;
+                            table: string;
+                        };
+                        total: number;
+                        totalPages: number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    AdminDataController_getRow: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                tableKey: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        item: {
+                            [key: string]: unknown;
+                        };
+                        table: {
+                            description: string;
+                            key: string;
+                            label: string;
+                            table: string;
+                        };
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    UsersAdminController_listPlatformUsers: {
+        parameters: {
+            query?: {
+                activity?: "active" | "ghost" | "all";
+                anonymous?: "true" | "false";
+                page?: number;
+                pageSize?: number;
+                q?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        activeCount: number;
+                        /** @constant */
+                        enabled: true;
+                        ghostCount: number;
+                        items: components["schemas"]["PlatformUserItem"][];
+                        page: number;
+                        pageSize: number;
+                        total: number;
+                        totalPages: number;
+                    } | {
+                        /** @constant */
+                        enabled: false;
+                        reason: string;
+                    } | {
+                        activeCount: number;
+                        /** @constant */
+                        enabled: true;
+                        ghostCount: number;
+                        items: components["schemas"]["PlatformUserItem"][];
+                        page: number;
+                        pageSize: number;
+                        total: number;
+                        /** @constant */
+                        totalApproximate: true;
+                        totalPages: number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    UsersAdminController_listLocalUsers: {
+        parameters: {
+            query?: {
+                page?: number;
+                pageSize?: number;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        enabled: false;
+                        reason: string;
+                    } | {
+                        items: components["schemas"]["AuthUserRow"][];
+                        page: number;
+                        pageSize: number;
+                        total: number;
+                        totalPages: number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    UsersAdminController_purgeGhostUsers: {
+        parameters: {
+            query?: {
+                dryRun?: "true" | "false";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        enabled: false;
+                        reason: string;
+                    } | {
+                        candidateCount: number;
+                        deleted: number;
+                        /** @constant */
+                        dryRun: true;
+                        /** @constant */
+                        enabled: true;
+                        ids: string[];
+                        skipped: number;
+                    } | {
+                        candidateCount: number;
+                        deleted: number;
+                        /** @constant */
+                        dryRun: false;
+                        /** @constant */
+                        enabled: true;
+                        ids: string[];
+                        skipped: number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    AiController_chat: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description 来源需匹配服务端允许的前缀。 */
+                "x-call-source": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        message: string;
+                        model: string;
+                        provider: string;
+                        requestId?: string;
+                        sources?: components["schemas"]["ChatSource"][];
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ClientLabelsController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientLabelRecord"][];
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ClientLabelsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateClientLabelDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientLabelRecord"];
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ClientLabelsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                clientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientLabelRecord"];
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ClientLabelsController_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                clientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 已删除，无响应正文。 */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ClientLabelsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                clientId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateClientLabelDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ClientLabelRecord"];
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ChatLogsController_list: {
+        parameters: {
+            query?: {
+                clientId?: string;
+                conversationId?: string;
+                endpoint?: string;
+                from?: string;
+                page?: number;
+                pagePath?: string;
+                to?: string;
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        items: {
+                            assistantMessage: string;
+                            callSource: string;
+                            clientId?: string;
+                            clientLabel?: components["schemas"]["ChatLogClientLabel"];
+                            completionTokens?: number;
+                            context?: components["schemas"]["ChatLogContext"];
+                            conversationId?: string;
+                            createdAt: string;
+                            enableWebSearch: boolean;
+                            endpoint: string;
+                            id: string;
+                            model?: string;
+                            origin?: string;
+                            promptTokens?: number;
+                            provider?: string;
+                            requestId?: string;
+                            sources?: components["schemas"]["ChatLogSource"][];
+                            thinking?: string;
+                            totalTokens?: number;
+                            updatedAt: string;
+                            userAgent?: string;
+                            userId?: string;
+                            userMessage: string;
+                        }[];
+                        page: number;
+                        pageSize: number;
+                        total: number;
+                        totalPages: number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ChatLogsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatLogRecord"];
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    AiController_createSummary: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description 来源需匹配服务端允许的前缀。 */
+                "x-call-source": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["SummaryDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        contentType: string;
+                        difficulty: string;
+                        generatedAt: string;
+                        keyPoints: string[];
+                        keywords: string[];
+                        requestId?: string;
+                        /** @constant */
+                        source: "live";
+                        summary: string;
+                        techStack: string[];
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    AiV1Controller_chat: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description 来源需匹配服务端允许的前缀。 */
+                "x-call-source": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatV1Dto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        conversationId?: string;
+                        message: string;
+                        model: string;
+                        provider: string;
+                        requestId?: string;
+                        sources?: components["schemas"]["ChatSource"][];
+                        thinking?: string;
+                        usage?: {
+                            completionTokens: number;
+                            promptTokens: number;
+                            totalTokens: number;
+                        };
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    AiV1Controller_stream: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description 来源需匹配服务端允许的前缀。 */
+                "x-call-source": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChatV1Dto"];
+            };
+        };
+        responses: {
+            /** @description SSE，data 为单个事件的 JSON。 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": string;
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    AuthController_login: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["LoginDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        accessToken: string;
+                        /** @constant */
+                        authMode: "jwt";
+                        expiresIn: string;
+                        tokenType: string;
+                        user: {
+                            id: string;
+                            name: string;
+                            roles: string[];
+                            username: string;
+                        };
+                    } | {
+                        accessToken: string;
+                        /** @constant */
+                        authMode: "jwt";
+                        expiresIn: string;
+                        /** @constant */
+                        tokenType: "Bearer";
+                        user: {
+                            email: string;
+                            id: string;
+                            name: string;
+                            /** @enum {string} */
+                            provider: "local" | "github" | "google";
+                            /** @enum {string} */
+                            role: "viewer" | "editor" | "admin";
+                            roles: ("viewer" | "editor" | "admin")[];
+                            /** @constant */
+                            tier: "user";
+                            username?: string;
+                        };
+                    } | {
+                        authMode: string;
+                        user: {
+                            id: string;
+                            name: string;
+                            role: string;
+                            roles: string[];
+                            tier: string;
+                        };
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    AuthController_me: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        authenticated: boolean;
+                        /** @enum {string} */
+                        role: "anonymous" | "viewer" | "editor" | "admin";
+                        /** @enum {string} */
+                        source: "none" | "supabase" | "local" | "admin-session";
+                        /** @enum {string} */
+                        tier: "user" | "anon";
+                        user: {
+                            email?: string;
+                            id: null | string;
+                            name?: string;
+                            /** @enum {string} */
+                            role: "anonymous" | "viewer" | "editor" | "admin";
+                            roles: ("anonymous" | "viewer" | "editor" | "admin")[];
+                            /** @enum {string} */
+                            tier: "user" | "anon";
+                        } | {
+                            id: null;
+                            name: string;
+                            role: string;
+                            roles: string[];
+                            tier: string;
+                        };
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    AuthController_mode: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        adminEmailsConfigured: boolean;
+                        adminLoginConfigured: boolean;
+                        /** @enum {string} */
+                        authMode: "none" | "jwt" | "external";
+                        localLoginEnabled: boolean;
+                        note: string;
+                        oauthConfigured: {
+                            github: boolean;
+                            google: boolean;
+                        };
+                        registrationOpen: boolean;
+                        roles: string[];
+                        supabaseJwtConfigured: boolean;
+                        tiers: string[];
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    OAuthController_callback: {
+        parameters: {
+            query: {
+                code: string;
+                state: string;
+            };
+            header?: never;
+            path: {
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OAuth 跳转 */
+            302: {
+                headers: {
+                    Location?: string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    OAuthController_exchange: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OAuthExchangeDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        accessToken: string;
+                        /** @constant */
+                        authMode: "jwt";
+                        expiresIn: string;
+                        /** @constant */
+                        tokenType: "Bearer";
+                        user: {
+                            email: string;
+                            id: string;
+                            name: string;
+                            /** @enum {string} */
+                            provider: "local" | "github" | "google";
+                            /** @enum {string} */
+                            role: "viewer" | "editor" | "admin";
+                            roles: ("viewer" | "editor" | "admin")[];
+                            /** @constant */
+                            tier: "user";
+                            username?: string;
+                        };
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    OAuthController_start: {
+        parameters: {
+            query?: {
+                next?: string;
+            };
+            header?: never;
+            path: {
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description OAuth 跳转 */
+            302: {
+                headers: {
+                    Location?: string;
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    OAuthController_claim: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description 匿名会话按客户端标识隔离。 */
+                "x-client-id"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ClaimOAuthThreadsDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        claimedThreads: number;
+                        threadIds: string[];
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    OAuthController_providers: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        apiBase: string;
+                        authBase: string;
+                        claimThreads: boolean;
+                        providers: {
+                            authorizePath: string;
+                            enabled: boolean;
+                            /** @enum {string} */
+                            id: "github" | "google";
+                            loginUrl: string;
+                            name: string;
+                        }[];
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    AuthController_publicConfig: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        configured: boolean;
+                        supabaseAnonKey: null | string;
+                        supabaseUrl: null | string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    AuthController_adminCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        ok: boolean;
+                        /** @enum {string} */
+                        role?: "anonymous" | "viewer" | "editor" | "admin";
+                        /** @enum {string} */
+                        tier?: "user" | "anon";
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    AuthController_editorCheck: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        ok: boolean;
+                        /** @enum {string} */
+                        role?: "anonymous" | "viewer" | "editor" | "admin";
+                        /** @enum {string} */
+                        tier?: "user" | "anon";
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    AuthController_session: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        accessToken: null | string;
+                        authenticated: boolean;
+                        configured: boolean;
+                        isAnonymous: boolean;
+                        user: null | {
+                            avatarUrl: null | string;
+                            email: null | string;
+                            id: string;
+                            name: null | string;
+                        };
+                        userInfo: null | {
+                            accountLabel: string;
+                            avatarUrl: null | string;
+                            displayName: string;
+                            email: null | string;
+                            id: string;
+                            isAnonymous: boolean;
+                            /** @enum {string} */
+                            role: "anonymous" | "viewer" | "editor" | "admin";
+                            /** @enum {string} */
+                            source: "auth" | "profile" | "fallback";
+                            /** @enum {string} */
+                            tier: "user" | "anon";
+                        };
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    AuthController_userinfo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        email: null | string;
+                        name: null | string;
+                        picture: null | string;
+                        sub: string;
+                        userInfo: {
+                            accountLabel: string;
+                            avatarUrl: null | string;
+                            displayName: string;
+                            email: null | string;
+                            id: string;
+                            isAnonymous: boolean;
+                            /** @enum {string} */
+                            role: "anonymous" | "viewer" | "editor" | "admin";
+                            /** @enum {string} */
+                            source: "auth" | "profile" | "fallback";
+                            /** @enum {string} */
+                            tier: "user" | "anon";
+                        };
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ChatThreadsController_list: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description 匿名会话按客户端标识隔离。 */
+                "x-client-id"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatThreadRecord"][];
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ChatThreadsController_create: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description 匿名会话按客户端标识隔离。 */
+                "x-client-id"?: string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateChatThreadDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatThreadRecord"];
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ChatThreadsController_get: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description 匿名会话按客户端标识隔离。 */
+                "x-client-id"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        messages: components["schemas"]["ThreadMessageRecord"][];
+                        thread: components["schemas"]["ChatThreadRecord"];
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ChatThreadsController_remove: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description 匿名会话按客户端标识隔离。 */
+                "x-client-id"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 已删除，无响应正文。 */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ChatThreadsController_appendMessage: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description 匿名会话按客户端标识隔离。 */
+                "x-client-id"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateThreadMessageDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        message: components["schemas"]["ThreadMessageRecord"];
+                        sources?: components["schemas"]["ChatSource"][];
+                        thinking?: string;
+                        threadId: string;
+                        usage?: {
+                            completionTokens: number;
+                            promptTokens: number;
+                            totalTokens: number;
+                        };
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ChatThreadsController_streamMessage: {
+        parameters: {
+            query?: never;
+            header?: {
+                /** @description 匿名会话按客户端标识隔离。 */
+                "x-client-id"?: string;
+            };
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateThreadMessageDto"];
+            };
+        };
+        responses: {
+            /** @description SSE，data 为单个事件的 JSON。 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": string;
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ChatController_list: {
+        parameters: {
+            query?: {
+                after?: string;
+                before?: string;
+                limit?: number;
+                order?: "asc" | "desc";
+            };
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        chats: components["schemas"]["ChatRecord"][];
+                        nextCursor: null | string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ChatController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateChatDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatRecord"];
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ChatController_get: {
+        parameters: {
+            query?: {
+                after?: string;
+                before?: string;
+                limit?: number;
+                order?: "asc" | "desc";
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        chat: components["schemas"]["ChatRecord"];
+                        messages: components["schemas"]["ChatMessageRecord"][];
+                        nextCursor: null | string;
+                        prevCursor?: null | string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ChatController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 已删除，无响应正文。 */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ChatController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateChatDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["ChatRecord"];
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ChatController_messages: {
+        parameters: {
+            query?: {
+                after?: string;
+                before?: string;
+                limit?: number;
+                order?: "asc" | "desc";
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        messages: components["schemas"]["ChatMessageRecord"][];
+                        nextCursor: null | string;
+                        prevCursor?: null | string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ChatController_streamMessage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateChatMessageDto"];
+            };
+        };
+        responses: {
+            /** @description SSE，data 为单个事件的 JSON。 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "text/event-stream": string;
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    CommentsController_list: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommentRecord"][];
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    CommentsController_create: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateCommentDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommentRecord"];
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    CommentsController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommentRecord"];
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    CommentsController_delete: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 已删除，无响应正文。 */
+            204: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content?: never;
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    CommentsController_update: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateCommentDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["CommentRecord"];
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    SiteConfigController_getSiteConfig: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        apiBase: string;
+                        domains: components["schemas"]["SiteDomainsConfig"];
+                        git: {
+                            contentDir: string;
+                            defaultBranch: string;
+                            owner: string;
+                            publishBranch: string;
+                            repo: string;
+                        };
+                        limits: components["schemas"]["SiteLimitsConfig"];
+                        oauth: components["schemas"]["SiteOAuthConfig"];
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    HealthController_getHealth: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        aiModel: string;
+                        /** @enum {string} */
+                        aiProvider: "mock" | "openai" | "custom";
+                        appName: string;
+                        appVersion: string;
+                        /** @enum {string} */
+                        authMode: "none" | "jwt" | "external";
+                        /** @enum {string} */
+                        dataMode: "none" | "memory" | "file" | "mongo" | "postgres" | "redis" | "supabase";
+                        /** @enum {string} */
+                        fileMode: "memory" | "local" | "vercel-blob" | "s3";
+                        ok: boolean;
+                        /** @enum {string} */
+                        runtimeTarget: "node" | "vercel";
+                        timestamp: string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    OpenAiCompatibleController_createChatCompletion: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description 来源需匹配服务端允许的前缀。 */
+                "x-call-source": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpenAiChatCompletionRequest"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    ProxyController_forward: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                provider: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ProxyRequestDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: unknown;
+                        ok: boolean;
+                        provider: string;
+                        status: number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    UploadController_upload: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["StoredFile"];
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    UploadController_get: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                key: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 文件 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "*/*": string;
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    UserController_getUserInfo: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        email?: string;
+                        id: string;
+                        isAnonymous: boolean;
+                        name?: string;
+                        profile: null | {
+                            avatar_url: null | string;
+                            created_at?: string;
+                            display_name: null | string;
+                            id: string;
+                            preferences: null | {
+                                [key: string]: unknown;
+                            };
+                            updated_at?: string;
+                        };
+                        /** @enum {string} */
+                        role: "anonymous" | "viewer" | "editor" | "admin";
+                        settings: {
+                            chat: {
+                                defaultModel: string;
+                                defaultPrompt: string;
+                                skills: {
+                                    content: string;
+                                    enabled: boolean;
+                                    id: string;
+                                    name: string;
+                                }[];
+                            };
+                            language: string;
+                            preferences: {
+                                [key: string]: unknown;
+                            };
+                            /** @enum {string} */
+                            theme: "system" | "light" | "dark";
+                        };
+                        /** @enum {string} */
+                        tier: "user" | "anon";
+                        userInfo: {
+                            accountLabel: string;
+                            avatarUrl: null | string;
+                            displayName: string;
+                            email: null | string;
+                            id: string;
+                            isAnonymous: boolean;
+                            /** @enum {string} */
+                            role: "anonymous" | "viewer" | "editor" | "admin";
+                            /** @enum {string} */
+                            source: "auth" | "profile" | "fallback";
+                            /** @enum {string} */
+                            tier: "user" | "anon";
+                        };
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    UserController_me: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        email?: string;
+                        id: string;
+                        isAnonymous: boolean;
+                        name?: string;
+                        profile: null | {
+                            avatar_url: null | string;
+                            created_at?: string;
+                            display_name: null | string;
+                            id: string;
+                            preferences: null | {
+                                [key: string]: unknown;
+                            };
+                            updated_at?: string;
+                        };
+                        /** @enum {string} */
+                        role: "anonymous" | "viewer" | "editor" | "admin";
+                        settings: {
+                            chat: {
+                                defaultModel: string;
+                                defaultPrompt: string;
+                                skills: {
+                                    content: string;
+                                    enabled: boolean;
+                                    id: string;
+                                    name: string;
+                                }[];
+                            };
+                            language: string;
+                            preferences: {
+                                [key: string]: unknown;
+                            };
+                            /** @enum {string} */
+                            theme: "system" | "light" | "dark";
+                        };
+                        /** @enum {string} */
+                        tier: "user" | "anon";
+                        userInfo: {
+                            accountLabel: string;
+                            avatarUrl: null | string;
+                            displayName: string;
+                            email: null | string;
+                            id: string;
+                            isAnonymous: boolean;
+                            /** @enum {string} */
+                            role: "anonymous" | "viewer" | "editor" | "admin";
+                            /** @enum {string} */
+                            source: "auth" | "profile" | "fallback";
+                            /** @enum {string} */
+                            tier: "user" | "anon";
+                        };
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    UserController_getProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        profile: null | {
+                            avatar_url: null | string;
+                            created_at?: string;
+                            display_name: null | string;
+                            id: string;
+                            preferences: null | {
+                                [key: string]: unknown;
+                            };
+                            updated_at?: string;
+                        };
+                        userInfo: {
+                            accountLabel: string;
+                            avatarUrl: null | string;
+                            displayName: string;
+                            email: null | string;
+                            id: string;
+                            isAnonymous: boolean;
+                            /** @enum {string} */
+                            role: "anonymous" | "viewer" | "editor" | "admin";
+                            /** @enum {string} */
+                            source: "auth" | "profile" | "fallback";
+                            /** @enum {string} */
+                            tier: "user" | "anon";
+                        };
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    UserController_updateProfile: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateUserProfileDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        profile: {
+                            avatar_url: null | string;
+                            created_at?: string;
+                            display_name: null | string;
+                            id: string;
+                            preferences: null | {
+                                [key: string]: unknown;
+                            };
+                            updated_at?: string;
+                        };
+                        userInfo: {
+                            accountLabel: string;
+                            avatarUrl: null | string;
+                            displayName: string;
+                            email: null | string;
+                            id: string;
+                            isAnonymous: boolean;
+                            /** @enum {string} */
+                            role: "anonymous" | "viewer" | "editor" | "admin";
+                            /** @enum {string} */
+                            source: "auth" | "profile" | "fallback";
+                            /** @enum {string} */
+                            tier: "user" | "anon";
+                        };
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    UserController_getSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        defaults: {
+                            chat: {
+                                defaultModel: string;
+                                defaultPrompt: string;
+                                skills: {
+                                    content: string;
+                                    enabled: boolean;
+                                    id: string;
+                                    name: string;
+                                }[];
+                            };
+                            language: string;
+                            /** @enum {string} */
+                            theme: "system" | "light" | "dark";
+                        };
+                        effective: {
+                            chat: {
+                                defaultModel: string;
+                                defaultPrompt: string;
+                                skills: {
+                                    content: string;
+                                    enabled: boolean;
+                                    id: string;
+                                    name: string;
+                                }[];
+                            };
+                            language: string;
+                            /** @enum {string} */
+                            theme: "system" | "light" | "dark";
+                        };
+                        language: string;
+                        overrides: {
+                            chat?: {
+                                defaultModel?: string;
+                                defaultPrompt?: string;
+                                skills?: {
+                                    content: string;
+                                    enabled: boolean;
+                                    id: string;
+                                    name: string;
+                                }[];
+                            };
+                            language?: string;
+                            /** @enum {string} */
+                            theme?: "system" | "light" | "dark";
+                        };
+                        preferences: {
+                            [key: string]: unknown;
+                        };
+                        schemaVersion: number;
+                        /** @enum {string} */
+                        theme: "system" | "light" | "dark";
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    UserController_updateSettings: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["UpdateUserSettingsDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        settings: {
+                            defaults: {
+                                chat: {
+                                    defaultModel: string;
+                                    defaultPrompt: string;
+                                    skills: {
+                                        content: string;
+                                        enabled: boolean;
+                                        id: string;
+                                        name: string;
+                                    }[];
+                                };
+                                language: string;
+                                /** @enum {string} */
+                                theme: "system" | "light" | "dark";
+                            };
+                            effective: {
+                                chat: {
+                                    defaultModel: string;
+                                    defaultPrompt: string;
+                                    skills: {
+                                        content: string;
+                                        enabled: boolean;
+                                        id: string;
+                                        name: string;
+                                    }[];
+                                };
+                                language: string;
+                                /** @enum {string} */
+                                theme: "system" | "light" | "dark";
+                            };
+                            language: string;
+                            overrides: {
+                                chat?: {
+                                    defaultModel?: string;
+                                    defaultPrompt?: string;
+                                    skills?: {
+                                        content: string;
+                                        enabled: boolean;
+                                        id: string;
+                                        name: string;
+                                    }[];
+                                };
+                                language?: string;
+                                /** @enum {string} */
+                                theme?: "system" | "light" | "dark";
+                            };
+                            preferences: {
+                                [key: string]: unknown;
+                            };
+                            schemaVersion: number;
+                            /** @enum {string} */
+                            theme: "system" | "light" | "dark";
+                        };
+                        userInfo: {
+                            accountLabel: string;
+                            avatarUrl: null | string;
+                            displayName: string;
+                            email: null | string;
+                            id: string;
+                            isAnonymous: boolean;
+                            /** @enum {string} */
+                            role: "anonymous" | "viewer" | "editor" | "admin";
+                            /** @enum {string} */
+                            source: "auth" | "profile" | "fallback";
+                            /** @enum {string} */
+                            tier: "user" | "anon";
+                        };
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    OpenAiCompatibleController_createChatCompletion_v1: {
+        parameters: {
+            query?: never;
+            header: {
+                /** @description 来源需匹配服务端允许的前缀。 */
+                "x-call-source": string;
+            };
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["OpenAiChatCompletionRequest"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        [key: string]: unknown;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+}

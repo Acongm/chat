@@ -1,11 +1,9 @@
 /**
  * Map Codex / acongm tokens onto assistant-ui CSS variables.
- * Host apps import: `@acongm-peng/assistant-ui-theme/assistant-ui.css`
+ * Host apps load @acongm-peng/ui-theme/tokens.css once before this adapter.
  */
-@import './tokens.css';
 
 .acongm-aui-root,
-.aui-root,
 .acongm-chat-root {
   --aui-background: var(--acongm-surface-1);
   --aui-foreground: var(--acongm-text);
@@ -26,13 +24,11 @@
 
 /* 仅面板容器铺底；勿给全屏 portal 根节点上色（会挡住正文） */
 .acongm-aui-root:not(.rc-drawer),
-.aui-root:not(.rc-drawer),
 .acongm-chat-root:not(.rc-drawer) {
   background: var(--acongm-surface-0);
 }
 
 .acongm-aui-root code,
-.aui-root code,
 .acongm-chat-root code {
   font-family: var(--acongm-font-mono);
 }

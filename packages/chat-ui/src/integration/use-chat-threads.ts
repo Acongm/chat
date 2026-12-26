@@ -1,19 +1,22 @@
 'use client';
 
 import { useCallback, useEffect, useMemo, useRef, useState } from 'react';
-import type { ChatUiMessage, ChatV2Message, ChatV2Record } from '@acongm-peng/kb-types';
 import {
-  createChatV2,
+  type ChatBinding,
+  type ChatHistoryPage,
+  type ChatUiMessage,
+  type ChatV2Record,
+  type PrepareChatIdentity,
+  startChat,
   deleteChatV2,
   getChatV2,
-  listChatMessagesV2,
+  loadOlderChatPage,
   listChatsV2,
-  mapDurableBranchToUiMessages,
-} from '@acongm-peng/agent-session-sdk';
+  projectChatHistory,
+} from '@acongm-peng/chat-sdk';
 
 const DEFAULT_CHATS_BASE = '/api/chats';
 const CHAT_PAGE_SIZE = 50;
-const MESSAGE_HISTORY_PAGE_SIZE = 100;
 
 export type UseChatThreadsOptions = {
   accessToken?: string | null;
@@ -23,19 +26,16 @@ export type UseChatThreadsOptions = {
   initialThreadId?: string | null;
   chatsBaseUrl?: string;
   /** Create guest auth on first send instead of page view. */
-  prepareAuth?: () => Promise<{ userId: string; accessToken: string } | null>;
+  prepareAuth?: PrepareChatIdentity;
+  pagePath?: string;
+  moduleKey?: string;
+  onChatCreated?: (id: string) => void;
 };
 
 export type SeedStatus = 'idle' | 'loading' | 'ready';
 
-type ThreadSeedCacheEntry = {
-  rawMessages: ChatV2Message[];
-  messages: ChatUiMessage[];
-  prevCursor: string | null;
-  complete: boolean;
-};
-
 export type UseChatThreadsResult = {
+  binding: ChatBinding;
   threads: ChatV2Record[];
   activeThreadId: string | null;
   activeThread: ChatV2Record | null;
@@ -62,6 +62,7 @@ export type UseChatThreadsResult = {
     moduleKey?: string;
     pagePath?: string;
     preserveSeed?: boolean;
+    signal?: AbortSignal;
   }) => Promise<{ chat: ChatV2Record; accessToken: string }>;
   selectThread: (id: string) => Promise<void>;
   removeThread: (id: string) => Promise<void>;
@@ -80,19 +81,6 @@ function mergeUniqueChats(current: ChatV2Record[], incoming: ChatV2Record[]): Ch
   return result;
 }
 
-function toCacheEntry(
-  rawMessages: ChatV2Message[],
-  prevCursor: string | null | undefined,
-): ThreadSeedCacheEntry {
-  const cursor = prevCursor ?? null;
-  return {
-    rawMessages,
-    messages: mapDurableBranchToUiMessages(rawMessages),
-    prevCursor: cursor,
-    complete: !cursor,
-  };
-}
-
 export function useChatThreads(options: UseChatThreadsOptions = {}): UseChatThreadsResult {
   const {
     accessToken = null,
@@ -100,6 +88,9 @@ export function useChatThreads(options: UseChatThreadsOptions = {}): UseChatThre
     initialThreadId = null,
     chatsBaseUrl = DEFAULT_CHATS_BASE,
     prepareAuth,
+    pagePath,
+    moduleKey,
+    onChatCreated,
   } = options;
   const [threads, setThreads] = useState<ChatV2Record[]>([]);
   const [nextCursor, setNextCursor] = useState<string | null>(null);
@@ -119,7 +110,7 @@ export function useChatThreads(options: UseChatThreadsOptions = {}): UseChatThre
   const refreshGen = useRef(0);
   const selectGen = useRef(0);
   const previousIdentity = useRef<string | null>(null);
-  const threadSeedCache = useRef(new Map<string, ThreadSeedCacheEntry>());
+  const threadSeedCache = useRef(new Map<string, ChatHistoryPage>());
 
   const requestOptions = useMemo(
     () => ({
@@ -133,7 +124,7 @@ export function useChatThreads(options: UseChatThreadsOptions = {}): UseChatThre
     ? threadSeedCache.current.get(activeThreadId)
     : undefined;
   const hasOlderMessages = Boolean(
-    activeThreadId && activeSeedCache && !activeSeedCache.complete,
+    activeThreadId && activeSeedCache?.prevCursor,
   );
 
   useEffect(() => {
@@ -239,23 +230,14 @@ export function useChatThreads(options: UseChatThreadsOptions = {}): UseChatThre
   const loadOlderMessages = useCallback(async () => {
     if (!accessToken || !identityKey || !activeThreadId || loadingOlder) return;
     const cached = threadSeedCache.current.get(activeThreadId);
-    if (!cached || cached.complete || !cached.prevCursor) return;
+    if (!cached?.prevCursor) return;
 
     const gen = selectGen.current;
     setLoadingOlder(true);
     setHistoryError(null);
     try {
-      const page = await listChatMessagesV2(
-        activeThreadId,
-        {
-          order: 'desc',
-          before: cached.prevCursor,
-          limit: MESSAGE_HISTORY_PAGE_SIZE,
-        },
-        requestOptions,
-      );
+      const entry = await loadOlderChatPage(activeThreadId, cached, requestOptions);
       if (gen !== selectGen.current) return;
-      const entry = toCacheEntry([...page.items, ...cached.rawMessages], page.prevCursor);
       threadSeedCache.current.set(activeThreadId, entry);
       setSeedMessages(entry.messages);
     } catch (err) {
@@ -272,7 +254,7 @@ export function useChatThreads(options: UseChatThreadsOptions = {}): UseChatThre
       try {
         const detail = await getChatV2(id, requestOptions);
         if (gen !== selectGen.current) return;
-        const entry = toCacheEntry(detail.messages, detail.prevCursor);
+        const entry = projectChatHistory(detail.messages, detail.prevCursor);
         threadSeedCache.current.set(id, entry);
         if (gen === selectGen.current) {
           setSeedMessages(entry.messages);
@@ -321,7 +303,7 @@ export function useChatThreads(options: UseChatThreadsOptions = {}): UseChatThre
         const detail = await getChatV2(id, requestOptions);
         if (gen !== selectGen.current) return;
 
-        const entry = toCacheEntry(detail.messages, detail.prevCursor);
+        const entry = projectChatHistory(detail.messages, detail.prevCursor);
         threadSeedCache.current.set(id, entry);
         setSeedMessages(entry.messages);
         setSeedStatus('ready');
@@ -348,40 +330,23 @@ export function useChatThreads(options: UseChatThreadsOptions = {}): UseChatThre
     if (initialThreadId && accessToken && identityKey) void selectThread(initialThreadId);
   }, [accessToken, identityKey, initialThreadId, selectThread]);
 
-  const createThread = useCallback(
-    async (
-      input: {
-        title?: string;
-        moduleKey?: string;
-        pagePath?: string;
-        preserveSeed?: boolean;
-      } = {},
-    ) => {
-      let token = accessToken;
-      let key = identityKey;
-      if ((!token || !key) && prepareAuth) {
-        const prepared = await prepareAuth();
-        token = prepared?.accessToken ?? token;
-        key = prepared?.userId ?? key;
-      }
-      if (!token || !key) {
-        throw new Error('正在准备安全会话身份，请稍后重试。');
-      }
-      const chat = await createChatV2(
+  const createThread = useCallback<UseChatThreadsResult['createThread']>(
+    async (input = {}) => {
+      const { chat, accessToken: token } = await startChat(
+        { title: input.title, moduleKey: input.moduleKey, pagePath: input.pagePath },
         {
-          title: input.title,
-          moduleKey: input.moduleKey,
-          pagePath: input.pagePath,
-        },
-        {
+          userId: identityKey,
+          accessToken,
           baseUrl: chatsBaseUrl,
-          accessToken: token,
+          prepareAuth,
+          signal: input.signal,
+          unavailableMessage: '正在准备安全会话身份，请稍后重试。',
         },
       );
       setThreads((prev) => [chat, ...prev.filter((item) => item.id !== chat.id)]);
       setActiveThreadId(chat.id);
       if (!input.preserveSeed) {
-        threadSeedCache.current.set(chat.id, toCacheEntry([], null));
+        threadSeedCache.current.set(chat.id, projectChatHistory([], null));
         setSeedMessages([]);
         setSeedStatus('ready');
       }
@@ -444,7 +409,21 @@ export function useChatThreads(options: UseChatThreadsOptions = {}): UseChatThre
 
   const activeThread = threads.find((chat) => chat.id === activeThreadId) ?? null;
 
+  const binding = useMemo<ChatBinding>(() => ({
+    chatId: activeThreadId ?? undefined,
+    chatsBaseUrl,
+    accessToken,
+    onChatPersisted: touchThread,
+    async ensureChat(input) {
+      if (activeThreadId) return activeThreadId;
+      const created = await createThread({ ...input, moduleKey, pagePath, preserveSeed: true });
+      onChatCreated?.(created.chat.id);
+      return { chatId: created.chat.id, accessToken: created.accessToken };
+    },
+  }), [activeThreadId, chatsBaseUrl, accessToken, touchThread, createThread, moduleKey, pagePath, onChatCreated]);
+
   return {
+    binding,
     threads,
     activeThreadId,
     activeThread,

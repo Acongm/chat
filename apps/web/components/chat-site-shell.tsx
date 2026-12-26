@@ -3,9 +3,9 @@
 import Link from 'next/link';
 import {
   ChatFullscreen,
-  ChatUiProvider,
   type DocChatContext,
-} from '@acongm-peng/chat-ui';
+} from '@acongm-peng/chat-ui/react';
+import { ChatUiProvider } from '@acongm-peng/chat-ui/ui';
 import { Badge } from '@/components/ui/badge';
 import { buttonVariants } from '@/components/ui/button';
 import { portalDocUrl } from '@/lib/portal-links';

@@ -1,29 +1,45 @@
 {
   "name": "@acongm-peng/agent-session-sdk",
-  "version": "0.3.1",
-  "description": "Chat stream, history and summary client",
+  "version": "0.5.0",
+  "description": "Generated client and types for the Acongm HTTP API",
   "type": "module",
   "sideEffects": false,
   "exports": {
     ".": {
-      "types": "./src/index.ts",
-      "default": "./src/index.ts"
-    }
+      "types": "./generated/index.ts",
+      "default": "./generated/index.ts"
+    },
+    "./generated": {
+      "types": "./generated/index.ts",
+      "default": "./generated/index.ts"
+    },
+    "./generated/types": {
+      "types": "./generated/types.ts",
+      "default": "./generated/types.ts"
+    },
+    "./generated/operations": {
+      "types": "./generated/operations.ts",
+      "default": "./generated/operations.ts"
+    },
+    "./generated/client": {
+      "types": "./generated/client.ts",
+      "default": "./generated/client.ts"
+    },
+    "./generated/openapi.json": "./generated/openapi.json"
   },
-  "main": "./src/index.ts",
-  "types": "./src/index.ts",
+  "main": "./generated/index.ts",
+  "types": "./generated/index.ts",
   "files": [
-    "src"
+    "generated"
   ],
   "scripts": {
-    "types:check": "tsc --noEmit"
-  },
-  "dependencies": {
-    "@acongm-peng/kb-types": "workspace:*",
-    "eventsource-parser": "4.1.3"
+    "types:check": "tsc --noEmit",
+    "api:generate": "node scripts/generate-api.mjs",
+    "api:check": "node scripts/generate-api.mjs --check && node --experimental-strip-types --test scripts/client.test.mjs"
   },
   "devDependencies": {
-    "typescript": "^5.9.2"
+    "typescript": "^5.9.2",
+    "openapi-typescript": "7.13.0"
   },
   "publishConfig": {
     "access": "public"

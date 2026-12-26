@@ -39,6 +39,8 @@ type ChatRow = {
   updated_at: string;
 };
 
+type Source = { title: string; url: string };
+
 type MessageRow = {
   id: string;
   chat_id: string;
@@ -46,12 +48,13 @@ type MessageRow = {
   client_message_id: string | null;
   parent_message_id: string | null;
   role: 'user' | 'assistant';
-  parts: Array<{ type: string; text?: string }>;
+  parts: Array<{ type: string; text?: string; source?: Source }>;
   metadata: Record<string, unknown>;
   created_at: string;
 };
 
 export type QualityGateMockOptions = {
+  firstReplySources?: Source[];
   streamDelayMs?: number;
   truncated?: boolean;
   failFirstStream?: boolean;
@@ -386,7 +389,13 @@ function createChatStore(options: QualityGateMockOptions = {}) {
     messagesFor(userId).set(row.chat_id, rows);
   }
 
-  function persistTurn(userId: string, chatId: string, content: string, reply: string) {
+  function persistTurn(
+    userId: string,
+    chatId: string,
+    content: string,
+    reply: string,
+    sources: Source[],
+  ) {
     const stamp = nowIso();
     rememberMessage(userId, {
       id: `user-msg-${streamCount}`,
@@ -406,7 +415,10 @@ function createChatStore(options: QualityGateMockOptions = {}) {
       client_message_id: null,
       parent_message_id: `user-msg-${streamCount}`,
       role: 'assistant',
-      parts: [{ type: 'text', text: reply }],
+      parts: [
+        { type: 'text', text: reply },
+        ...sources.map((source) => ({ type: 'source', source })),
+      ],
       metadata: {},
       created_at: stamp,
     });
@@ -550,8 +562,9 @@ function createChatStore(options: QualityGateMockOptions = {}) {
               ? FIRST_ASSISTANT_REPLY
               : RELOADED_ASSISTANT_REPLY;
 
+        const sources = streamCount === 1 ? routeOptions.firstReplySources ?? [] : [];
         if (!failThisStream) {
-          persistTurn(userId, chatId, content, reply);
+          persistTurn(userId, chatId, content, reply, sources);
         }
 
         const chunks = failThisStream
@@ -575,6 +588,7 @@ function createChatStore(options: QualityGateMockOptions = {}) {
                 messageId: `user-msg-${streamCount}`,
                 runId: `run-${streamCount}`,
               }),
+              ...(sources.length ? [sseEvent('sources', { type: 'sources', sources })] : []),
               ...(enableThinking
                 ? [
                     sseEvent('thinking', {

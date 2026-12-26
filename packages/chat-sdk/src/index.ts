@@ -1,9 +1,11 @@
 /**
- * @acongm-peng/agent-session-sdk
+ * @acongm-peng/chat-sdk
  *
  * 与 UI 无关的会话能力：SSE 流式、client/conversation id、本地历史、摘要快照。
  * portal（ChatDrawer）与 chat（Fullscreen）共用，避免两仓各写一套。
  */
+
+export type * from '@acongm-peng/kb-types';
 
 export {
   DEFAULT_CHAT_STREAM_PROXY,
@@ -39,6 +41,9 @@ export {
 
 export {
   DEFAULT_CHAT_RESTORE_MAX_MESSAGES,
+  projectChatHistory,
+  loadOlderChatPage,
+  type ChatHistoryPage,
   DEFAULT_CHAT_RESTORE_PAGE_SIZE,
   loadChatV2History,
   loadChatV2HistoryProgressive,
@@ -81,14 +86,9 @@ export {
   clearChatHistory,
 } from './chat-client';
 
-export {
-  CHAT_V1_TAGS,
-  insertChatTag,
-  deriveTagOptions,
-  inferWebSearchIntent,
-  stripChatTagPrefixes,
-  type ChatTagKey,
-} from './chat-tags';
+export * from './composer';
+export { normalizeChatSources } from './chat-sources';
+export { streamChatReply, type ChatRunContext } from './chat-run';
 
 export {
   createThinkSplitState,
@@ -96,8 +96,6 @@ export {
   flushThinkSplit,
   splitThinkDelta,
 } from './think-text';
-
-export { normalizeComposerText } from './composer-text';
 
 export {
   summaryPathVariants,
@@ -114,3 +112,5 @@ export {
   normalizeSummaryData,
   formatSummaryMessage,
 } from './summary-format';
+
+export { startChat, type ChatBinding, type ChatIdentity, type PrepareChatIdentity } from './session';

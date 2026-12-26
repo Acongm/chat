@@ -5,7 +5,7 @@ import {
   buildArticleIndex,
   type ArticleIndexEntry,
 } from '@acongm-peng/kb-catalog';
-import { loadSummaryV1Snapshot } from '@acongm-peng/agent-session-sdk';
+import { loadSummaryV1Snapshot } from '@acongm-peng/chat-sdk';
 
 export function useArticleIndex(summariesUrl: string | undefined, open: boolean) {
   const [index, setIndex] = useState<{ url: string; articles: ArticleIndexEntry[] }>();

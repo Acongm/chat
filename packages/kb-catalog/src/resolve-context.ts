@@ -9,16 +9,12 @@ export const GENERAL_CONTEXT: ChatV1Context = {
   tags: [],
 };
 
-const LEVEL_RANK: Record<KnowledgeRef['level'], number> = {
-  article: 3,
-  module: 2,
-  domain: 1,
-};
+// 选中多个引用时，同级保持原顺序，URL 和请求上下文使用同一个主引用。
+export const primaryKnowledgeRef = (refs: readonly KnowledgeRef[]) =>
+  refs.find((ref) => ref.level === 'article') ??
+  refs.find((ref) => ref.level === 'module') ??
+  refs[0];
 
-/**
- * 多 chip → ChatV1Context。
- * 取最具体 chip 为 primary；多 article 时 content 由调用方拼接后传入。
- */
 export function resolveChatV1Context(
   refs: KnowledgeRef[],
   options: { content?: string; tags?: string[] } = {},
@@ -31,10 +27,7 @@ export function resolveChatV1Context(
     };
   }
 
-  const sorted = [...refs].sort(
-    (a, b) => LEVEL_RANK[b.level] - LEVEL_RANK[a.level],
-  );
-  const primary = sorted[0];
+  const primary = primaryKnowledgeRef(refs);
 
   if (primary.level === 'article' && primary.moduleKey && primary.pagePath) {
     return {
