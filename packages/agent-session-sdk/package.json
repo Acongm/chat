@@ -1,6 +1,6 @@
 {
   "name": "@acongm-peng/agent-session-sdk",
-  "version": "0.5.0",
+  "version": "0.5.1",
   "description": "Generated client and types for the Acongm HTTP API",
   "type": "module",
   "sideEffects": false,

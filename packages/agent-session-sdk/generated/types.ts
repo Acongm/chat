@@ -1806,7 +1806,7 @@ export interface components {
             };
         };
         UpdateUserSettingsDto: {
-            defaultModel?: string;
+            defaultModel?: null | string;
             defaultPrompt?: null | string;
             language?: string;
             preferences?: {
@@ -4809,6 +4809,7 @@ export interface operations {
                         /** @enum {string} */
                         role: "anonymous" | "viewer" | "editor" | "admin";
                         settings: {
+                            allowedModels: string[];
                             chat: {
                                 defaultModel: string;
                                 defaultPrompt: string;
@@ -4819,7 +4820,37 @@ export interface operations {
                                     name: string;
                                 }[];
                             };
+                            defaults: {
+                                chat: {
+                                    defaultModel: string;
+                                    defaultPrompt: string;
+                                    skills: {
+                                        content: string;
+                                        enabled: boolean;
+                                        id: string;
+                                        name: string;
+                                    }[];
+                                };
+                                language: string;
+                                /** @enum {string} */
+                                theme: "system" | "light" | "dark";
+                            };
                             language: string;
+                            overrides: {
+                                chat?: {
+                                    defaultModel?: string;
+                                    defaultPrompt?: string;
+                                    skills?: {
+                                        content: string;
+                                        enabled: boolean;
+                                        id: string;
+                                        name: string;
+                                    }[];
+                                };
+                                language?: string;
+                                /** @enum {string} */
+                                theme?: "system" | "light" | "dark";
+                            };
                             preferences: {
                                 [key: string]: unknown;
                             };
@@ -4889,6 +4920,7 @@ export interface operations {
                         /** @enum {string} */
                         role: "anonymous" | "viewer" | "editor" | "admin";
                         settings: {
+                            allowedModels: string[];
                             chat: {
                                 defaultModel: string;
                                 defaultPrompt: string;
@@ -4899,7 +4931,37 @@ export interface operations {
                                     name: string;
                                 }[];
                             };
+                            defaults: {
+                                chat: {
+                                    defaultModel: string;
+                                    defaultPrompt: string;
+                                    skills: {
+                                        content: string;
+                                        enabled: boolean;
+                                        id: string;
+                                        name: string;
+                                    }[];
+                                };
+                                language: string;
+                                /** @enum {string} */
+                                theme: "system" | "light" | "dark";
+                            };
                             language: string;
+                            overrides: {
+                                chat?: {
+                                    defaultModel?: string;
+                                    defaultPrompt?: string;
+                                    skills?: {
+                                        content: string;
+                                        enabled: boolean;
+                                        id: string;
+                                        name: string;
+                                    }[];
+                                };
+                                language?: string;
+                                /** @enum {string} */
+                                theme?: "system" | "light" | "dark";
+                            };
                             preferences: {
                                 [key: string]: unknown;
                             };
@@ -5064,6 +5126,7 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        allowedModels: string[];
                         defaults: {
                             chat: {
                                 defaultModel: string;
@@ -5151,6 +5214,7 @@ export interface operations {
                 content: {
                     "application/json": {
                         settings: {
+                            allowedModels: string[];
                             defaults: {
                                 chat: {
                                     defaultModel: string;
