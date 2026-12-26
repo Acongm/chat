@@ -91,13 +91,15 @@ export function saveChatHistory(
     const message = selected[index];
     const thinking = message.thinking?.trim() || undefined;
     const sources = normalizeChatSources(message.sources);
-    const weight = message.content.length + (thinking?.length ?? 0) +
+    const model = message.role === 'assistant' && typeof message.model === 'string' ? message.model : undefined;
+    const weight = message.content.length + (thinking?.length ?? 0) + (model?.length ?? 0) +
       sources.reduce((total, source) => total + source.title.length + source.url.length, 0);
     if (chars + weight > MAX_STORED_CHARS) break;
     bounded.unshift({
       id: message.id,
       role: message.role,
       content: message.content,
+      ...(model?.trim() ? { model } : {}),
       ...(thinking ? { thinking } : {}),
       ...(sources.length ? { sources } : {}),
       ...(message.isError ? { isError: true } : {}),

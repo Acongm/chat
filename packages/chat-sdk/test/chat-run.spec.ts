@@ -89,7 +89,9 @@ test('short chat projects split think tags, excludes summary cards and retains s
   ]);
   const result = await Array.fromAsync(run());
   expect(result.at(-1)).toEqual({ content: '正文', thinking: '思考', sources: [source] });
-  expect(JSON.parse(String(calls[0].body)).messages).toEqual([{ role: 'user', content: '资料' }]);
+  const body = JSON.parse(String(calls[0].body));
+  expect(body.messages).toEqual([{ role: 'user', content: '资料' }]);
+  expect(body.enableThinking).toBe(false);
 });
 
 test('fails closed on missing durable id, invalid completion, early EOF and cancellation', async () => {
@@ -188,7 +190,7 @@ test('loads just one requested history page, guards cursor loops and preserves A
     expect(target.searchParams.get('before')).toBe('cur/1+');
     expect(target.searchParams.get('order')).toBe('desc');
     return Response.json({
-      messages: [{ id: 'u', role: 'user', parts: [{ type: 'text', text: '前一页' }] }],
+      messages: [{ id: 'u', user_id: 'owner', chat_id: 'a/b', role: 'user', parts: [{ type: 'text', text: '前一页' }] }],
       prevCursor: requests === 1 ? 'cur/2' : 'cur/1+',
     });
   };
@@ -201,4 +203,47 @@ test('loads just one requested history page, guards cursor loops and preserves A
   await expect(getChatV2('not-allowed')).rejects.toMatchObject({
     status: 403, code: 'FORBIDDEN', message: '拒绝',
   });
+});
+
+test('uses the actual service model for each stream and historical branch, never the current selector', async () => {
+  const calls = mockStream([
+    { type: 'meta', model: 'provider-model-version-a' },
+    { type: 'thinking', content: '思考' },
+    { type: 'delta', content: '回答' },
+    { type: 'done', status: 'complete' },
+  ]);
+  const result = await Array.fromAsync(run({ chatId: 'chat' }));
+  expect(result.map(({ model }) => model)).toEqual(['provider-model-version-a', 'provider-model-version-a']);
+  const body = JSON.parse(String(calls[0].body));
+  expect(body).not.toHaveProperty('model');
+  expect(body).not.toHaveProperty('enableThinking');
+
+  const reply: ChatV2Message = {
+    id: 'reply', role: 'assistant', parts: [{ type: 'text', text: '回答' }],
+    userId: 'owner', chatId: 'chat', createdAt: '2026-12-26', metadata: {},
+  };
+  const branch = [
+    { ...reply, id: 'user', role: 'user' as const, metadata: { model: 'ignore' } },
+    { ...reply, id: 'first', parentMessageId: 'user', metadata: { model: 'old-provider-model' } },
+    { ...reply, id: 'second', parentMessageId: 'first' },
+    { ...reply, id: 'third', parentMessageId: 'second', metadata: { model: '' } },
+  ];
+  expect(mapDurableBranchToUiMessages(branch).map(({ model }) => model))
+    .toEqual([undefined, 'old-provider-model', undefined, undefined]);
+});
+
+test('rejects cross-account and cross-thread records before projecting any page', async () => {
+  const options = { expectedUserId: 'owner' };
+  const chat = { id: 'thread', user_id: 'owner' };
+  const message = { id: 'reply', role: 'assistant', chat_id: 'thread', user_id: 'owner' };
+  for (const record of [{ ...chat, id: 'other-thread' }, { ...chat, user_id: 'other' }]) {
+    globalThis.fetch = async () => Response.json({ chat: record, messages: [] });
+    await expect(getChatV2(chat.id, options)).rejects.toThrow('加载会话详情失败');
+  }
+  for (const record of [{ ...message, chat_id: 'other-thread' }, { ...message, user_id: 'other' }]) {
+    globalThis.fetch = async () => Response.json({ chat, messages: [record] });
+    await expect(getChatV2(chat.id, options)).rejects.toThrow('加载会话详情失败');
+    await expect(loadOlderChatPage(chat.id, projectChatHistory([], 'before'), options))
+      .rejects.toThrow('加载会话详情失败');
+  }
 });

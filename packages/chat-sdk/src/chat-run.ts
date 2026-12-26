@@ -55,7 +55,7 @@ type ChatRun = {
   history: () => ChatUiMessage[];
 };
 
-type ChatReply = Pick<ChatUiMessage, 'content' | 'thinking' | 'sources'>;
+type ChatReply = Pick<ChatUiMessage, 'content' | 'thinking' | 'sources' | 'model'>;
 
 function requestContext(ctx: ChatRunContext, scope: ChatV1Context['scope']): ChatV1Context {
   const content = ctx.content?.trim();
@@ -78,11 +78,16 @@ async function* projectReply(
   let thinking = '';
   let content = '';
   let sources: ChatSource[] = [];
+  let model: string | undefined;
+  const snapshot = (): ChatReply => ({ content, thinking, sources, ...(model ? { model } : {}) });
   const splitState = createThinkSplitState();
 
   for await (const event of events) {
     signal.throwIfAborted();
     switch (event.type) {
+      case 'meta':
+        if (typeof event.model === 'string' && event.model.trim()) model = event.model;
+        break;
       case 'error': {
         const error = new Error(typeof event.message === 'string' && event.message ? event.message : '回答失败');
         if ('code' in event && typeof event.code === 'string' && event.code) error.name = event.code;
@@ -96,7 +101,7 @@ async function* projectReply(
         if (tail.thinking || tail.text) {
           thinking += tail.thinking;
           content += tail.text;
-          yield { content, thinking, sources };
+          yield snapshot();
         }
         if (!content.trim()) throw new Error('模型没有返回内容，请重试。');
         return;
@@ -104,12 +109,12 @@ async function* projectReply(
       case 'sources':
         // 服务端按整组替换来源，再将最后一组存入当前回答的 parts。
         sources = normalizeChatSources(event.sources);
-        if (content) yield { content, thinking, sources };
+        if (content) yield snapshot();
         break;
       case 'thinking':
         if (typeof event.content !== 'string' || !event.content) break;
         thinking += event.content;
-        yield { content, thinking, sources };
+        yield snapshot();
         break;
       case 'delta': {
         if (typeof event.content !== 'string' || !event.content) break;
@@ -120,7 +125,7 @@ async function* projectReply(
           thinking += split.thinking;
           content += split.text;
         }
-        yield { content, thinking, sources };
+        yield snapshot();
         break;
       }
       case 'persisted':
@@ -145,7 +150,7 @@ export async function* streamChatReply(
     context: requestContext(ctx, scope),
     enableWebSearch,
     maxTokens: ctx.maxTokens,
-    ...(model ? { model } : { enableThinking: ctx.enableThinking ?? false }),
+    ...(model ? { model } : { enableThinking: ctx.enableThinking }),
   };
 
   let chatId = ctx.chatId?.trim();
@@ -172,7 +177,12 @@ export async function* streamChatReply(
         { signal, accessToken: token ?? undefined, baseUrl: ctx.chatsBaseUrl },
       )
     : await streamChatV1(
-        { messages: modelHistory(run.history()), ...request, historyMode: ctx.historyMode ?? 'short' },
+        {
+          messages: modelHistory(run.history()),
+          ...request,
+          ...(!model && { enableThinking: ctx.enableThinking ?? false }),
+          historyMode: ctx.historyMode ?? 'short',
+        },
         {
           signal,
           callSource: resolveCallSource(scope, enableWebSearch, ctx.callSourcePrefix),

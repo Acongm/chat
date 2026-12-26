@@ -47,7 +47,9 @@ export function mapDurableBranchToUiMessages(
           part.type === 'source' && 'source' in part ? [part.source] : [],
         ))
       : [];
+    const model = message.metadata.model;
     result.push({
+      ...(message.role === 'assistant' && typeof model === 'string' && model.trim() ? { model } : {}),
       id: message.clientMessageId || message.id,
       role: message.role,
       content,

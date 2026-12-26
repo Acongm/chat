@@ -110,6 +110,8 @@ export type ChatUiMessage = {
   id: string;
   role: ChatRole;
   content: string;
+  /** 本条回复的实际服务模型原值，历史记录可能缺失。 */
+  model?: string;
   thinking?: string;
   sources?: ChatSource[];
   isSummary?: boolean;

@@ -23,6 +23,8 @@ export type ChatV2RequestOptions = {
   baseUrl?: string;
   accessToken?: string;
   signal?: AbortSignal;
+  /** 本地校验返回数据归属，不会作为认证或查询参数发送。 */
+  expectedUserId?: string;
 };
 
 export function resolveChatsBaseUrl(configured?: string): string {
@@ -100,8 +102,12 @@ export async function listChatsV2(
     query: page, signal: options.signal,
   });
   const raw = await readJson<ApiResponse<'ChatController_list'>>(response);
+  const items = (raw.chats ?? []).map(normalizeChatV2Record);
+  if (options.expectedUserId && items.some((chat) => chat.userId !== options.expectedUserId)) {
+    throw new Error('加载会话失败');
+  }
   return {
-    items: (raw.chats ?? []).map(normalizeChatV2Record),
+    items,
     nextCursor: raw.nextCursor ?? undefined,
   };
 }
@@ -118,9 +124,18 @@ export async function createChatV2(
 
 type RawMessagePage = ApiResponse<'ChatController_messages'>;
 
-function messagePage(raw: RawMessagePage): ChatV2Page<ChatV2Message> {
+/**
+ * __CUSTOM__TAG__
+ * @purpose 同时检查会话详情和历史分页的归属，拒绝跨账号、跨会话的消息。
+ * @reason 对话缓存与分支投影都在 SDK 返回后建立，不能混入另一身份的记录。
+ */
+function messagePage(raw: RawMessagePage, chatId: string, owner?: string): ChatV2Page<ChatV2Message> {
+  const items = (raw.messages ?? []).map(normalizeChatV2Message);
+  if (items.some((message) => message.chatId !== chatId || (owner && message.userId !== owner))) {
+    throw new Error('加载会话详情失败');
+  }
   return {
-    items: (raw.messages ?? []).map(normalizeChatV2Message),
+    items,
     nextCursor: raw.nextCursor ?? undefined,
     prevCursor: raw.prevCursor ?? undefined,
   };
@@ -134,8 +149,12 @@ export async function getChatV2(
     path: { id }, query: { order: 'desc' }, signal: options.signal,
   });
   const raw = await readJson<ApiResponse<'ChatController_get'>>(response);
-  const { items, ...cursors } = messagePage(raw);
-  return { chat: normalizeChatV2Record(raw.chat), messages: items, ...cursors };
+  const chat = normalizeChatV2Record(raw.chat);
+  if (chat.id !== id || (options.expectedUserId && chat.userId !== options.expectedUserId)) {
+    throw new Error('加载会话详情失败');
+  }
+  const { items, ...cursors } = messagePage(raw, id, chat.userId);
+  return { chat, messages: items, ...cursors };
 }
 
 export async function listChatMessagesV2(
@@ -146,7 +165,7 @@ export async function listChatMessagesV2(
   const response = await chatClient(options).request('ChatController_messages', {
     path: { id }, query: page, signal: options.signal,
   });
-  return messagePage(await readJson<RawMessagePage>(response));
+  return messagePage(await readJson<RawMessagePage>(response), id, options.expectedUserId);
 }
 
 export async function updateChatV2(
