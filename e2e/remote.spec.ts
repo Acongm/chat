@@ -5,7 +5,10 @@ import {
 } from './fixtures/mock-quality-gate';
 
 test('loads the real remote across origins, retains drafts and streams, and restores history', async ({ page }) => {
-  await installQualityGateMocks(page, { apiBase: '/api/chat', streamDelayMs: 700 });
+  let accountModel = 'deepseek-v4-flash';
+  await installQualityGateMocks(page, {
+    apiBase: '/api/chat', streamDelayMs: 700, signedIn: true, accountModel: () => accountModel,
+  });
   await page.route('**/api/auth/public-config', route => route.fulfill({
     json: { supabaseUrl: MOCK_SUPABASE_URL, supabaseAnonKey: MOCK_ANON_KEY },
   }));
@@ -70,17 +73,27 @@ test('loads the real remote across origins, retains drafts and streams, and rest
   await expect(page.locator('iframe')).toHaveCount(0);
   await expect(page.locator('.acongm-workspace__thread')).toBeInViewport({ ratio: 1 });
   await expect(page.locator('.chat-surface')).toHaveAttribute('data-theme', 'dark');
-  await page.getByRole('combobox', { name: 'DeepSeek 模型' }).click();
-  await page.getByRole('option', { name: /DeepSeek Pro/ }).click();
-  await expect(page.getByRole('combobox', { name: 'DeepSeek 模型' })).toContainText('DeepSeek Pro');
+  const toggle = page.locator('#toggle');
+  const selector = page.getByRole('combobox', { name: 'DeepSeek 模型' });
+  await expect(selector).toHaveText('DeepSeek Flash');
+  await toggle.click();
+  await expect(composer).toBeHidden();
+  accountModel = 'deepseek-v4-pro';
+  const settings = page.waitForRequest('**/api/chat/user/settings');
+  await toggle.click();
+  expect((await settings).method()).toBe('GET');
+  await expect(selector).toContainText('DeepSeek Pro');
+  await selector.click();
+  await page.getByRole('option', { name: 'DeepSeek Flash' }).click();
+  await expect(selector).toHaveText('DeepSeek Flash');
   await page.getByText('Agent 配置', { exact: true }).click();
   await expect(page.locator('#chat-default-prompt')).toBeEnabled();
   await composer.fill('draft');
-  const toggle = page.locator('#toggle');
   await toggle.click();
   await expect(composer).toBeHidden();
   await toggle.click();
   await expect(composer).toHaveValue('draft');
+  await expect(selector).toHaveText('DeepSeek Flash');
   await expect(page.locator('.chat-surface')).toHaveAttribute('data-theme', 'light');
   await page.getByRole('button', { name: '添加知识' }).click();
   await expect(page.getByRole('listbox')).toBeVisible();
@@ -93,7 +106,7 @@ test('loads the real remote across origins, retains drafts and streams, and rest
   await composer.fill('stream');
   const started = page.waitForRequest('**/api/chat/chats/*/messages/stream');
   await page.getByTitle('发送').click();
-  await started;
+  expect((await started).postDataJSON()).toHaveProperty('model', 'deepseek-flash');
   await expect(page.locator('main').first()).toHaveAttribute('data-replaced', 'true');
   await toggle.click();
   await expect(page.getByText(FIRST_ASSISTANT_REPLY)).toBeAttached();

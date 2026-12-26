@@ -5,6 +5,7 @@ import {
   ChatFullscreen,
   type DocChatContext,
   useArticleIndex,
+  useChatModelPreference,
   useChatThreads,
 } from '@acongm-peng/chat-ui/react';
 import {
@@ -23,7 +24,7 @@ import {
   type KnowledgeRef,
 } from '@acongm-peng/kb-catalog';
 import { ChatAccountError } from './chat-auth-slot';
-import { useSession } from '@acongm-peng/auth-client';
+import { getUserSettings, useSession } from '@acongm-peng/auth-client';
 import { ChatAgentSettings } from '@/components/chat-agent-settings';
 
 export type ChatWorkspaceAppProps = {
@@ -92,6 +93,7 @@ function MentionOverlay({
     });
   }, [registry, isolation, articles, mention.open, mention.query]);
 
+  if (!mention.open) return null;
   return (
     <KnowledgeMentionMenu
       open={mention.open}
@@ -120,9 +122,18 @@ function WorkspaceInner({
   searchParams,
   navigate,
   renderHeader,
-}: WorkspaceProps) {
-  const auth = useSession();
+  active,
+  auth,
+}: WorkspaceProps & { auth: ReturnType<typeof useSession> }) {
   const { accessToken, userId, status: authStatus, ensureGuestAuth } = auth;
+  const modelPreference = useChatModelPreference({
+    active,
+    enabled: authStatus === 'authenticated',
+    userId,
+    accessToken,
+    baseUrl: apiBase + '/user',
+    getUserSettings,
+  });
   const [authBootstrapTimedOut, setAuthBootstrapTimedOut] = useState(false);
   useEffect(() => {
     if (authStatus !== 'restoring') {
@@ -195,7 +206,7 @@ function WorkspaceInner({
     ...threads.binding,
     runtimeKey,
     summariesUrl,
-    defaultModel: 'deepseek-flash',
+    ...modelPreference,
     defaultScope: knowledge.scope,
     historyMode: chat.historyMode,
     callSourcePrefix: chat.callSourcePrefix,
@@ -232,8 +243,11 @@ function WorkspaceInner({
   ]);
 
   const handleNewThread = () => {
-    threads.clearActive();
-    setRuntimeKey(`draft-${Date.now()}`);
+    // 从历史页返回首页会重建整个工作区，避免过渡期间展示一个马上被卸载的空草稿。
+    if (!initialThreadId) {
+      threads.clearActive();
+      setRuntimeKey(`draft-${Date.now()}`);
+    }
     navigateWithChips('/', chips);
   };
 
@@ -320,10 +334,20 @@ function WorkspaceInner({
   );
 }
 
+/**
+ * __CUSTOM__TAG__
+ * @purpose 已有身份切换或退出时清除旧草稿、选择、消息和缓存。
+ * @reason 首次发送才获取匿名身份，空身份升级必须保留正在运行的首轮对话。
+ */
 export function ChatWorkspaceContent(props: WorkspaceProps) {
+  const auth = useSession();
+  const [owner, setOwner] = useState({ userId: auth.userId, version: 0 });
+  if (owner.userId !== auth.userId) {
+    setOwner({ userId: auth.userId, version: owner.userId ? owner.version + 1 : owner.version });
+  }
   return (
-    <ChatUiProvider defaultMode="fullscreen" portalContainer={props.portalContainer} active={props.active}>
-      <WorkspaceInner {...props} />
+    <ChatUiProvider key={owner.version} defaultMode="fullscreen" portalContainer={props.portalContainer} active={props.active}>
+      <WorkspaceInner {...props} auth={auth} />
     </ChatUiProvider>
   );
 }

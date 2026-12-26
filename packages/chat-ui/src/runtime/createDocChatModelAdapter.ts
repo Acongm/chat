@@ -61,7 +61,12 @@ export function createDocChatModelAdapter(
         parentMessageId: parentOfCurrentUser(messages, currentUser.index),
         history: () => toUiMessages(messages),
       });
-      for await (const reply of replies) yield { content: replyParts(reply) };
+      for await (const reply of replies) {
+        yield {
+          content: replyParts(reply),
+          ...(reply.model ? { metadata: { custom: { model: reply.model } } } : {}),
+        };
+      }
     },
   };
 }

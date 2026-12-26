@@ -48,11 +48,12 @@ test('guest starts a durable chat via Next, Nest and Supabase', async ({ page })
     expect(response.status()).toBe(201);
     const body: unknown = response.request().postDataJSON();
     if (index === 0) {
-      expect(body).toHaveProperty('model', 'deepseek-flash');
+      expect(body).not.toHaveProperty('model');
       expect(body).not.toHaveProperty('parentMessageId');
       threadUrl = response.url();
     } else {
-      expect(body).toHaveProperty('model', thinking ? 'deepseek-v4-pro' : 'deepseek-flash');
+      if (thinking) expect(body).toHaveProperty('model', 'deepseek-v4-pro');
+      else expect(body).not.toHaveProperty('model');
       expect(response.url()).toBe(threadUrl);
       expect(body).toHaveProperty('parentMessageId', expect.stringMatching(/\S/));
     }

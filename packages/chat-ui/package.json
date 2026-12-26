@@ -1,6 +1,6 @@
 {
   "name": "@acongm-peng/chat-ui",
-  "version": "0.6.0",
+  "version": "0.6.1",
   "description": "assistant-ui based ChatDrawer / ChatFullscreen for portal & chat",
   "type": "module",
   "sideEffects": [
@@ -17,6 +17,10 @@
       "default": "./src/ui.ts"
     },
     "./fumadocs.css": "./src/styles/fumadocs.css",
+    "./docs": {
+      "types": "./src/docs.ts",
+      "default": "./src/docs.ts"
+    },
     "./react": {
       "types": "./src/react.ts",
       "default": "./src/react.ts"

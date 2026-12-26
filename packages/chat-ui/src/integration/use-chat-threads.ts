@@ -116,8 +116,9 @@ export function useChatThreads(options: UseChatThreadsOptions = {}): UseChatThre
     () => ({
       baseUrl: chatsBaseUrl,
       accessToken: accessToken || undefined,
+      expectedUserId: identityKey ?? undefined,
     }),
-    [accessToken, chatsBaseUrl],
+    [accessToken, chatsBaseUrl, identityKey],
   );
 
   const activeSeedCache = activeThreadId
@@ -343,6 +344,9 @@ export function useChatThreads(options: UseChatThreadsOptions = {}): UseChatThre
           unavailableMessage: '正在准备安全会话身份，请稍后重试。',
         },
       );
+      if (previousIdentity.current && previousIdentity.current !== chat.userId) {
+        throw new DOMException('AbortError', 'AbortError');
+      }
       setThreads((prev) => [chat, ...prev.filter((item) => item.id !== chat.id)]);
       setActiveThreadId(chat.id);
       if (!input.preserveSeed) {
@@ -417,6 +421,7 @@ export function useChatThreads(options: UseChatThreadsOptions = {}): UseChatThre
     async ensureChat(input) {
       if (activeThreadId) return activeThreadId;
       const created = await createThread({ ...input, moduleKey, pagePath, preserveSeed: true });
+      input?.signal?.throwIfAborted();
       onChatCreated?.(created.chat.id);
       return { chatId: created.chat.id, accessToken: created.accessToken };
     },

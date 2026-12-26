@@ -55,6 +55,8 @@ type MessageRow = {
 
 export type QualityGateMockOptions = {
   apiBase?: '/api' | '/api/chat';
+  signedIn?: boolean;
+  accountModel?: () => string;
   firstReplySources?: Source[];
   streamDelayMs?: number;
   truncated?: boolean;
@@ -396,6 +398,7 @@ function createChatStore(options: QualityGateMockOptions = {}) {
     content: string,
     reply: string,
     sources: Source[],
+    model: string,
   ) {
     const stamp = nowIso();
     rememberMessage(userId, {
@@ -420,7 +423,7 @@ function createChatStore(options: QualityGateMockOptions = {}) {
         { type: 'text', text: reply },
         ...sources.map((source) => ({ type: 'source', source })),
       ],
-      metadata: {},
+      metadata: { model },
       created_at: stamp,
     });
   }
@@ -553,7 +556,9 @@ function createChatStore(options: QualityGateMockOptions = {}) {
         const chatId = streamMatch[1];
         const body = readJsonBody(route);
         const content = asString(body.content) || 'hello quality gate';
-        const enableThinking = body.model === 'deepseek-v4-pro';
+        const selected = body.model ?? routeOptions.accountModel?.();
+        const model = selected === 'deepseek-v4-pro' ? selected : 'deepseek-v4-flash';
+        const enableThinking = model === 'deepseek-v4-pro';
         const enableWebSearch = Boolean(body.enableWebSearch);
         const failThisStream = Boolean(routeOptions.failFirstStream && streamCount === 1);
         const reply =
@@ -565,7 +570,7 @@ function createChatStore(options: QualityGateMockOptions = {}) {
 
         const sources = streamCount === 1 ? routeOptions.firstReplySources ?? [] : [];
         if (!failThisStream) {
-          persistTurn(userId, chatId, content, reply, sources);
+          persistTurn(userId, chatId, content, reply, sources, model);
         }
 
         const chunks = failThisStream
@@ -589,6 +594,7 @@ function createChatStore(options: QualityGateMockOptions = {}) {
                 messageId: `user-msg-${streamCount}`,
                 runId: `run-${streamCount}`,
               }),
+              sseEvent('meta', { type: 'meta', model }),
               ...(sources.length ? [sseEvent('sources', { type: 'sources', sources })] : []),
               ...(enableThinking
                 ? [
@@ -662,6 +668,8 @@ export async function installQualityGateMocks(
     ? buildMockSession(MOCK_USER_ID_PAGINATED, MOCK_ACCESS_TOKEN_PAGINATED)
     : buildMockSession(MOCK_USER_ID, MOCK_ACCESS_TOKEN);
 
+  if (options.signedIn) activeSession.user.is_anonymous = false;
+
   await page.unroute(`${MOCK_SUPABASE_URL}/**`).catch(() => undefined);
   await page.unroute('**/api/auth/session').catch(() => undefined);
   const apiBase = options.apiBase ?? '/api';
@@ -681,7 +689,11 @@ export async function installQualityGateMocks(
     const auth = route.request().headers()['authorization'] ?? '';
     const token = auth.replace(/^Bearer\s+/i, '').trim();
     const userId = resolveMockUser(token || activeSession.access_token).id;
-    fulfillUser(route, settingsByUser.get(userId) ?? createUserSettings(userId), userId, apiBase);
+    const settings = settingsByUser.get(userId) ?? createUserSettings(userId);
+    if (options.accountModel && userId === MOCK_USER_ID) {
+      settings.chat.defaultModel = settings.effective.chat.defaultModel = options.accountModel();
+    }
+    return fulfillUser(route, settings, userId, apiBase);
   });
   await page.route('**/summaries-v1.json', (route) =>
     json(route, 200, { version: 1, files: {} }),

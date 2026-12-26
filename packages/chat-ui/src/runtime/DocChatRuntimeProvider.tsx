@@ -7,7 +7,7 @@ import {
   useLocalRuntime,
   type ThreadMessageLike,
 } from '@assistant-ui/react';
-import type { ChatUiMessage } from '@acongm-peng/chat-sdk';
+import type { ChatModelId, ChatUiMessage } from '@acongm-peng/chat-sdk';
 import {
   buildSummaryCardContent,
   clearChatHistory,
@@ -34,6 +34,7 @@ function toThreadMessage(message: ChatUiMessage): ThreadMessageLike {
     content: content.length ? content : [{ type: 'text', text: '' }],
     metadata: {
       custom: {
+        ...(message.model ? { model: message.model } : {}),
         isSummary: Boolean(message.isSummary),
         isError: Boolean(message.isError),
       },
@@ -95,13 +96,18 @@ type RuntimeInnerProps = {
  * 仅注入薄 ChatModelAdapter + 初始摘要/历史。
  */
 function DocChatRuntimeInner({ context, initialMessages, children }: RuntimeInnerProps) {
-  const [model, setModel] = useState(context.defaultModel);
+  const [selection, setModel] = useState<ChatModelId>();
+  const displayedModel = selection ?? context.defaultModel;
+  const durable = Boolean(context.ensureChat || context.chatId);
+  const model = durable && context.useServerModel ? selection : displayedModel;
   const contextRef = useRef({ ...context, model });
   contextRef.current = { ...context, model };
 
   const adapter = useMemo(() => createDocChatModelAdapter(() => contextRef.current), []);
 
   const runtime = useLocalRuntime(adapter, { initialMessages });
+
+  useEffect(() => () => runtime.thread.cancelRun(), [runtime]);
 
   // A history page describes the branch at restore time. Only prepend its missing
   // ancestors, keeping the live repository (including retries) and selected head.
@@ -143,7 +149,6 @@ function DocChatRuntimeInner({ context, initialMessages, children }: RuntimeInne
     return unsubscribe;
   }, [initialMessages, runtime]);
 
-  const durable = Boolean(context.ensureChat || context.chatId);
   const persist = useCallback(() => {
     if (typeof sessionStorage === 'undefined') return;
     const messages = runtime.thread.getState().messages;
@@ -174,7 +179,7 @@ function DocChatRuntimeInner({ context, initialMessages, children }: RuntimeInne
 
   return (
     <AssistantRuntimeProvider runtime={runtime}>
-      <DocChatConfigProvider value={model ? { model, onModelChange: setModel } : null}>
+      <DocChatConfigProvider value={displayedModel ? { model: displayedModel, onModelChange: setModel } : null}>
         {children}
       </DocChatConfigProvider>
     </AssistantRuntimeProvider>

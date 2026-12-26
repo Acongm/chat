@@ -32,7 +32,9 @@ export function toUiMessages(messages: readonly ThreadMessage[]): ChatUiMessage[
       .join('')
       .trim();
     const sources = normalizeChatSources(message.content.filter((part) => part.type === 'source'));
+    const model = message.metadata?.custom?.model;
     result.push({
+      ...(role === 'assistant' && typeof model === 'string' && model.trim() ? { model } : {}),
       id,
       role,
       content: textFromMessage(message),

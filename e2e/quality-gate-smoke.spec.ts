@@ -328,6 +328,65 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     await expect(replies.last().getByRole('link')).toHaveCount(0);
   });
 
+  test('keeps the account default, explicit choice and restored reply models independent', async ({ page }) => {
+    await installQualityGateMocks(page, { signedIn: true, accountModel: () => 'deepseek-v4-pro' });
+    const requests: string[] = [];
+    const settings = Promise.withResolvers<void>();
+    await page.route('**/api/user/settings', async (route) => {
+      requests.push(route.request().method());
+      await settings.promise;
+      await route.fallback();
+    });
+    await page.goto('/');
+    await expect.poll(() => requests).toEqual(['GET']);
+    const select = page.getByRole('combobox', { name: 'DeepSeek 模型' });
+    const replies = page.locator('.acongm-gpt-msg.is-assistant');
+    const first = page.waitForRequest('**/messages/stream');
+    await sendPrompt(page, 'use account while settings are loading');
+    const body = (await first).postDataJSON();
+    expect(body).not.toHaveProperty('model');
+    expect(body).not.toHaveProperty('enableThinking');
+    await expect(replies.first()).toHaveAttribute('data-model', 'deepseek-v4-pro');
+    await select.click();
+    await page.getByRole('option', { name: 'DeepSeek Flash' }).click();
+    const loaded = page.waitForResponse('**/api/user/settings');
+    settings.resolve();
+    await loaded;
+    await expect(select).toHaveText('DeepSeek Flash');
+    const second = page.waitForRequest('**/messages/stream');
+    await sendPrompt(page, 'explicit flash');
+    expect((await second).postDataJSON()).toHaveProperty('model', 'deepseek-flash');
+    await expect(replies.last()).toHaveAttribute('data-model', 'deepseek-v4-flash');
+    expect(requests).toEqual(['GET']);
+    await page.reload();
+    await expect(select).toContainText('DeepSeek Pro');
+    await expect(replies).toHaveCount(2);
+    await expect(replies.first()).toHaveAttribute('data-model', 'deepseek-v4-pro');
+    await expect(replies.last()).toHaveAttribute('data-model', 'deepseek-v4-flash');
+    await select.click();
+    await page.getByRole('option', { name: 'DeepSeek Flash' }).click();
+    await page.getByRole('button', { name: '新对话', exact: true }).click();
+    await expect(select).toContainText('DeepSeek Pro');
+    await expect(replies).toHaveCount(0);
+    const next = page.waitForRequest('**/messages/stream');
+    await sendPrompt(page, 'use account again');
+    expect((await next).postDataJSON()).not.toHaveProperty('model');
+    await expect(replies.first()).toHaveAttribute('data-model', 'deepseek-v4-pro');
+    expect(requests.every((method) => method === 'GET')).toBe(true);
+  });
+
+  test('keeps the composer usable when account preferences fail', async ({ page }) => {
+    await installQualityGateMocks(page, { signedIn: true });
+    await page.route('**/api/user/settings', (route) => route.fulfill({ status: 503, json: {} }));
+    const unavailable = page.waitForResponse('**/api/user/settings');
+    await page.goto('/');
+    expect((await unavailable).status()).toBe(503);
+    const first = page.waitForRequest('**/messages/stream');
+    await sendPrompt(page, 'use server default');
+    expect((await first).postDataJSON()).not.toHaveProperty('model');
+    await expect(page.getByText(FIRST_ASSISTANT_REPLY)).toBeVisible();
+  });
+
   test('switches Flash and Pro within the same draft and conversation', async ({ page }) => {
     await page.setViewportSize({ width: 390, height: 844 });
     await installQualityGateMocks(page);

@@ -15,6 +15,8 @@ import {
 } from '@acongm-peng/chat-sdk';
 
 export type UsePageBoundChatOptions = {
+  /** 宿主可以在抽屉首次打开后才启用历史恢复。 */
+  enabled?: boolean;
   userId?: string | null;
   accessToken?: string | null;
   pagePath: string;
@@ -45,6 +47,7 @@ export type UsePageBoundChatResult = {
 
 export function usePageBoundChat(options: UsePageBoundChatOptions): UsePageBoundChatResult {
   const {
+    enabled = true,
     userId,
     accessToken,
     pagePath,
@@ -68,11 +71,19 @@ export function usePageBoundChat(options: UsePageBoundChatOptions): UsePageBound
     return typeof key === 'function' ? key(uid) : key;
   }, []);
 
-  const [chatId, setChatId] = useState<string | null>(null);
-  const [history, setHistory] = useState<ChatHistoryPage | null>(null);
+  const scope = useMemo(() => ({ pagePath, userId }), [pagePath, userId]);
+  const currentScope = useRef(scope);
+  currentScope.current = scope;
+  const [restoredScope, setRestoredScope] = useState(scope);
+  const [restoredChatId, setChatId] = useState<string | null>(null);
+  const [restoredHistory, setHistory] = useState<ChatHistoryPage | null>(null);
   const [attempt, setAttempt] = useState(0);
   const retryRestore = useCallback(() => setAttempt((value) => value + 1), []);
-  const [ready, setReady] = useState(false);
+  const [restored, setReady] = useState(false);
+  const current = enabled && restoredScope === scope;
+  const chatId = current ? restoredChatId : null;
+  const history = current ? restoredHistory : null;
+  const ready = current && restored;
   const [restoreError, setRestoreError] = useState<string | null>(null);
   const [loadingOlder, setLoadingOlder] = useState(false);
 
@@ -89,11 +100,13 @@ export function usePageBoundChat(options: UsePageBoundChatOptions): UsePageBound
     pageGeneration.current += 1;
     setLoadingOlder(false);
     let cancelled = false;
+    setRestoredScope(scope);
     setChatId(null);
     setHistory(null);
     setReady(false);
     setRestoreError(null);
 
+    if (!enabled) return;
     if (!userId || !accessToken) {
       setReady(true);
       return;
@@ -137,7 +150,7 @@ export function usePageBoundChat(options: UsePageBoundChatOptions): UsePageBound
     return () => {
       cancelled = true;
     };
-  }, [userId, accessToken, pagePath, pointerKey, requestOptions, attempt]);
+  }, [enabled, scope, userId, accessToken, pagePath, pointerKey, requestOptions, attempt]);
 
   const persistPointer = useCallback(
     (nextChatId: string, uid?: string | null) => {
@@ -149,11 +162,13 @@ export function usePageBoundChat(options: UsePageBoundChatOptions): UsePageBound
   );
 
   const loadOlderMessages = useCallback(async () => {
-    if (!chatId || !history?.prevCursor || loadingOlder) return;
+    if (!userId || !chatId || !history?.prevCursor || loadingOlder) return;
     const generation = pageGeneration.current;
     setLoadingOlder(true);
     try {
-      const older = await loadOlderChatPage(chatId, history, requestOptions);
+      const older = await loadOlderChatPage(chatId, history, {
+        ...requestOptions, expectedUserId: userId,
+      });
       if (generation !== pageGeneration.current) return;
       setHistory(older);
     } catch (error) {
@@ -165,7 +180,7 @@ export function usePageBoundChat(options: UsePageBoundChatOptions): UsePageBound
     } finally {
       if (generation === pageGeneration.current) setLoadingOlder(false);
     }
-  }, [chatId, history, loadingOlder, requestOptions]);
+  }, [userId, chatId, history, loadingOlder, requestOptions]);
 
   const ensureChat = useCallback<ChatBinding['ensureChat']>(
     async (input) => {
@@ -192,6 +207,13 @@ export function usePageBoundChat(options: UsePageBoundChatOptions): UsePageBound
           unavailableMessage: '安全会话尚未准备完成，请稍后重试。',
         },
       );
+      const owner = currentScope.current;
+      if (
+        owner.pagePath !== pagePath ||
+        ((userId || owner.userId) && owner.userId !== chat.userId)
+      ) {
+        throw new DOMException('AbortError', 'AbortError');
+      }
       persistPointer(chat.id, chat.userId);
       return { chatId: chat.id, accessToken: token };
     },

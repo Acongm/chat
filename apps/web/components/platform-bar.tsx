@@ -9,6 +9,8 @@ import { setTheme } from '@acongm-peng/platform-header/theme';
 import { useChatHeaderTheme } from './use-chat-header-theme';
 
 const ChatFrame = createContext<ReturnType<typeof useShellFrame> | null>(null);
+export const useChatProjectActive = () => useContext(ChatFrame)?.project === 'chat';
+
 const home = process.env.NEXT_PUBLIC_SHELL_URL || 'https://acongm.com/';
 const urls = { home, docs: new URL('/doc/core', home).href, chat: new URL('/chat', home).href };
 

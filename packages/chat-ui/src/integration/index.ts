@@ -12,3 +12,4 @@ export type {
 } from './use-page-bound-chat';
 
 export { useArticleIndex } from './use-article-index';
+export { useChatModelPreference } from './use-chat-model-preference';

@@ -158,8 +158,12 @@ function AssistantErrorBanner() {
 }
 
 function AssistantMessage() {
+  const model = useAuiState((state) => state.message.metadata.custom?.model);
   return (
-    <MessagePrimitive.Root className="acongm-gpt-msg is-assistant">
+    <MessagePrimitive.Root
+      className="acongm-gpt-msg is-assistant"
+      data-model={typeof model === 'string' ? model : undefined}
+    >
       <div className="acongm-gpt-msg__body">
         <MessagePrimitive.Parts
           components={{
