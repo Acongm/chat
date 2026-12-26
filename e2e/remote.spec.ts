@@ -6,6 +6,7 @@ import {
 
 test('loads the real remote across origins, retains drafts and streams, and restores history', async ({ page }) => {
   let accountModel = 'deepseek-v4-flash';
+  await page.setViewportSize({ width: 1280, height: 800 });
   await installQualityGateMocks(page, {
     apiBase: '/api/chat', streamDelayMs: 700, signedIn: true, accountModel: () => accountModel,
   });
@@ -18,7 +19,7 @@ test('loads the real remote across origins, retains drafts and streams, and rest
   const server = createServer((_request, response) => {
     response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
     response.end(`
-    <!doctype html><style>body {margin:0} header {height:56px} main {height:calc(100dvh - 56px)}</style>
+    <!doctype html><style>:root {--ac-header-height:56px} body {margin:0} header {height:56px} main {height:calc(100dvh - 56px)}</style>
     <header><button id="toggle">切换</button><button id="pop">返回首页</button><button id="remove">卸载</button></header>
     <main></main>
     <script type="module">
@@ -71,6 +72,10 @@ test('loads the real remote across origins, retains drafts and streams, and rest
   const composer = page.locator('.acongm-gpt-composer__input');
   await expect(composer).toBeVisible();
   await expect(page.locator('iframe')).toHaveCount(0);
+  await expect(page.locator('header.ac-platform')).toHaveCount(0);
+  await expect(page.locator('.acongm-workspace')).toHaveCSS('height', '744px');
+  await expect(page.locator('.acongm-workspace__thread')).toHaveCSS('height', '744px');
+  await expect(page.locator('.acongm-workspace__thread')).toHaveCSS('top', '0px');
   await expect(page.locator('.acongm-workspace__thread')).toBeInViewport({ ratio: 1 });
   await expect(page.locator('.chat-surface')).toHaveAttribute('data-theme', 'dark');
   const toggle = page.locator('#toggle');
@@ -97,6 +102,7 @@ test('loads the real remote across origins, retains drafts and streams, and rest
   await expect(page.locator('.chat-surface')).toHaveAttribute('data-theme', 'light');
   await page.getByRole('button', { name: '添加知识' }).click();
   await expect(page.getByRole('listbox')).toBeVisible();
+  await expect(page.getByRole('listbox')).toHaveCSS('--ac-header-height', '56px');
   await toggle.click();
   await expect(page.getByRole('listbox')).toHaveCount(0);
   await toggle.click();
@@ -108,15 +114,21 @@ test('loads the real remote across origins, retains drafts and streams, and rest
   await page.getByTitle('发送').click();
   expect((await started).postDataJSON()).toHaveProperty('model', 'deepseek-flash');
   await expect(page.locator('main').first()).toHaveAttribute('data-replaced', 'true');
+  await expect(page.locator('main').first()).toHaveAttribute('data-path', '/t/' + MOCK_CHAT_ID);
   await toggle.click();
   await expect(page.getByText(FIRST_ASSISTANT_REPLY)).toBeAttached();
   await toggle.click();
   await expect(page.getByText(FIRST_ASSISTANT_REPLY)).toBeVisible();
-  await page.locator('#pop').click();
+  await page.getByRole('button', { name: '新对话', exact: true }).click();
+  await expect(page.locator('main').first()).toHaveAttribute('data-path', '/');
   await expect(page.getByText(FIRST_ASSISTANT_REPLY)).toHaveCount(0);
   await page.locator('#pop').click();
   await expect(page.getByText(FIRST_ASSISTANT_REPLY)).toBeVisible();
   await expect(page).toHaveURL(host);
+  await expect(page.locator('header.ac-platform')).toHaveCount(0);
+  await page.setViewportSize({ width: 360, height: 780 });
+  await page.getByRole('button', { name: '会话', exact: true }).click();
+  await expect(page.locator('.acongm-workspace-sheet')).toHaveCSS('height', '724px');
   await page.locator('#remove').click();
   await expect(page.locator('.chat-surface')).toHaveCount(0);
   expect(errors).toEqual([]);

@@ -146,52 +146,32 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     expect(dark.chat).not.toBe(light.chat);
   });
 
-  test('keeps mobile header actions visible and syncs Chat themes with Shell', async ({ page }) => {
+  test('standalone mobile header preserves project actions and system theme', async ({ page }) => {
     await installQualityGateMocks(page);
     await page.setViewportSize({ width: 320, height: 740 });
-    const shell = 'http://127.0.0.1:8127/';
-    // Chromium treats a route.fulfill document as outside the local network.
-    await page.context().grantPermissions(['local-network-access'], { origin: shell });
-    await page.route(shell, (route) => route.fulfill({
-      contentType: 'text/html',
-      body: `<body style="margin:0">
-        <script>
-          addEventListener('message', ({ data, origin, source }) => {
-            if (origin !== 'http://127.0.0.1:3200') return;
-            if (data.type === 'acongm:hello') {
-              source.postMessage({ type: 'acongm:init', theme: 'dark' }, origin);
-            }
-            if (data.type === 'acongm:theme-changed') document.body.dataset.changed = data.app;
-          });
-        </script>
-        <iframe style="border:0;width:100%;height:100vh" src="http://127.0.0.1:3200/"></iframe>
-      </body>`,
-    }));
-    await page.goto(shell);
-    const chat = page.frameLocator('iframe');
-    const header = chat.locator('header.ac-platform');
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await page.goto('/');
+    const header = page.locator('header.ac-platform');
     const project = header.getByRole('combobox', { name: '切换项目，当前Chat' });
     const modes = header.getByRole('group', { name: '主题' });
     const menu = modes.getByRole('button', { name: '主题' });
-    await expect(chat.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await expect(menu).toBeInViewport();
-    await expect(page.locator('body')).not.toHaveAttribute('data-changed');
     await expect(header).toHaveCSS('height', '56px');
     await expect(header.getByRole('button', { name: '登录' })).toBeInViewport();
     await expect(modes).toBeInViewport({ ratio: 1 });
     await expect(project).toHaveText('');
     await project.click();
-    await expect(chat.getByRole('option', { name: '教育' })).toBeVisible();
+    await expect(page.getByRole('option', { name: '教育' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(project).toBeFocused();
     await menu.click();
-    await chat.getByRole('menuitem', { name: '切换到浅色模式' }).click();
-    await expect(page.locator('body')).toHaveAttribute('data-changed', 'chat');
-    await expect(chat.locator('html')).toHaveAttribute('data-theme', 'light');
+    await page.getByRole('menuitem', { name: '切换到浅色模式' }).click();
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'light');
     await menu.click();
-    await chat.getByRole('menuitem', { name: '切换到跟随系统' }).click();
+    await page.getByRole('menuitem', { name: '切换到跟随系统' }).click();
     await page.emulateMedia({ colorScheme: 'dark' });
-    await expect(chat.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(page.locator('html')).toHaveAttribute('data-theme', 'dark');
     await page.setViewportSize({ width: 800, height: 740 });
     await expect(modes.getByRole('button', { name: '切换到跟随系统' })).toHaveAttribute('aria-pressed', 'true');
     await modes.getByRole('button', { name: '切换到深色模式' }).click();
@@ -199,7 +179,7 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
   });
 
   for (const action of ['login', 'logout'] as const) {
-    test(`embedded Chat opens ${action} at the top and preserves knowledge`, async ({ page, baseURL }) => {
+    test(`standalone Chat preserves knowledge on ${action}`, async ({ page, baseURL }) => {
       await installQualityGateMocks(page);
       if (action === 'logout') {
         const userInfo = { id: MOCK_USER_ID, isAnonymous: false, displayName: 'Quality Gate' };
@@ -213,91 +193,28 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
           json: { id: MOCK_USER_ID, userInfo },
         }));
       }
-      const shell = 'http://127.0.0.1:8127/';
       const source = new URL('/t/' + MOCK_CHAT_ID + '?module=JavaScript&slug=FirstArticle', baseURL);
-      await page.context().grantPermissions(['local-network-access'], { origin: shell });
-      await page.route(shell, (route) => route.fulfill({
-        contentType: 'text/html',
-        body: `<iframe width="1000" height="720" src="${source.href}"></iframe>`,
-      }));
       await page.route('https://auth.acongm.com/**', (route) => route.fulfill({ body: 'Auth' }));
-      await page.goto(shell);
-      const chat = page.frameLocator('iframe');
+      await page.goto(source.href);
+      let target: URL;
       if (action === 'login') {
-        await chat.getByRole('button', { name: '登录' }).click();
+        await page.getByRole('button', { name: '登录' }).click();
+        await page.waitForURL('https://auth.acongm.com/login?*');
+        const destination = new URL(page.url()).searchParams.get('return_to');
+        if (!destination) throw new Error('缺少 return_to');
+        target = new URL(destination);
       } else {
-        await chat.getByTitle('Quality Gate').click({ timeout: 10_000 });
-        await chat.getByRole('menuitem', { name: '退出登录' }).click();
+        await page.getByTitle('Quality Gate').click({ timeout: 10_000 });
+        await page.getByRole('menuitem', { name: '退出登录' }).click();
+        await page.waitForURL(url => url.origin === source.origin && url.pathname === '/');
+        target = new URL(page.url());
       }
-      await page.waitForURL('https://auth.acongm.com/' + action + '?*');
-      const destination = new URL(page.url()).searchParams.get('return_to');
-      if (!destination) throw new Error('缺少 return_to');
-      const target = new URL(destination);
       expect(target.origin).toBe(source.origin);
       expect(target.pathname).toBe(action === 'logout' ? '/' : source.pathname);
       expect(target.searchParams.get('module')).toBe('JavaScript');
       expect(target.searchParams.get('slug')).toBe('FirstArticle');
     });
   }
-
-  test('keeps the Shell header across draft, send and thread restoration', async ({ page }) => {
-    await installQualityGateMocks(page);
-    await page.setViewportSize({ width: 1280, height: 800 });
-    const shell = 'http://127.0.0.1:8127/';
-    await page.context().grantPermissions(['local-network-access'], { origin: shell });
-    await page.route(shell, (route) => route.fulfill({
-      contentType: 'text/html',
-      body: `<body style="margin:0">
-        <script>
-          addEventListener('message', ({ data, origin }) => {
-            if (origin !== 'http://127.0.0.1:3200') return;
-            if (data.type === 'acongm:hello') document.body.dataset.ready = data.app;
-            if (data.type === 'acongm:location') document.body.dataset.path = data.path;
-          });
-        </script>
-        <header style="height:56px"></header>
-        <iframe style="display:block;border:0;width:100%;height:calc(100dvh - 56px)"
-                src="http://127.0.0.1:3200/"></iframe>
-      </body>`,
-    }));
-    await page.goto(shell);
-    const host = page.locator('body');
-    const chat = page.frameLocator('iframe');
-    const header = chat.locator('header.ac-platform');
-    const input = chat.locator('.acongm-gpt-composer__input');
-    await expect(host).toHaveAttribute('data-ready', 'chat');
-    await expect(header).toBeVisible();
-    await input.fill('draft from Chat');
-    await page.evaluate(() => window.frames[0].postMessage(
-      { type: 'acongm:init', theme: 'system', header: 'host' }, 'http://127.0.0.1:3200',
-    ));
-    await expect(header).toHaveCount(0);
-    await expect(input).toHaveValue('draft from Chat');
-    await expect(chat.locator('.acongm-workspace')).toHaveCSS('height', '744px');
-    const sidebar = chat.locator('.acongm-workspace__thread');
-    await expect(sidebar).toHaveCSS('top', '0px');
-    await expect(sidebar).toHaveCSS('height', '744px');
-    await page.emulateMedia({ colorScheme: 'dark' });
-    await expect(chat.locator('html')).toHaveAttribute('data-theme', 'dark');
-    await chat.getByRole('button', { name: '添加知识' }).click();
-    await expect(chat.getByRole('listbox', { name: '关联知识' })).toHaveCSS('--ac-header-height', '0px');
-    await page.keyboard.press('Escape');
-
-    const thread = '/t/' + MOCK_CHAT_ID;
-    const reply = chat.getByText(FIRST_ASSISTANT_REPLY);
-    await chat.getByTitle('发送').click();
-    await expect(host).toHaveAttribute('data-path', thread);
-    await expect(reply).toBeVisible();
-    await sidebar.getByRole('button', { name: '新对话', exact: true }).click();
-    await expect(host).toHaveAttribute('data-path', '/');
-    await expect(reply).toBeHidden();
-    await page.evaluate((path) => window.frames[0].postMessage(
-      { type: 'acongm:replace', path }, 'http://127.0.0.1:3200',
-    ), thread);
-    await expect(host).toHaveAttribute('data-path', thread);
-    await expect(reply).toBeVisible();
-    await expect(header).toHaveCount(0);
-  });
 
   test('keeps valid source links scoped to their answer across reload', async ({ page }) => {
     const source = { title: 'CSS article', url: 'https://doc.acongm.com/core/css/scss' };

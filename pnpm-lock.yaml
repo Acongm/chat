@@ -45,9 +45,6 @@ importers:
       '@acongm-peng/platform-header':
         specifier: file:vendor/acongm-peng-platform-header-0.7.1.tgz
         version: file:apps/web/vendor/acongm-peng-platform-header-0.7.1.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      '@acongm-peng/platform-header-legacy':
-        specifier: file:vendor/acongm-peng-platform-header-0.6.0.tgz
-        version: '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.6.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)'
       '@acongm-peng/ui-theme':
         specifier: workspace:*
         version: link:../../packages/ui-theme
@@ -244,13 +241,6 @@ packages:
   '@acongm-peng/config@0.3.0':
     resolution: {integrity: sha512-taXOqQbXhEESsxPNYCVmTo+Xj4NHuNJX9vR4DuPBbhq6619WC7I3usgS0QHw0c7OPkmT+p6HJNj0xJ2OWGoa7A==}
     hasBin: true
-
-  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.6.0.tgz':
-    resolution: {integrity: sha512-kNj2H1Dd63/OZL4EMLeDYuidmZS09Pr5Jxxze44+/7Vr0beZb/tcXtUN/DdV6pxnhWJTctQfyMK60Q+n63Rvzg==, tarball: file:apps/web/vendor/acongm-peng-platform-header-0.6.0.tgz}
-    version: 0.6.0
-    peerDependencies:
-      react: ^18.3.1 || ^19.0.0
-      react-dom: ^18.3.1 || ^19.0.0
 
   '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.7.1.tgz':
     resolution: {integrity: sha512-SZtGWU493Ym0up7mCz+aW2mEy2vozVnokNyLwGqODG5X8xqNtKUZKtCIirm6/i1TTE5XpaQhRFJRts+v1He64Q==, tarball: file:apps/web/vendor/acongm-peng-platform-header-0.7.1.tgz}
@@ -2668,16 +2658,6 @@ snapshots:
   '@acongm-peng/config@0.3.0':
     dependencies:
       yaml: 2.9.0
-
-  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.6.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
-    dependencies:
-      '@base-ui/react': 1.6.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      react: 19.2.8
-      react-dom: 19.2.8(react@19.2.8)
-    transitivePeerDependencies:
-      - '@date-fns/tz'
-      - '@types/react'
-      - date-fns
 
   '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.7.1.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
