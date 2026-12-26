@@ -13,10 +13,10 @@
   },
   "dependencies": {
     "@acongm-peng/assistant-ui-theme": "workspace:*",
-    "@acongm-peng/auth-client": "0.3.0",
+    "@acongm-peng/auth-client": "file:vendor/acongm-peng-auth-client-0.3.2.tgz",
     "@acongm-peng/chat-ui": "workspace:*",
     "@acongm-peng/kb-catalog": "workspace:*",
-    "@acongm-peng/platform-header": "file:vendor/acongm-peng-platform-header-0.5.1.tgz",
+    "@acongm-peng/platform-header": "file:vendor/acongm-peng-platform-header-0.6.0.tgz",
     "@acongm-peng/ui-theme": "workspace:*",
     "@base-ui/react": "1.6.0",
     "@supabase/ssr": "^0.6.1",

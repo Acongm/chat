@@ -1,7 +1,7 @@
 import type { Metadata } from 'next';
 import './global.css';
 import { ChatFrameProvider } from '@/components/platform-bar';
-import { ACONGM_THEME_BOOT_SCRIPT } from '@/lib/theme';
+import { ACONGM_THEME_BOOT_SCRIPT } from '@acongm-peng/platform-header/theme';
 
 export const metadata: Metadata = {
   metadataBase: new URL(

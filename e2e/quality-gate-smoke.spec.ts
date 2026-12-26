@@ -2,6 +2,8 @@ import { expect, test, type Locator, type Page } from '@playwright/test';
 import {
   FIRST_ASSISTANT_REPLY,
   MOCK_CHAT_ID,
+  MOCK_USER_ID,
+  MOCK_ACCESS_TOKEN,
   RELOADED_ASSISTANT_REPLY,
   installQualityGateMocks,
 } from './fixtures/mock-quality-gate';
@@ -170,7 +172,9 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     const header = chat.locator('header.ac-platform');
     const project = header.getByRole('combobox', { name: '切换项目，当前Chat' });
     const modes = header.getByRole('group', { name: '主题' });
-    await expect(modes.getByRole('button', { name: '切换到深色模式' })).toHaveAttribute('aria-pressed', 'true');
+    const menu = modes.getByRole('button', { name: '主题' });
+    await expect(chat.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(menu).toBeInViewport();
     await expect(page.locator('body')).not.toHaveAttribute('data-changed');
     await expect(header).toHaveCSS('height', '56px');
     await expect(header.getByRole('button', { name: '登录' })).toBeInViewport();
@@ -180,14 +184,61 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     await expect(chat.getByRole('option', { name: '教育' })).toBeVisible();
     await page.keyboard.press('Escape');
     await expect(project).toBeFocused();
-    await modes.getByRole('button', { name: '切换到浅色模式' }).click();
+    await menu.click();
+    await chat.getByRole('menuitem', { name: '切换到浅色模式' }).click();
     await expect(page.locator('body')).toHaveAttribute('data-changed', 'chat');
     await expect(chat.locator('html')).toHaveAttribute('data-theme', 'light');
-    await modes.getByRole('button', { name: '切换到跟随系统' }).click();
+    await menu.click();
+    await chat.getByRole('menuitem', { name: '切换到跟随系统' }).click();
     await page.emulateMedia({ colorScheme: 'dark' });
     await expect(chat.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await page.setViewportSize({ width: 800, height: 740 });
     await expect(modes.getByRole('button', { name: '切换到跟随系统' })).toHaveAttribute('aria-pressed', 'true');
+    await modes.getByRole('button', { name: '切换到深色模式' }).click();
+    await expect(modes.getByRole('button', { name: '切换到深色模式' })).toHaveAttribute('aria-pressed', 'true');
   });
+
+  for (const action of ['login', 'logout'] as const) {
+    test(`embedded Chat opens ${action} at the top and preserves knowledge`, async ({ page, baseURL }) => {
+      await installQualityGateMocks(page);
+      if (action === 'logout') {
+        const userInfo = { id: MOCK_USER_ID, isAnonymous: false, displayName: 'Quality Gate' };
+        await page.route('**/api/auth/session', (route) => route.fulfill({
+          json: {
+            configured: true, authenticated: true, accessToken: MOCK_ACCESS_TOKEN,
+            user: { id: MOCK_USER_ID }, userInfo,
+          },
+        }));
+        await page.route('**/api/user/info', (route) => route.fulfill({
+          json: { id: MOCK_USER_ID, userInfo },
+        }));
+      }
+      const shell = 'http://127.0.0.1:8127/';
+      const source = new URL('/t/' + MOCK_CHAT_ID + '?module=JavaScript&slug=FirstArticle', baseURL);
+      await page.context().grantPermissions(['local-network-access'], { origin: shell });
+      await page.route(shell, (route) => route.fulfill({
+        contentType: 'text/html',
+        body: `<iframe width="1000" height="720" src="${source.href}"></iframe>`,
+      }));
+      await page.route('https://auth.acongm.com/**', (route) => route.fulfill({ body: 'Auth' }));
+      await page.goto(shell);
+      const chat = page.frameLocator('iframe');
+      if (action === 'login') {
+        await chat.getByRole('button', { name: '登录' }).click();
+      } else {
+        await chat.getByTitle('Quality Gate').click({ timeout: 10_000 });
+        await chat.getByRole('menuitem', { name: '退出登录' }).click();
+      }
+      await page.waitForURL('https://auth.acongm.com/' + action + '?*');
+      const destination = new URL(page.url()).searchParams.get('return_to');
+      if (!destination) throw new Error('缺少 return_to');
+      const target = new URL(destination);
+      expect(target.origin).toBe(source.origin);
+      expect(target.pathname).toBe(action === 'logout' ? '/' : source.pathname);
+      expect(target.searchParams.get('module')).toBe('JavaScript');
+      expect(target.searchParams.get('slug')).toBe('FirstArticle');
+    });
+  }
 
   test('keeps the Shell header across draft, send and thread restoration', async ({ page }) => {
     await installQualityGateMocks(page);

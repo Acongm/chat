@@ -31,8 +31,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/assistant-ui-theme
       '@acongm-peng/auth-client':
-        specifier: 0.3.0
-        version: 0.3.0(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: file:vendor/acongm-peng-auth-client-0.3.2.tgz
+        version: file:apps/web/vendor/acongm-peng-auth-client-0.3.2.tgz(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@acongm-peng/chat-sdk':
         specifier: workspace:*
         version: link:../../packages/chat-sdk
@@ -43,8 +43,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/kb-catalog
       '@acongm-peng/platform-header':
-        specifier: file:vendor/acongm-peng-platform-header-0.5.1.tgz
-        version: file:apps/web/vendor/acongm-peng-platform-header-0.5.1.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: file:vendor/acongm-peng-platform-header-0.6.0.tgz
+        version: file:apps/web/vendor/acongm-peng-platform-header-0.6.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@acongm-peng/ui-theme':
         specifier: workspace:*
         version: link:../../packages/ui-theme
@@ -222,8 +222,9 @@ importers:
 
 packages:
 
-  '@acongm-peng/auth-client@0.3.0':
-    resolution: {integrity: sha512-fQ2mT0JEjdQO2GnEeJZjkrVBSbVxFMcJczHnmeVeQCyvPl6KT1MXtQymOJBl39yVsU5eg7Myyglw1iwpNyJpVQ==}
+  '@acongm-peng/auth-client@file:apps/web/vendor/acongm-peng-auth-client-0.3.2.tgz':
+    resolution: {integrity: sha512-oeHAC8xKHg8DOxFDJnEaP3kZzxPqHgzMgI0252B37r88MFvDqeO1TlFIVnT0kJFObMfqFHjL4Yaba9WsL0hWtw==, tarball: file:apps/web/vendor/acongm-peng-auth-client-0.3.2.tgz}
+    version: 0.3.2
     peerDependencies:
       '@supabase/supabase-js': ^2.49.1
       react: ^19.0.0
@@ -232,9 +233,9 @@ packages:
     resolution: {integrity: sha512-taXOqQbXhEESsxPNYCVmTo+Xj4NHuNJX9vR4DuPBbhq6619WC7I3usgS0QHw0c7OPkmT+p6HJNj0xJ2OWGoa7A==}
     hasBin: true
 
-  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.5.1.tgz':
-    resolution: {integrity: sha512-Hm/vBhS3KUVmZjt0EUYrXKzvnjDKMP2Mr1tFiGDOkhj67sX0ATDCqolF1fPpPg9JKDxyGQhKvQwyuy3CarVL2Q==, tarball: file:apps/web/vendor/acongm-peng-platform-header-0.5.1.tgz}
-    version: 0.5.1
+  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.6.0.tgz':
+    resolution: {integrity: sha512-kNj2H1Dd63/OZL4EMLeDYuidmZS09Pr5Jxxze44+/7Vr0beZb/tcXtUN/DdV6pxnhWJTctQfyMK60Q+n63Rvzg==, tarball: file:apps/web/vendor/acongm-peng-platform-header-0.6.0.tgz}
+    version: 0.6.0
     peerDependencies:
       react: ^18.3.1 || ^19.0.0
       react-dom: ^18.3.1 || ^19.0.0
@@ -2307,7 +2308,7 @@ onlyBuiltDependencies:
 
 snapshots:
 
-  '@acongm-peng/auth-client@0.3.0(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@acongm-peng/auth-client@file:apps/web/vendor/acongm-peng-auth-client-0.3.2.tgz(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@base-ui/react': 1.6.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@supabase/ssr': 0.6.1(@supabase/supabase-js@2.112.1)
@@ -2323,7 +2324,7 @@ snapshots:
     dependencies:
       yaml: 2.9.0
 
-  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.5.1.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.6.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@base-ui/react': 1.6.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       react: 19.2.8

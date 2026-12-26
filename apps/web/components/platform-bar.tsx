@@ -5,8 +5,8 @@ import { usePathname, useRouter, useSearchParams } from 'next/navigation';
 import { PlatformHeader, PlatformThemeSwitch } from '@acongm-peng/platform-header';
 import { useShellFrame } from '@acongm-peng/platform-header/bridge';
 import '@acongm-peng/platform-header/style.css';
-import { useChatHeaderTheme } from '@/components/ui/theme-toggle';
-import { setTheme } from '@/lib/theme';
+import { setTheme } from '@acongm-peng/platform-header/theme';
+import { useChatHeaderTheme } from './use-chat-header-theme';
 
 const ChatFrame = createContext<ReturnType<typeof useShellFrame> | null>(null);
 const home = process.env.NEXT_PUBLIC_SHELL_URL || 'https://acongm.com/';

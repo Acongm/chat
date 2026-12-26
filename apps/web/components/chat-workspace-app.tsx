@@ -250,7 +250,12 @@ function WorkspaceInner({
     <PlatformBar
       actions={
         auth.status !== 'error' && (
-          <AuthAccountButton variant="icon" menu onSignedOut={handleSignedOut} />
+          <AuthAccountButton
+            variant="icon"
+            menu
+            logoutReturnTo={'/' + chipsQuery(chips)}
+            onSignedOut={handleSignedOut}
+          />
         )
       }
     />
