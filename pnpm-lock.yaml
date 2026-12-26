@@ -31,8 +31,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/assistant-ui-theme
       '@acongm-peng/auth-client':
-        specifier: file:vendor/acongm-peng-auth-client-0.3.3.tgz
-        version: file:apps/web/vendor/acongm-peng-auth-client-0.3.3.tgz(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: file:vendor/acongm-peng-auth-client-0.3.4.tgz
+        version: file:apps/web/vendor/acongm-peng-auth-client-0.3.4.tgz(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@acongm-peng/chat-sdk':
         specifier: workspace:*
         version: link:../../packages/chat-sdk
@@ -231,9 +231,9 @@ importers:
 
 packages:
 
-  '@acongm-peng/auth-client@file:apps/web/vendor/acongm-peng-auth-client-0.3.3.tgz':
-    resolution: {integrity: sha512-UqiS3EhFwCkJwSsPk0AqvqEBzPQ+DWwdaFv5dtiCqW8Obm9JI2I+MoQIJntR/d8sU+0Q9gvwhnDLv23g2/rEmg==, tarball: file:apps/web/vendor/acongm-peng-auth-client-0.3.3.tgz}
-    version: 0.3.3
+  '@acongm-peng/auth-client@file:apps/web/vendor/acongm-peng-auth-client-0.3.4.tgz':
+    resolution: {integrity: sha512-1XwSPO3140gyMU8DVB8t71LAeMujOQfJcmJeCNvYW7B5A2ISG3tZClPPB9Tv5+YTrR96x66BJSgCbZ1kP/016w==, tarball: file:apps/web/vendor/acongm-peng-auth-client-0.3.4.tgz}
+    version: 0.3.4
     peerDependencies:
       '@supabase/supabase-js': ^2.49.1
       react: ^19.0.0
@@ -2643,7 +2643,7 @@ onlyBuiltDependencies:
 
 snapshots:
 
-  '@acongm-peng/auth-client@file:apps/web/vendor/acongm-peng-auth-client-0.3.3.tgz(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@acongm-peng/auth-client@file:apps/web/vendor/acongm-peng-auth-client-0.3.4.tgz(@supabase/supabase-js@2.112.1)(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@base-ui/react': 1.6.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@supabase/ssr': 0.6.1(@supabase/supabase-js@2.112.1)

@@ -1,8 +1,6 @@
 import { defineConfig, devices } from '@playwright/test';
 
 const api = 'http://127.0.0.1:3100/api';
-const MOCK_SUPABASE_URL = 'http://mock-supabase.test';
-const MOCK_ANON_KEY = 'mock-anon-key';
 
 export default defineConfig({
   testDir: './e2e',
@@ -35,8 +33,9 @@ export default defineConfig({
       USER_API_UPSTREAM_URL: api + '/user',
       AI_CHAT_UPSTREAM_URL: api + '/ai/v1/chat/stream',
       NEXT_PUBLIC_SITE_URL: 'http://127.0.0.1:3200',
-      NEXT_PUBLIC_SUPABASE_URL: process.env.L5_SUPABASE_URL || MOCK_SUPABASE_URL,
-      NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.L5_SUPABASE_KEY || MOCK_ANON_KEY,
+      // 模拟环境从公开配置接口启动，才能验证配置与会话同时不可用时的恢复路径。
+      NEXT_PUBLIC_SUPABASE_URL: process.env.L5_SUPABASE_URL || '',
+      NEXT_PUBLIC_SUPABASE_ANON_KEY: process.env.L5_SUPABASE_KEY || '',
       NEXT_PUBLIC_AUTH_URL: 'https://auth.acongm.com',
       NEXT_PUBLIC_SUMMARIES_URL: 'http://127.0.0.1:3200/summaries-v1.json',
     },

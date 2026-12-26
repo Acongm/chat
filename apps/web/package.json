@@ -15,7 +15,7 @@
   },
   "dependencies": {
     "@acongm-peng/assistant-ui-theme": "workspace:*",
-    "@acongm-peng/auth-client": "file:vendor/acongm-peng-auth-client-0.3.3.tgz",
+    "@acongm-peng/auth-client": "file:vendor/acongm-peng-auth-client-0.3.4.tgz",
     "@acongm-peng/chat-sdk": "workspace:*",
     "@acongm-peng/chat-ui": "workspace:*",
     "@acongm-peng/kb-catalog": "workspace:*",

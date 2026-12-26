@@ -1,21 +1,11 @@
 import { createServer } from 'node:http';
-import { test, expect } from '@playwright/test';
+import { test, expect, type Page } from '@playwright/test';
 import { checkMobilePanel } from './fixtures/mobile-panel';
 import {
-  installQualityGateMocks, FIRST_ASSISTANT_REPLY, MOCK_CHAT_ID, MOCK_SUPABASE_URL, MOCK_ANON_KEY,
+  installQualityGateMocks, FIRST_ASSISTANT_REPLY, MOCK_CHAT_ID,
 } from './fixtures/mock-quality-gate';
 
-test('loads the real remote across origins, retains drafts and streams, and restores history', async ({ page }) => {
-  let accountModel = 'deepseek-v4-flash';
-  await page.setViewportSize({ width: 1280, height: 800 });
-  await installQualityGateMocks(page, {
-    apiBase: '/api/chat', streamDelayMs: 700, signedIn: true, accountModel: () => accountModel,
-  });
-  await page.route('**/api/auth/public-config', route => route.fulfill({
-    json: { supabaseUrl: MOCK_SUPABASE_URL, supabaseAnonKey: MOCK_ANON_KEY },
-  }));
-  const errors: string[] = [];
-  page.on('pageerror', error => errors.push(error.message));
+const openRemote = async (page: Page) => {
   // 只模拟宿主的导航协议，清单、容器、分块和 React 工作区均来自本机 Chat 构建。
   const server = createServer((_request, response) => {
     response.writeHead(200, { 'Content-Type': 'text/html; charset=utf-8' });
@@ -70,6 +60,37 @@ test('loads the real remote across origins, retains drafts and streams, and rest
   } finally {
     server.close();
   }
+  return host;
+};
+
+test('remote can retry unavailable auth and recover without a signed-in user', async ({ page }) => {
+  await installQualityGateMocks(page, { apiBase: '/api/chat' });
+  let available = false;
+  await page.route('**/api/auth/public-config', (route) => route.fulfill({ status: 503, json: {} }));
+  await page.route('**/api/auth/session', (route) => available
+    ? route.fulfill({ json: { authenticated: false, configured: false, user: null } })
+    : route.fulfill({ status: 503, json: {} }));
+  const host = await openRemote(page);
+  const alert = page.getByRole('alert').filter({ hasText: 'Session request failed' });
+  await expect(alert).toBeVisible();
+  available = true;
+  const session = page.waitForResponse('**/api/auth/session');
+  await alert.getByRole('button', { name: '重试' }).press('Enter');
+  expect((await session).status()).toBe(200);
+  await expect(alert).toHaveCount(0);
+  await expect(page.locator('.acongm-gpt-composer__input')).toBeEnabled();
+  await expect(page).toHaveURL(host);
+});
+
+test('loads the real remote across origins, retains drafts and streams, and restores history', async ({ page }) => {
+  let accountModel = 'deepseek-v4-flash';
+  await page.setViewportSize({ width: 1280, height: 800 });
+  await installQualityGateMocks(page, {
+    apiBase: '/api/chat', streamDelayMs: 700, signedIn: true, accountModel: () => accountModel,
+  });
+  const errors: string[] = [];
+  page.on('pageerror', error => errors.push(error.message));
+  const host = await openRemote(page);
   const composer = page.locator('.acongm-gpt-composer__input');
   await expect(composer).toBeVisible();
   await expect(page.locator('iframe')).toHaveCount(0);

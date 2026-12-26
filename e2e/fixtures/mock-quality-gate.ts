@@ -672,6 +672,7 @@ export async function installQualityGateMocks(
 
   await page.unroute(`${MOCK_SUPABASE_URL}/**`).catch(() => undefined);
   await page.unroute('**/api/auth/session').catch(() => undefined);
+  await page.unroute('**/api/auth/public-config');
   const apiBase = options.apiBase ?? '/api';
   const chats = '**' + apiBase + '/chats**';
   const user = '**' + apiBase + '/user/**';
@@ -683,6 +684,9 @@ export async function installQualityGateMocks(
   );
   await page.route('**/api/auth/session', (route) =>
     fulfillAuthSession(route, activeSession),
+  );
+  await page.route('**/api/auth/public-config', (route) =>
+    json(route, 200, { supabaseUrl: MOCK_SUPABASE_URL, supabaseAnonKey: MOCK_ANON_KEY }),
   );
   await page.route(chats, (route) => store.fulfillChats(route, options));
   await page.route(user, (route) => {
