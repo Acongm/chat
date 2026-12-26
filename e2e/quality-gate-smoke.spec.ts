@@ -1,4 +1,5 @@
 import { expect, test, type Locator, type Page } from '@playwright/test';
+import { checkMobilePanel } from './fixtures/mobile-panel';
 import {
   FIRST_ASSISTANT_REPLY,
   MOCK_CHAT_ID,
@@ -22,6 +23,14 @@ async function sendPrompt(page: Page, text: string) {
 }
 
 test.describe('Platform v2 quality gate browser smoke (#37)', () => {
+  test('mobile thread panel keeps keyboard focus and restores it on dismissal', async ({ page }) => {
+    await installQualityGateMocks(page);
+    await page.setViewportSize({ width: 390, height: 780 });
+    await page.goto('/');
+    await readyComposer(page);
+    await checkMobilePanel(page);
+  });
+
   test('opens a guest composer and loads knowledge and settings only on demand', async ({ page }) => {
     await installQualityGateMocks(page);
     let snapshots = 0;

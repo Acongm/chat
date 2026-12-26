@@ -200,12 +200,12 @@ export function ChatWorkspace({
         {showMobileBar ? (
           <nav className="acongm-workspace__mobile-bar" aria-label="面板切换">
             {showThreadToggle ? (
-              <button type="button" onClick={openThreads}>
+              <button type="button" aria-haspopup="dialog" aria-expanded={threadsOpen} onClick={openThreads}>
                 会话
               </button>
             ) : null}
             {showKnowledgeToggle ? (
-              <button type="button" onClick={openKnowledge}>
+              <button type="button" aria-haspopup="dialog" aria-expanded={knowledgeOpen} onClick={openKnowledge}>
                 知识
               </button>
             ) : null}

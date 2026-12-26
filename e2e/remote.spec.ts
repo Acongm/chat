@@ -1,5 +1,6 @@
 import { createServer } from 'node:http';
 import { test, expect } from '@playwright/test';
+import { checkMobilePanel } from './fixtures/mobile-panel';
 import {
   installQualityGateMocks, FIRST_ASSISTANT_REPLY, MOCK_CHAT_ID, MOCK_SUPABASE_URL, MOCK_ANON_KEY,
 } from './fixtures/mock-quality-gate';
@@ -127,8 +128,11 @@ test('loads the real remote across origins, retains drafts and streams, and rest
   await expect(page).toHaveURL(host);
   await expect(page.locator('header.ac-platform')).toHaveCount(0);
   await page.setViewportSize({ width: 360, height: 780 });
+  await checkMobilePanel(page);
   await page.getByRole('button', { name: '会话', exact: true }).click();
   await expect(page.locator('.acongm-workspace-sheet')).toHaveCSS('height', '724px');
+  await expect(page.locator('.chat-surface').getByRole('dialog', { name: '会话' })).toBeVisible();
+  await expect(page.locator('body > .acongm-workspace-sheet')).toHaveCount(0);
   await page.locator('#remove').click();
   await expect(page.locator('.chat-surface')).toHaveCount(0);
   expect(errors).toEqual([]);
