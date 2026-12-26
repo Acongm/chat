@@ -1,17 +1,11 @@
 /* 仅 Fumadocs 文档宿主需要为打开的桌面抽屉让出正文空间。 */
 @media (min-width: 1180px) {
-  html.acongm-chat-open #nd-page {
-    margin-right: calc(var(--acongm-chat-width) + 24px);
-    transition: margin-right 0.42s var(--acongm-ease);
+  /* 正文占满网格列，抽屉复用右侧目录列，避免覆盖代码块和复制按钮。 */
+  html.acongm-chat-open #nd-docs-layout {
+    --fd-toc-width: calc(var(--acongm-chat-width) + 24px);
   }
 
   html.acongm-chat-open #nd-toc {
     display: none;
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html.acongm-chat-open #nd-page {
-    transition-duration: 0.01ms !important;
   }
 }
