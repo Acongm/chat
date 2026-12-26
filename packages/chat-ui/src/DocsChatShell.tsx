@@ -1,13 +1,11 @@
 'use client';
 
-import { useEffect, useMemo } from 'react';
+import { useEffect, useState } from 'react';
 import type { ArticleIndexEntry, KnowledgeRef, KnowledgeSearchHit } from '@acongm-peng/kb-catalog';
 import type { ChatUiMessage } from '@acongm-peng/chat-sdk';
-import { useArticleIndex } from './integration/use-article-index';
-import { ChatDrawer, type ChatDrawerThreadProps } from './ChatDrawer';
+import type { ChatDrawerThreadProps } from './ChatDrawer';
 import { ChatTrigger } from './ChatTrigger';
 import { ChatUiProvider, useChatUi, type ChatSurface } from './ChatUiProvider';
-import { KnowledgeMentionMenu } from './knowledge/KnowledgeMentionMenu';
 import { KnowledgeUiProvider, useKnowledgeUi } from './knowledge/KnowledgeUiContext';
 import type { DocChatContext } from './types';
 
@@ -23,40 +21,36 @@ export type DocsChatShellProps = ChatSurface & {
   onSelect?: (ref: KnowledgeRef) => void;
 } & ChatDrawerThreadProps;
 
-function DocsChatShellContent({
-  context,
-  seedMessages,
-  mentionHits,
-  resolveMentionHits,
-  onSelect,
-  onOpenChange,
-  placeholder,
-  notice,
-  composerDisabled,
-  hasOlderMessages,
-  loadingOlder,
-  onLoadOlderMessages,
-}: Pick<
-  DocsChatShellProps,
-  | 'context'
-  | 'seedMessages'
-  | 'mentionHits'
-  | 'resolveMentionHits'
-  | 'onSelect'
-  | 'onOpenChange'
-  | 'placeholder'
-  | 'notice'
-  | 'composerDisabled'
-  | 'hasOlderMessages'
-  | 'loadingOlder'
-  | 'onLoadOlderMessages'
->) {
-  const { mention, toggleChip, closeMention, openAttachPicker } = useKnowledgeUi();
-  const { open, openPanel, active, portalContainer } = useChatUi();
+/**
+ * __CUSTOM__TAG__
+ * @purpose 首次打开才加载文档对话，关闭后保留运行时、草稿和当前选择。
+ * @reason 加载中的入口可以取消，分包加载失败时仅关闭面板，文档仍可阅读。
+ */
+const DocsChatShellContent = ({ onOpenChange, ...panelProps }: DocsChatShellProps) => {
+  const { openAttachPicker, closeMention } = useKnowledgeUi();
+  const { active, portalContainer, open, openPanel, closePanel } = useChatUi();
+  const [Panel, setPanel] = useState<typeof import('./DocsChatPanel').DocsChatPanel>();
 
   useEffect(() => {
     onOpenChange?.(open);
-  }, [open, onOpenChange]);
+    if (!open) closeMention();
+  }, [open, onOpenChange, closeMention]);
+
+  useEffect(() => {
+    if (!open || Panel) return;
+    let active = true;
+    void import('./DocsChatPanel').then(
+      ({ DocsChatPanel }) => {
+        if (active) setPanel(() => DocsChatPanel);
+      },
+      (error: unknown) => {
+        if (!active) return;
+        console.warn('[chat-ui] Could not load document chat', error);
+        closePanel();
+      },
+    );
+    return () => { active = false; };
+  }, [open, Panel, closePanel]);
 
   useEffect(() => {
     if (!active) return;
@@ -74,83 +68,19 @@ function DocsChatShellContent({
     };
   }, [active, portalContainer, openPanel, openAttachPicker]);
 
-  const handleSelect = (ref: KnowledgeRef) => {
-    toggleChip(ref);
-    onSelect?.(ref);
-    closeMention();
-  };
-
-  const articles = useArticleIndex(context.summariesUrl, mention.open);
-  const hits = useMemo(() => {
-    if (!mention.open) return [];
-    return resolveMentionHits?.(mention.query, articles) ?? mentionHits ?? [];
-  }, [mention.open, mention.query, articles, resolveMentionHits, mentionHits]);
-
   return (
     <>
-      <ChatTrigger />
-      <ChatDrawer
-        context={context}
-        seedMessages={seedMessages}
-        placeholder={placeholder}
-        notice={notice}
-        composerDisabled={composerDisabled}
-        hasOlderMessages={hasOlderMessages}
-        loadingOlder={loadingOlder}
-        onLoadOlderMessages={onLoadOlderMessages}
-      />
-      <KnowledgeMentionMenu
-        open={mention.open}
-        query={mention.query}
-        source={mention.source}
-        hits={hits}
-        onSelect={handleSelect}
-        onClose={closeMention}
-      />
+      <ChatTrigger loading={open && !Panel} />
+      {Panel && <Panel {...panelProps} />}
     </>
   );
-}
+};
 
-/**
- * 文档站嵌入入口：Provider + FAB + Drawer（assistant-ui Thread）。
- * 宿主负责根据路由构造 DocChatContext（pagePath / moduleKey）。
- */
-export function DocsChatShell({
-  portalContainer,
-  active,
-  context,
-  seedMessages,
-  chips,
-  onChipsChange,
-  mentionHits,
-  resolveMentionHits,
-  onSelect,
-  onOpenChange,
-  placeholder,
-  notice,
-  composerDisabled,
-  hasOlderMessages,
-  loadingOlder,
-  onLoadOlderMessages,
-}: DocsChatShellProps) {
-  return (
-    <ChatUiProvider defaultMode="drawer" portalContainer={portalContainer} active={active}>
-      <KnowledgeUiProvider chips={chips} onChipsChange={onChipsChange}>
-        <DocsChatShellContent
-          context={context}
-          seedMessages={seedMessages}
-          mentionHits={mentionHits}
-          resolveMentionHits={resolveMentionHits}
-          onSelect={onSelect}
-          onOpenChange={onOpenChange}
-          placeholder={placeholder}
-          notice={notice}
-          composerDisabled={composerDisabled}
-          hasOlderMessages={hasOlderMessages}
-          loadingOlder={loadingOlder}
-          onLoadOlderMessages={onLoadOlderMessages}
-        />
-      </KnowledgeUiProvider>
-    </ChatUiProvider>
-  );
-}
+/** 文档站嵌入入口，宿主负责根据路由构造 DocChatContext。 */
+export const DocsChatShell = ({ chips, onChipsChange, active, portalContainer, ...props }: DocsChatShellProps) => (
+  <ChatUiProvider defaultMode="drawer" active={active} portalContainer={portalContainer}>
+    <KnowledgeUiProvider chips={chips} onChipsChange={onChipsChange}>
+      <DocsChatShellContent {...props} />
+    </KnowledgeUiProvider>
+  </ChatUiProvider>
+);

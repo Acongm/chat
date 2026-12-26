@@ -34,10 +34,8 @@
   overflow: hidden;
   box-shadow: var(--acongm-fab-shadow);
   opacity: 0;
-  transform: translateY(14px) scale(0.94);
   transition:
     opacity 0.45s var(--acongm-ease),
-    transform 0.45s var(--acongm-ease),
     box-shadow 0.25s ease,
     background 0.25s ease,
     color 0.25s ease,
@@ -46,18 +44,17 @@
 
 .acongm-chat-fab.is-entered {
   opacity: 1;
-  transform: translateY(0) scale(1);
+}
+
+.acongm-chat-fab.is-entered .acongm-chat-fab__icon {
   animation: acongm-fab-float 3.6s var(--acongm-ease) 0.5s infinite;
 }
 
 .acongm-chat-fab:hover {
-  transform: translateY(-2px) scale(1.02);
   filter: brightness(1.06);
-  animation: none;
 }
 
 .acongm-chat-fab:active {
-  transform: translateY(0) scale(0.98);
   filter: brightness(0.98);
 }
 
@@ -1012,6 +1009,7 @@
 @media (prefers-reduced-motion: reduce) {
   .acongm-chat-fab,
   .acongm-chat-fab.is-entered,
+  .acongm-chat-fab.is-entered .acongm-chat-fab__icon,
   .acongm-chat-fab__glow,
   .acongm-chat-rd,
   .acongm-chat-rd .rc-drawer-mask,
