@@ -32,13 +32,13 @@ jobs:
         run: pnpm exec playwright install chromium --with-deps
 
       - name: Exercise browser failure and recovery paths
-        run: pnpm exec playwright test e2e/quality-gate-smoke.spec.ts e2e/remote.spec.ts
+        run: pnpm exec playwright test e2e/quality-gate-smoke.spec.ts 'e2e/(portal-)?remote\.spec\.ts$'
 
       - name: Check out the verified Nest API and migrations
         uses: actions/checkout@v7
         with:
           repository: Acongm/node-vercel-starter
-          ref: 2603476424dc40436404a649b1a19f941b92e230
+          ref: 0f78df86cf6aebcb6cd0ccc985ecd1ac17dc103b
           path: .l5-api
           persist-credentials: false
 
