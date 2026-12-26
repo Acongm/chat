@@ -107,6 +107,51 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     expect(dark.chat).not.toBe(light.chat);
   });
 
+  test('keeps mobile header actions visible and syncs Chat themes with Shell', async ({ page }) => {
+    await installQualityGateMocks(page);
+    await page.setViewportSize({ width: 320, height: 740 });
+    const shell = 'http://127.0.0.1:8127/';
+    // Chromium treats a route.fulfill document as outside the local network.
+    await page.context().grantPermissions(['local-network-access'], { origin: shell });
+    await page.route(shell, (route) => route.fulfill({
+      contentType: 'text/html',
+      body: `<body style="margin:0">
+        <script>
+          addEventListener('message', ({ data, origin, source }) => {
+            if (origin !== 'http://127.0.0.1:3200') return;
+            if (data.type === 'acongm:hello') {
+              source.postMessage({ type: 'acongm:init', theme: 'dark' }, origin);
+            }
+            if (data.type === 'acongm:theme-changed') document.body.dataset.changed = data.app;
+          });
+        </script>
+        <iframe style="border:0;width:100%;height:100vh" src="http://127.0.0.1:3200/"></iframe>
+      </body>`,
+    }));
+    await page.goto(shell);
+    const chat = page.frameLocator('iframe');
+    const header = chat.locator('header.ac-platform');
+    const project = header.getByRole('combobox', { name: '切换项目，当前Chat' });
+    const modes = header.getByRole('group', { name: '主题' });
+    await expect(modes.getByRole('button', { name: '切换到深色模式' })).toHaveAttribute('aria-pressed', 'true');
+    await expect(page.locator('body')).not.toHaveAttribute('data-changed');
+    await expect(header).toHaveCSS('height', '56px');
+    await expect(header.getByRole('button', { name: '登录' })).toBeInViewport();
+    await expect(modes).toBeInViewport({ ratio: 1 });
+    await expect(project).toHaveText('');
+    await project.click();
+    await expect(chat.getByRole('option', { name: '教育' })).toBeVisible();
+    await page.keyboard.press('Escape');
+    await expect(project).toBeFocused();
+    await modes.getByRole('button', { name: '切换到浅色模式' }).click();
+    await expect(page.locator('body')).toHaveAttribute('data-changed', 'chat');
+    await expect(chat.locator('html')).toHaveAttribute('data-theme', 'light');
+    await modes.getByRole('button', { name: '切换到跟随系统' }).click();
+    await page.emulateMedia({ colorScheme: 'dark' });
+    await expect(chat.locator('html')).toHaveAttribute('data-theme', 'dark');
+    await expect(modes.getByRole('button', { name: '切换到跟随系统' })).toHaveAttribute('aria-pressed', 'true');
+  });
+
   test('keeps valid source links scoped to their answer across reload', async ({ page }) => {
     const source = { title: 'CSS article', url: 'https://doc.acongm.com/core/css/scss' };
     await installQualityGateMocks(page, {

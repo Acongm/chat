@@ -49,7 +49,7 @@
       "source": "registry/acongm/ui/theme-toggle.tsx",
       "local": "apps/web/components/ui/theme-toggle.tsx",
       "sourceSha": "e39cd5c29ee0667fec04d7c7f29b1f7110ebdb0b",
-      "localSha": "37f6c8e9a63a5b5180076f32246858d6494da46a",
+      "localSha": "08df07ba52598f067e2d2a7f89c53d1541bd06cb",
       "policy": "customized",
       "note": "Platform recipe stays app-local; generic core primitives are managed separately."
     }

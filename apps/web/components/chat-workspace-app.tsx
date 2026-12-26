@@ -26,7 +26,7 @@ import {
 import { ChatAccountError } from './chat-auth-slot';
 import { AuthAccountButton, useSession } from '@acongm-peng/auth-client';
 import { PlatformBar } from '@/components/platform-bar';
-import { ThemeToggle } from '@/components/ui/theme-toggle';
+import { ChatHeaderThemeSwitch } from '@/components/ui/theme-toggle';
 import { ChatAgentSettings } from '@/components/chat-agent-settings';
 
 export type ChatWorkspaceAppProps = {
@@ -248,10 +248,17 @@ function WorkspaceInner({
 
   return (
     <>
-    <PlatformBar current="chat" actions={<>
-      <ThemeToggle showLabel={false} />
-      {auth.status !== 'error' && <AuthAccountButton variant="icon" menu onSignedOut={handleSignedOut} />}
-    </>} />
+    <PlatformBar
+      current="chat"
+      actions={
+        <>
+          {auth.status !== 'error' && (
+            <AuthAccountButton variant="icon" menu onSignedOut={handleSignedOut} />
+          )}
+          <ChatHeaderThemeSwitch />
+        </>
+      }
+    />
     <ChatWorkspace
       preset="siteFocus"
       emptyTitle={emptyTitle}

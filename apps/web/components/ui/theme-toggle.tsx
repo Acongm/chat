@@ -1,7 +1,8 @@
 'use client';
 
 import { Monitor, Moon, Sun } from 'lucide-react';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useSyncExternalStore } from 'react';
+import { PlatformThemeSwitch } from '@acongm-peng/platform-header';
 import { Button, type ButtonProps } from '@/components/ui/button';
 import {
   applyTheme,
@@ -26,23 +27,40 @@ export type ThemeToggleProps = Omit<ButtonProps, 'children' | 'onClick'> & {
   showLabel?: boolean;
 };
 
-export function ThemeToggle({ showLabel = true, ...buttonProps }: ThemeToggleProps) {
-  const [theme, setCurrentTheme] = useState<AcongmTheme>('system');
+const subscribeTheme = (sync: () => void) => {
+  const onFocus = () => {
+    applyTheme(readTheme());
+    sync();
+  };
+  window.addEventListener('acongm-theme-applied', sync);
+  window.addEventListener('acongm-theme-change', sync);
+  window.addEventListener('focus', onFocus);
+  return () => {
+    window.removeEventListener('acongm-theme-applied', sync);
+    window.removeEventListener('acongm-theme-change', sync);
+    window.removeEventListener('focus', onFocus);
+  };
+};
 
-  useEffect(() => {
-    const initial = readTheme();
-    setCurrentTheme(initial);
-    applyTheme(initial);
-    const sync = () => setCurrentTheme(readTheme());
-    window.addEventListener('acongm-theme-applied', sync);
-    return () => window.removeEventListener('acongm-theme-applied', sync);
-  }, []);
+const useChatTheme = () =>
+  useSyncExternalStore<AcongmTheme>(subscribeTheme, readTheme, () => 'system');
 
+const selectTheme = (theme: AcongmTheme) => {
+  setTheme(theme);
+  window.dispatchEvent(new Event('acongm-theme-change'));
+};
+
+export const ChatHeaderThemeSwitch = () => {
+  const theme = useChatTheme();
   useEffect(
-    () => watchSystemTheme(theme, () => setCurrentTheme((value) => value)),
+    () => watchSystemTheme(theme, () => window.dispatchEvent(new Event('acongm-theme-applied'))),
     [theme],
   );
+  return <PlatformThemeSwitch value={theme} onValueChange={selectTheme} />;
+};
 
+export function ThemeToggle({ showLabel = true, ...buttonProps }: ThemeToggleProps) {
+  const theme = useChatTheme();
   const meta = THEME_META[theme];
   const Icon = meta.icon;
   const nextTheme = useMemo(() => {
@@ -57,11 +75,7 @@ export function ThemeToggle({ showLabel = true, ...buttonProps }: ThemeTogglePro
       title={meta.nextLabel}
       aria-label={`${meta.label}，${meta.nextLabel}`}
       {...buttonProps}
-      onClick={() => {
-        setTheme(nextTheme);
-        setCurrentTheme(nextTheme);
-        window.dispatchEvent(new Event('acongm-theme-change'));
-      }}
+      onClick={() => selectTheme(nextTheme)}
     >
       <Icon className="size-4" aria-hidden />
       {showLabel ? <span>{meta.label}</span> : null}
