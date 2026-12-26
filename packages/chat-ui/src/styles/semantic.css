@@ -3,6 +3,7 @@
  * Keep its spacing/layout behavior, but make every foundational surface obey
  * the shared Acongm shadcn-style theme contract.
  */
+.acongm-chat-root,
 .acongm-workspace[data-preset='siteFocus'],
 .acongm-workspace[data-preset='siteFull'],
 html.dark .acongm-workspace[data-preset='siteFocus'],
