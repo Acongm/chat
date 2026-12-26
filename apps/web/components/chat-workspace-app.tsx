@@ -8,6 +8,7 @@ import {
   useChatModelPreference,
   useChatThreads,
 } from '@acongm-peng/chat-ui/react';
+import { ChatRetryNotice } from '@acongm-peng/chat-ui/retry';
 import {
   ChatUiProvider,
   ChatWorkspace,
@@ -23,7 +24,6 @@ import {
   type DocModulesRegistry,
   type KnowledgeRef,
 } from '@acongm-peng/kb-catalog';
-import { ChatAccountError } from './chat-auth-slot';
 import { getUserSettings, useSession } from '@acongm-peng/auth-client';
 import { ChatAgentSettings } from '@/components/chat-agent-settings';
 
@@ -287,7 +287,13 @@ function WorkspaceInner({
           hasMore={threads.hasMore}
           error={threads.sidebarError}
           settingsSlot={<ChatAgentSettings session={auth} baseUrl={apiBase + '/user'} />}
-          authSlot={<ChatAccountError status={auth.status} error={auth.error} retry={auth.retry} />}
+          authSlot={auth.status === 'error' && (
+            <ChatRetryNotice
+              className="acongm-chat-auth-error"
+              message={auth.error || '无法准备访客会话'}
+              onRetry={auth.retry}
+            />
+          )}
           onNewThread={handleNewThread}
           onSelectThread={(id) => {
             if (id === threads.activeThreadId) {
