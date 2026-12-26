@@ -381,7 +381,10 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     const model = page.getByRole('combobox', { name: 'DeepSeek 模型' });
     await expect(model).toHaveText('DeepSeek Flash');
     await model.press('Enter');
+    const pro = page.getByRole('option', { name: 'DeepSeek Pro · 思考' });
+    await expect(pro).toBeVisible();
     await page.keyboard.press('End');
+    await expect(pro).toHaveAttribute('data-highlighted');
     await page.keyboard.press('Enter');
     await expect(model).toHaveText('DeepSeek Pro · 思考');
     const sending = page.waitForRequest('**/messages/stream');
