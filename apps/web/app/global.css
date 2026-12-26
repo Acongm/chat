@@ -25,3 +25,14 @@ body {
   border-radius: 0;
   box-shadow: none;
 }
+
+.ac-platform + .acongm-workspace,
+.ac-platform + .acongm-workspace .acongm-workspace__thread,
+.ac-platform + .acongm-workspace .acongm-workspace__knowledge {
+  height: calc(100dvh - var(--ac-header-height));
+  max-height: calc(100dvh - var(--ac-header-height));
+}
+.ac-platform + .acongm-workspace .acongm-workspace__thread,
+.ac-platform + .acongm-workspace .acongm-workspace__knowledge {
+  top: var(--ac-header-height);
+}

@@ -23,8 +23,10 @@ import {
   useArticleIndex,
   useChatThreads,
 } from '@acongm-peng/chat-ui/integration';
-import { useSession } from '@acongm-peng/auth-client';
-import { ChatSettingsSlot } from '@/components/chat-settings-slot';
+import { AuthAccountButton, useSession } from '@acongm-peng/auth-client';
+import { PlatformBar } from '@/components/platform-bar';
+import { ThemeToggle } from '@/components/ui/theme-toggle';
+import { ChatAgentSettings } from '@/components/chat-agent-settings';
 
 export type ChatWorkspaceAppProps = {
   registry: DocModulesRegistry;
@@ -295,6 +297,11 @@ function WorkspaceInner({
   }, [chips, navigateWithChips, threads.clearActive]);
 
   return (
+    <>
+    <PlatformBar current="chat" actions={<>
+      <ThemeToggle showLabel={false} />
+      {auth.status !== 'error' && <AuthAccountButton variant="icon" menu onSignedOut={handleSignedOut} />}
+    </>} />
     <ChatWorkspace
       preset="siteFocus"
       emptyTitle={emptyTitle}
@@ -309,8 +316,8 @@ function WorkspaceInner({
           loadingMore={threads.loadingMore}
           hasMore={threads.hasMore}
           error={threads.sidebarError}
-          settingsSlot={<ChatSettingsSlot />}
-          authSlot={<ChatAccountMenu auth={auth} onSignedOut={handleSignedOut} />}
+          settingsSlot={<ChatAgentSettings />}
+          authSlot={auth.status === 'error' && <ChatAccountMenu auth={auth} onSignedOut={handleSignedOut} />}
           onNewThread={handleNewThread}
           onSelectThread={(id) => {
             if (id === threads.activeThreadId) {
@@ -353,6 +360,7 @@ function WorkspaceInner({
         <MentionOverlay registry={registry} isolation={isolation} summariesUrl={summariesUrl} />
       }
     />
+    </>
   );
 }
 
