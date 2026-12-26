@@ -65,6 +65,43 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     expect([snapshots, settings]).toEqual([1, 1]);
   });
 
+  test('keeps the knowledge menu below the mobile header during keyboard selection', async ({ page }) => {
+    await installQualityGateMocks(page);
+    await page.setViewportSize({ width: 390, height: 780 });
+    const files = Object.fromEntries(Array.from({ length: 12 }, (_, i) => [
+      `/JavaScript/Article${String(i + 1).padStart(2, '0')}.mdx`, { status: 'success' },
+    ]));
+    await page.route('**/summaries-v1.json', (route) => route.fulfill({ json: { version: 1, files } }));
+    await page.goto('/');
+    const composer = await readyComposer(page);
+    await page.getByRole('button', { name: '添加知识' }).click();
+    const menu = page.getByRole('listbox', { name: '关联知识' });
+    const close = menu.getByRole('button', { name: '关闭' });
+    const last = menu.getByRole('option', { name: /Article12/ });
+    await expect(last).toBeAttached();
+    await expect(menu).toBeInViewport({ ratio: 1 });
+    const header = page.locator('header.ac-platform');
+    const headerBottom = await header.evaluate((el) => el.getBoundingClientRect().bottom);
+    await expect.poll(() => menu.evaluate((el) => el.getBoundingClientRect().top))
+      .toBeGreaterThanOrEqual(headerBottom);
+    for (let i = 1; i < 12; i++) await page.keyboard.press('ArrowDown');
+    await expect(last).toHaveAttribute('aria-selected', 'true');
+    await expect(last).toBeInViewport({ ratio: 1 });
+    await expect(close).toBeInViewport({ ratio: 1 });
+    await page.keyboard.press('ArrowUp');
+    await expect(menu.getByRole('option', { name: /Article11/ })).toHaveAttribute('aria-selected', 'true');
+    await page.keyboard.press('Enter');
+    await expect(menu).toBeHidden();
+    await expect(page.getByRole('button', { name: '移除 Article11' })).toBeVisible();
+    await composer.fill('多行草稿\n'.repeat(10) + '@Article');
+    const mentions = page.getByRole('listbox', { name: '引用知识' });
+    await expect(mentions).toBeInViewport({ ratio: 1 });
+    await expect.poll(() => mentions.evaluate((el) => el.getBoundingClientRect().top))
+      .toBeGreaterThanOrEqual(headerBottom);
+    await page.keyboard.press('Escape');
+    await expect(page.getByRole('listbox')).toBeHidden();
+  });
+
   test('creates a chat, sends a message, and renders streamed assistant reply', async ({
     page,
   }) => {

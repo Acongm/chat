@@ -1,8 +1,8 @@
 'use client';
 
-import { autoUpdate, flip, offset, shift, useFloating } from '@floating-ui/react-dom';
+import { autoUpdate, flip, offset, shift, size, useFloating } from '@floating-ui/react-dom';
 import { createPortal } from 'react-dom';
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import type { KnowledgeRef } from '@acongm-peng/kb-catalog';
 import type { KnowledgeSearchHit } from '@acongm-peng/kb-catalog';
 import type { KnowledgePickerSource } from './KnowledgeUiContext';
@@ -41,19 +41,38 @@ export function KnowledgeMentionMenu({
     open,
     strategy: 'fixed',
     placement: 'top-start',
-    middleware: [offset(8), flip(), shift({ padding: 12 })],
+    middleware: [
+      offset(8),
+      flip({ padding: 12 }),
+      shift({ padding: 12 }),
+      size({
+        padding: 12,
+        apply({ availableHeight, placement, elements }) {
+          const height = `${availableHeight}px`;
+          elements.floating.style.setProperty(
+            '--acongm-mention-space',
+            placement.startsWith('top') ? `calc(${height} - var(--ac-header-height, 0px))` : height,
+          );
+        },
+      }),
+    ],
     whileElementsMounted: autoUpdate,
   });
   useEffect(() => {
     if (open) refs.setReference(document.querySelector('.acongm-gpt-composer'));
   }, [open, refs]);
   const [active, setActive] = useState(0);
+  const activeOption = useRef<HTMLButtonElement>(null);
   const visible = useMemo(() => hits.slice(0, 12), [hits]);
   const title = titleForSource(source);
 
   useEffect(() => {
     setActive(0);
   }, [query, open]);
+
+  useEffect(() => {
+    if (isPositioned) activeOption.current?.scrollIntoView({ block: 'nearest' });
+  }, [active, isPositioned]);
 
   useEffect(() => {
     if (!open) return;
@@ -110,11 +129,12 @@ export function KnowledgeMentionMenu({
           {visible.map((hit, index) => (
             <li key={hit.ref.id}>
               <button
+                ref={index === active ? activeOption : undefined}
                 type="button"
                 role="option"
                 aria-selected={index === active}
                 className={index === active ? 'is-active' : undefined}
-                onMouseEnter={() => setActive(index)}
+                onMouseMove={() => setActive(index)}
                 onClick={() => onSelect(hit.ref)}
               >
                 <span>{hit.ref.title}</span>
