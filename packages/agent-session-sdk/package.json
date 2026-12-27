@@ -1,6 +1,6 @@
 {
   "name": "@acongm-peng/agent-session-sdk",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Generated client and types for the Acongm HTTP API",
   "type": "module",
   "sideEffects": false,
@@ -38,8 +38,8 @@
     "api:check": "node scripts/generate-api.mjs --check && node --experimental-strip-types --test scripts/client.test.mjs"
   },
   "devDependencies": {
-    "typescript": "^5.9.2",
-    "openapi-typescript": "7.13.0"
+    "openapi-typescript": "7.13.0",
+    "typescript": "^5.9.2"
   },
   "publishConfig": {
     "access": "public"

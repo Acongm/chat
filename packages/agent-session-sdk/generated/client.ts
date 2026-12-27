@@ -10,6 +10,7 @@ export const apiOperations = {
   "KbAdminController_listFailures": {"method":"GET","path":"/api/admin/kb/failures","group":"admin-kb","groupLabel":"管理 · 知识库","guard":"AdminAccessGuard","roles":["admin"],"requestType":null,"status":200,"contentType":"application/json"},
   "KbAdminController_listJobs": {"method":"GET","path":"/api/admin/kb/jobs","group":"admin-kb","groupLabel":"管理 · 知识库","guard":"AdminAccessGuard","roles":["admin"],"requestType":null,"status":200,"contentType":"application/json"},
   "KbAdminController_getUsage": {"method":"GET","path":"/api/admin/kb/usage","group":"admin-kb","groupLabel":"管理 · 知识库","guard":"AdminAccessGuard","roles":["admin"],"requestType":null,"status":200,"contentType":"application/json"},
+  "NotesStatsController_stats": {"method":"GET","path":"/api/admin/notes/stats","group":"admin-notes","groupLabel":"管理 · 笔记统计","guard":"AdminAccessGuard","roles":["admin"],"requestType":null,"status":200,"contentType":"application/json"},
   "OverviewController_getOverview": {"method":"GET","path":"/api/admin/overview","group":"admin-overview","groupLabel":"管理 · 概览","guard":"AdminAccessGuard","roles":["admin"],"requestType":null,"status":200,"contentType":"application/json"},
   "PlatformConfigAdminController_getConfig": {"method":"GET","path":"/api/admin/platform-config","group":"admin-platform","groupLabel":"管理 · 平台配置","guard":"AdminAccessGuard","roles":["admin"],"requestType":null,"status":200,"contentType":"application/json"},
   "PlatformConfigAdminController_updateConfig": {"method":"PUT","path":"/api/admin/platform-config","group":"admin-platform","groupLabel":"管理 · 平台配置","guard":"AdminAccessGuard","roles":["admin"],"requestType":"application/json","status":200,"contentType":"application/json"},
@@ -33,6 +34,7 @@ export const apiOperations = {
   "AiController_createSummary": {"method":"POST","path":"/api/ai/summary","group":"ai","groupLabel":"AI","guard":"AiCallerGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
   "AiV1Controller_chat": {"method":"POST","path":"/api/ai/v1/chat","group":"ai","groupLabel":"AI","guard":"AiCallerGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
   "AiV1Controller_stream": {"method":"POST","path":"/api/ai/v1/chat/stream","group":"ai","groupLabel":"AI","guard":"AiCallerGuard","roles":[],"requestType":"application/json","status":201,"contentType":"text/event-stream"},
+  "AuthController_getCapabilities": {"method":"GET","path":"/api/auth/capabilities","group":"auth","groupLabel":"认证","guard":"RolesGuard","roles":["viewer"],"requestType":null,"status":200,"contentType":"application/json"},
   "AuthController_login": {"method":"POST","path":"/api/auth/login","group":"auth","groupLabel":"认证","guard":"public","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
   "AuthController_me": {"method":"GET","path":"/api/auth/me","group":"auth","groupLabel":"认证","guard":"OptionalAuthGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
   "AuthController_mode": {"method":"GET","path":"/api/auth/mode","group":"auth","groupLabel":"认证","guard":"public","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
@@ -65,7 +67,38 @@ export const apiOperations = {
   "CommentsController_get": {"method":"GET","path":"/api/comments/{id}","group":"comments","groupLabel":"评论","guard":"public","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
   "CommentsController_update": {"method":"PATCH","path":"/api/comments/{id}","group":"comments","groupLabel":"评论","guard":"public","roles":[],"requestType":"application/json","status":200,"contentType":"application/json"},
   "SiteConfigController_getSiteConfig": {"method":"GET","path":"/api/config/site","group":"config","groupLabel":"站点配置","guard":"public","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
+  "CatalogController_catalog": {"method":"GET","path":"/api/edu/catalog","group":"edu-catalog","groupLabel":"教育 · 题库和组卷","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
+  "CatalogController_history": {"method":"GET","path":"/api/edu/catalog/{id}/history","group":"edu-catalog","groupLabel":"教育 · 题库和组卷","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
+  "CatalogController_addBook": {"method":"POST","path":"/api/edu/catalog/books","group":"edu-catalog","groupLabel":"教育 · 题库和组卷","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
+  "CatalogController_compose": {"method":"POST","path":"/api/edu/catalog/papers","group":"edu-catalog","groupLabel":"教育 · 题库和组卷","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
+  "CatalogController_question": {"method":"POST","path":"/api/edu/catalog/questions","group":"edu-catalog","groupLabel":"教育 · 题库和组卷","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
+  "CatalogController_review": {"method":"POST","path":"/api/edu/catalog/review","group":"edu-catalog","groupLabel":"教育 · 题库和组卷","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
+  "FamilyController_family": {"method":"GET","path":"/api/edu/family","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
+  "FamilyController_assign": {"method":"POST","path":"/api/edu/family/assign","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
+  "FamilyController_createChild": {"method":"POST","path":"/api/edu/family/children","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
+  "FamilyController_mark": {"method":"POST","path":"/api/edu/family/mark","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
+  "FamilyController_removeMember": {"method":"POST","path":"/api/edu/family/members/{id}/remove","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":201,"contentType":"application/json"},
+  "FamilyController_membership": {"method":"POST","path":"/api/edu/family/membership","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
+  "FamilyController_compose": {"method":"POST","path":"/api/edu/family/papers","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
+  "FamilyController_saveProgress": {"method":"POST","path":"/api/edu/family/progress","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
+  "FamilyController_listProgress": {"method":"GET","path":"/api/edu/family/progress/{id}","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
+  "FamilyController_saveQuestion": {"method":"POST","path":"/api/edu/family/questions","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
+  "FamilyController_saveRun": {"method":"POST","path":"/api/edu/family/runs","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
   "HealthController_getHealth": {"method":"GET","path":"/api/health","group":"health","groupLabel":"健康检查","guard":"public","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
+  "NotesController_open": {"method":"GET","path":"/api/notes/documents/{id}","group":"notes","groupLabel":"笔记","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
+  "NotesController_updatePreference": {"method":"PUT","path":"/api/notes/documents/{id}/preference","group":"notes","groupLabel":"笔记","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":200,"contentType":"application/json"},
+  "NotesController_history": {"method":"GET","path":"/api/notes/documents/{id}/versions","group":"notes","groupLabel":"笔记","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
+  "NotesController_readVersion": {"method":"GET","path":"/api/notes/documents/{id}/versions/{revisionId}","group":"notes","groupLabel":"笔记","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
+  "NotesController_home": {"method":"GET","path":"/api/notes/home","group":"notes","groupLabel":"笔记","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
+  "NotesController_remove": {"method":"DELETE","path":"/api/notes/members/{id}","group":"notes","groupLabel":"笔记","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
+  "NotesController_changeRole": {"method":"PATCH","path":"/api/notes/members/{id}","group":"notes","groupLabel":"笔记","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":200,"contentType":"application/json"},
+  "NotesController_accept": {"method":"POST","path":"/api/notes/members/{id}/accept","group":"notes","groupLabel":"笔记","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":201,"contentType":"application/json"},
+  "NotesController_createSpace": {"method":"POST","path":"/api/notes/spaces","group":"notes","groupLabel":"笔记","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
+  "NotesController_list": {"method":"GET","path":"/api/notes/spaces/{spaceId}/documents","group":"notes","groupLabel":"笔记","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
+  "NotesController_save": {"method":"PUT","path":"/api/notes/spaces/{spaceId}/documents/{id}","group":"notes","groupLabel":"笔记","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":200,"contentType":"application/json"},
+  "NotesController_image": {"method":"POST","path":"/api/notes/spaces/{spaceId}/images","group":"notes","groupLabel":"笔记","guard":"SupabaseAuthGuard","roles":[],"requestType":"multipart/form-data","status":201,"contentType":"application/json"},
+  "NotesController_readImage": {"method":"GET","path":"/api/notes/spaces/{spaceId}/images/{id}","group":"notes","groupLabel":"笔记","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
+  "NotesController_invite": {"method":"POST","path":"/api/notes/spaces/{spaceId}/members","group":"notes","groupLabel":"笔记","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
   "OpenAiCompatibleController_createChatCompletion": {"method":"POST","path":"/api/openai/v1/chat/completions","group":"other","groupLabel":"其他","guard":"AiCallerGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
   "ProxyController_forward": {"method":"POST","path":"/api/proxy/{provider}","group":"proxy","groupLabel":"代理","guard":"public","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
   "UploadController_upload": {"method":"POST","path":"/api/upload","group":"upload","groupLabel":"上传","guard":"public","roles":[],"requestType":"multipart/form-data","status":201,"contentType":"application/json"},
@@ -101,6 +134,7 @@ type ApiInputs = {
   KbAdminController_listFailures: Options & { query?: operations["KbAdminController_listFailures"]['parameters']['query'] };
   KbAdminController_listJobs: Options & { query?: operations["KbAdminController_listJobs"]['parameters']['query'] };
   KbAdminController_getUsage: Options & { query?: operations["KbAdminController_getUsage"]['parameters']['query'] };
+  NotesStatsController_stats: Options;
   OverviewController_getOverview: Options;
   PlatformConfigAdminController_getConfig: Options;
   PlatformConfigAdminController_updateConfig: Options & { body: operations["PlatformConfigAdminController_updateConfig"]['requestBody']['content']['application/json'] };
@@ -124,6 +158,7 @@ type ApiInputs = {
   AiController_createSummary: Options & { body: operations["AiController_createSummary"]['requestBody']['content']['application/json'] };
   AiV1Controller_chat: Options & { body: operations["AiV1Controller_chat"]['requestBody']['content']['application/json'] };
   AiV1Controller_stream: Options & { body: operations["AiV1Controller_stream"]['requestBody']['content']['application/json'] };
+  AuthController_getCapabilities: Options;
   AuthController_login: Options & { body: operations["AuthController_login"]['requestBody']['content']['application/json'] };
   AuthController_me: Options;
   AuthController_mode: Options;
@@ -156,7 +191,38 @@ type ApiInputs = {
   CommentsController_get: Options & { path: operations["CommentsController_get"]['parameters']['path'] };
   CommentsController_update: Options & { path: operations["CommentsController_update"]['parameters']['path']; body: operations["CommentsController_update"]['requestBody']['content']['application/json'] };
   SiteConfigController_getSiteConfig: Options;
+  CatalogController_catalog: Options;
+  CatalogController_history: Options & { path: operations["CatalogController_history"]['parameters']['path'] };
+  CatalogController_addBook: Options & { body: operations["CatalogController_addBook"]['requestBody']['content']['application/json'] };
+  CatalogController_compose: Options & { body: operations["CatalogController_compose"]['requestBody']['content']['application/json'] };
+  CatalogController_question: Options & { body: operations["CatalogController_question"]['requestBody']['content']['application/json'] };
+  CatalogController_review: Options & { body: operations["CatalogController_review"]['requestBody']['content']['application/json'] };
+  FamilyController_family: Options;
+  FamilyController_assign: Options & { body: operations["FamilyController_assign"]['requestBody']['content']['application/json'] };
+  FamilyController_createChild: Options & { body: operations["FamilyController_createChild"]['requestBody']['content']['application/json'] };
+  FamilyController_mark: Options & { body: operations["FamilyController_mark"]['requestBody']['content']['application/json'] };
+  FamilyController_removeMember: Options & { path: operations["FamilyController_removeMember"]['parameters']['path'] };
+  FamilyController_membership: Options & { body: operations["FamilyController_membership"]['requestBody']['content']['application/json'] };
+  FamilyController_compose: Options & { body: operations["FamilyController_compose"]['requestBody']['content']['application/json'] };
+  FamilyController_saveProgress: Options & { body: operations["FamilyController_saveProgress"]['requestBody']['content']['application/json'] };
+  FamilyController_listProgress: Options & { path: operations["FamilyController_listProgress"]['parameters']['path'] };
+  FamilyController_saveQuestion: Options & { body: operations["FamilyController_saveQuestion"]['requestBody']['content']['application/json'] };
+  FamilyController_saveRun: Options & { body: operations["FamilyController_saveRun"]['requestBody']['content']['application/json'] };
   HealthController_getHealth: Options;
+  NotesController_open: Options & { path: operations["NotesController_open"]['parameters']['path'] };
+  NotesController_updatePreference: Options & { path: operations["NotesController_updatePreference"]['parameters']['path']; body: operations["NotesController_updatePreference"]['requestBody']['content']['application/json'] };
+  NotesController_history: Options & { path: operations["NotesController_history"]['parameters']['path']; query?: operations["NotesController_history"]['parameters']['query'] };
+  NotesController_readVersion: Options & { path: operations["NotesController_readVersion"]['parameters']['path'] };
+  NotesController_home: Options;
+  NotesController_remove: Options & { path: operations["NotesController_remove"]['parameters']['path'] };
+  NotesController_changeRole: Options & { path: operations["NotesController_changeRole"]['parameters']['path']; body: operations["NotesController_changeRole"]['requestBody']['content']['application/json'] };
+  NotesController_accept: Options & { path: operations["NotesController_accept"]['parameters']['path'] };
+  NotesController_createSpace: Options & { body: operations["NotesController_createSpace"]['requestBody']['content']['application/json'] };
+  NotesController_list: Options & { path: operations["NotesController_list"]['parameters']['path']; query?: operations["NotesController_list"]['parameters']['query'] };
+  NotesController_save: Options & { path: operations["NotesController_save"]['parameters']['path']; body: operations["NotesController_save"]['requestBody']['content']['application/json'] };
+  NotesController_image: Options & { path: operations["NotesController_image"]['parameters']['path']; body: FormData };
+  NotesController_readImage: Options & { path: operations["NotesController_readImage"]['parameters']['path'] };
+  NotesController_invite: Options & { path: operations["NotesController_invite"]['parameters']['path']; body: operations["NotesController_invite"]['requestBody']['content']['application/json'] };
   OpenAiCompatibleController_createChatCompletion: Options & { body: operations["OpenAiCompatibleController_createChatCompletion"]['requestBody']['content']['application/json'] };
   ProxyController_forward: Options & { path: operations["ProxyController_forward"]['parameters']['path']; body: operations["ProxyController_forward"]['requestBody']['content']['application/json'] };
   UploadController_upload: Options & { body: FormData };

@@ -136,6 +136,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/admin/notes/stats": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 管理 · 笔记统计 · stats */
+        get: operations["NotesStatsController_stats"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/admin/overview": {
         parameters: {
             query?: never;
@@ -457,6 +474,23 @@ export interface paths {
         put?: never;
         /** AI · stream */
         post: operations["AiV1Controller_stream"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/auth/capabilities": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 认证 · getCapabilities */
+        get: operations["AuthController_getCapabilities"];
+        put?: never;
+        post?: never;
         delete?: never;
         options?: never;
         head?: never;
@@ -879,6 +913,295 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/edu/catalog": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 教育 · 题库和组卷 · catalog */
+        get: operations["CatalogController_catalog"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/catalog/{id}/history": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 教育 · 题库和组卷 · history */
+        get: operations["CatalogController_history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/catalog/books": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 教育 · 题库和组卷 · addBook */
+        post: operations["CatalogController_addBook"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/catalog/papers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 教育 · 题库和组卷 · compose */
+        post: operations["CatalogController_compose"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/catalog/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 教育 · 题库和组卷 · question */
+        post: operations["CatalogController_question"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/catalog/review": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 教育 · 题库和组卷 · review */
+        post: operations["CatalogController_review"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/family": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 教育 · 家庭学习 · family */
+        get: operations["FamilyController_family"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/family/assign": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 教育 · 家庭学习 · assign */
+        post: operations["FamilyController_assign"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/family/children": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 教育 · 家庭学习 · createChild */
+        post: operations["FamilyController_createChild"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/family/mark": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 教育 · 家庭学习 · mark */
+        post: operations["FamilyController_mark"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/family/members/{id}/remove": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 教育 · 家庭学习 · removeMember */
+        post: operations["FamilyController_removeMember"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/family/membership": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 教育 · 家庭学习 · membership */
+        post: operations["FamilyController_membership"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/family/papers": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 教育 · 家庭学习 · compose */
+        post: operations["FamilyController_compose"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/family/progress": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 教育 · 家庭学习 · saveProgress */
+        post: operations["FamilyController_saveProgress"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/family/progress/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 教育 · 家庭学习 · listProgress */
+        get: operations["FamilyController_listProgress"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/family/questions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 教育 · 家庭学习 · saveQuestion */
+        post: operations["FamilyController_saveQuestion"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/family/runs": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 教育 · 家庭学习 · saveRun */
+        post: operations["FamilyController_saveRun"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/health": {
         parameters: {
             query?: never;
@@ -890,6 +1213,228 @@ export interface paths {
         get: operations["HealthController_getHealth"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notes/documents/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 笔记 · open */
+        get: operations["NotesController_open"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notes/documents/{id}/preference": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** 笔记 · updatePreference */
+        put: operations["NotesController_updatePreference"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notes/documents/{id}/versions": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 笔记 · history */
+        get: operations["NotesController_history"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notes/documents/{id}/versions/{revisionId}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 笔记 · readVersion */
+        get: operations["NotesController_readVersion"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notes/home": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 笔记 · home */
+        get: operations["NotesController_home"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notes/members/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        post?: never;
+        /** 笔记 · remove */
+        delete: operations["NotesController_remove"];
+        options?: never;
+        head?: never;
+        /** 笔记 · changeRole */
+        patch: operations["NotesController_changeRole"];
+        trace?: never;
+    };
+    "/api/notes/members/{id}/accept": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 笔记 · accept */
+        post: operations["NotesController_accept"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notes/spaces": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 笔记 · createSpace */
+        post: operations["NotesController_createSpace"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notes/spaces/{spaceId}/documents": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 笔记 · list */
+        get: operations["NotesController_list"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notes/spaces/{spaceId}/documents/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        /** 笔记 · save */
+        put: operations["NotesController_save"];
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notes/spaces/{spaceId}/images": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 笔记 · image */
+        post: operations["NotesController_image"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notes/spaces/{spaceId}/images/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 笔记 · readImage */
+        get: operations["NotesController_readImage"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/notes/spaces/{spaceId}/members": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 笔记 · invite */
+        post: operations["NotesController_invite"];
         delete?: never;
         options?: never;
         head?: never;
@@ -1120,6 +1665,10 @@ export interface components {
             role: string;
             updated_at: string;
             username: null | string;
+        };
+        ChangeNoteRoleDto: {
+            /** @enum {string} */
+            role: "editor" | "viewer";
         };
         ChatContextDto: {
             moduleKey?: string;
@@ -1431,6 +1980,11 @@ export interface components {
             author?: string;
             content: string;
         };
+        CreateNoteSpaceDto: {
+            /** @enum {string} */
+            kind: "personal" | "team";
+            name: string;
+        };
         CreateThreadMessageDto: {
             content: string;
             context?: components["schemas"]["ChatV1ContextDto"];
@@ -1449,6 +2003,11 @@ export interface components {
             timestamp: string;
         } & {
             [key: string]: unknown;
+        };
+        InviteNoteMemberDto: {
+            email: string;
+            /** @enum {string} */
+            role: "editor" | "viewer";
         };
         KbAnalysisRow: {
             content_type: null | string;
@@ -1523,6 +2082,10 @@ export interface components {
             page?: number;
             pageSize?: number;
         };
+        ListNotesDto: {
+            offset?: string;
+            search?: string;
+        };
         ListPlatformUsersDto: {
             /** @enum {string} */
             activity?: "active" | "ghost" | "all";
@@ -1542,6 +2105,9 @@ export interface components {
             email?: string;
             password?: string;
             username?: string;
+        };
+        NotePreferenceDto: {
+            favorite?: boolean;
         };
         OAuthExchangeDto: {
             code: string;
@@ -1815,6 +2381,22 @@ export interface components {
             skills?: null | components["schemas"]["SkillDto"][];
             /** @enum {string} */
             theme?: "system" | "light" | "dark";
+        };
+        WriteNoteDto: {
+            body: {
+                [key: string]: unknown;
+            };
+            /** Format: uuid */
+            expected?: null | string;
+            /** @enum {string} */
+            kind: "folder" | "note";
+            /** Format: uuid */
+            parent?: null | string;
+            /** Format: uuid */
+            requestId: string;
+            /** @enum {string} */
+            state: "open" | "archive" | "trash";
+            title: string;
         };
     };
     responses: never;
@@ -2294,6 +2876,41 @@ export interface operations {
             };
         };
     };
+    NotesStatsController_stats: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        attachments: number;
+                        documents: number;
+                        personalSpaces: number;
+                        storageBytes: number;
+                        teamSpaces: number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
     OverviewController_getOverview: {
         parameters: {
             query?: never;
@@ -2574,7 +3191,7 @@ export interface operations {
                             errorRate: number;
                             excludeStream: boolean;
                             /** @enum {string} */
-                            pathSort: "count" | "avg_duration" | "p95" | "max_duration" | "errors";
+                            pathSort: "count" | "errors" | "avg_duration" | "p95" | "max_duration";
                             /** @enum {string} */
                             pathSortOrder: "asc" | "desc";
                             since: string;
@@ -3339,6 +3956,39 @@ export interface operations {
             };
         };
     };
+    AuthController_getCapabilities: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        admin: boolean;
+                        eduEditor: boolean;
+                        eduReviewer: boolean;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
     AuthController_login: {
         parameters: {
             query?: never;
@@ -3831,6 +4481,11 @@ export interface operations {
                     "application/json": {
                         accessToken: null | string;
                         authenticated: boolean;
+                        capabilities: {
+                            admin: boolean;
+                            eduEditor: boolean;
+                            eduReviewer: boolean;
+                        };
                         configured: boolean;
                         isAnonymous: boolean;
                         user: null | {
@@ -4586,6 +5241,1161 @@ export interface operations {
             };
         };
     };
+    CatalogController_catalog: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        books: {
+                            grade: number;
+                            id: string;
+                            lessons: {
+                                id: string;
+                                skills: string[];
+                                title: string;
+                                unit: string;
+                            }[];
+                            /** @enum {string} */
+                            semester: "a" | "b";
+                            skills: {
+                                [key: string]: string;
+                            };
+                            /** @enum {string} */
+                            subject: "math" | "chinese" | "english";
+                            title: string;
+                        }[];
+                        papers: {
+                            createdAt: string;
+                            id: string;
+                            questions: {
+                                alternatives?: string[][];
+                                answer: string | string[];
+                                bookId: string;
+                                comment?: string;
+                                difficulty: 1 | 2 | 3;
+                                explanation: string;
+                                id: string;
+                                items?: string[];
+                                labels?: string[];
+                                lessonId: string;
+                                options?: string[];
+                                points: number;
+                                prompt: string;
+                                ranks?: {
+                                    [key: string]: number;
+                                };
+                                skill: string;
+                                source: string;
+                                /** @enum {string} */
+                                status: "disabled" | "draft" | "review" | "published" | "rejected";
+                                /** @enum {string} */
+                                type: "sort" | "fill" | "manual" | "choice" | "group" | "pair";
+                                version: number;
+                            }[];
+                            title: string;
+                        }[];
+                        questions: {
+                            alternatives?: string[][];
+                            answer: string | string[];
+                            bookId: string;
+                            comment?: string;
+                            difficulty: 1 | 2 | 3;
+                            explanation: string;
+                            id: string;
+                            items?: string[];
+                            labels?: string[];
+                            lessonId: string;
+                            options?: string[];
+                            points: number;
+                            prompt: string;
+                            ranks?: {
+                                [key: string]: number;
+                            };
+                            skill: string;
+                            source: string;
+                            /** @enum {string} */
+                            status: "disabled" | "draft" | "review" | "published" | "rejected";
+                            /** @enum {string} */
+                            type: "sort" | "fill" | "manual" | "choice" | "group" | "pair";
+                            version: number;
+                        }[];
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    CatalogController_history: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        alternatives?: string[][];
+                        answer: string | string[];
+                        bookId: string;
+                        comment?: string;
+                        difficulty: 1 | 2 | 3;
+                        explanation: string;
+                        id: string;
+                        items?: string[];
+                        labels?: string[];
+                        lessonId: string;
+                        options?: string[];
+                        points: number;
+                        prompt: string;
+                        ranks?: {
+                            [key: string]: number;
+                        };
+                        skill: string;
+                        source: string;
+                        /** @enum {string} */
+                        status: "disabled" | "draft" | "review" | "published" | "rejected";
+                        /** @enum {string} */
+                        type: "sort" | "fill" | "manual" | "choice" | "group" | "pair";
+                        version: number;
+                    }[];
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    CatalogController_addBook: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    book: {
+                        grade: number;
+                        id: string;
+                        lessons: {
+                            id: string;
+                            skills: string[];
+                            title: string;
+                            unit: string;
+                        }[];
+                        /** @enum {string} */
+                        semester: "a" | "b";
+                        skills: {
+                            [key: string]: string;
+                        };
+                        /** @enum {string} */
+                        subject: "math" | "chinese" | "english";
+                        title: string;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        grade: number;
+                        id: string;
+                        lessons: {
+                            id: string;
+                            skills: string[];
+                            title: string;
+                            unit: string;
+                        }[];
+                        /** @enum {string} */
+                        semester: "a" | "b";
+                        skills: {
+                            [key: string]: string;
+                        };
+                        /** @enum {string} */
+                        subject: "math" | "chinese" | "english";
+                        title: string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    CatalogController_compose: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    questionIds: string[];
+                    title: string;
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        createdAt: string;
+                        id: string;
+                        questions: {
+                            alternatives?: string[][];
+                            answer: string | string[];
+                            bookId: string;
+                            comment?: string;
+                            difficulty: 1 | 2 | 3;
+                            explanation: string;
+                            id: string;
+                            items?: string[];
+                            labels?: string[];
+                            lessonId: string;
+                            options?: string[];
+                            points: number;
+                            prompt: string;
+                            ranks?: {
+                                [key: string]: number;
+                            };
+                            skill: string;
+                            source: string;
+                            /** @enum {string} */
+                            status: "disabled" | "draft" | "review" | "published" | "rejected";
+                            /** @enum {string} */
+                            type: "sort" | "fill" | "manual" | "choice" | "group" | "pair";
+                            version: number;
+                        }[];
+                        title: string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    CatalogController_question: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    question: {
+                        alternatives?: string[][];
+                        answer: string | string[];
+                        bookId: string;
+                        comment?: string;
+                        difficulty: 1 | 2 | 3;
+                        explanation: string;
+                        id?: string;
+                        items?: string[];
+                        labels?: string[];
+                        lessonId: string;
+                        options?: string[];
+                        points: number;
+                        prompt: string;
+                        ranks?: {
+                            [key: string]: number;
+                        };
+                        skill: string;
+                        source: string;
+                        /** @enum {string} */
+                        status?: "disabled" | "draft" | "review" | "published" | "rejected";
+                        /** @enum {string} */
+                        type: "sort" | "fill" | "manual" | "choice" | "group" | "pair";
+                        version?: number;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        alternatives?: string[][];
+                        answer: string | string[];
+                        bookId: string;
+                        comment?: string;
+                        difficulty: 1 | 2 | 3;
+                        explanation: string;
+                        id: string;
+                        items?: string[];
+                        labels?: string[];
+                        lessonId: string;
+                        options?: string[];
+                        points: number;
+                        prompt: string;
+                        ranks?: {
+                            [key: string]: number;
+                        };
+                        skill: string;
+                        source: string;
+                        /** @enum {string} */
+                        status: "disabled" | "draft" | "review" | "published" | "rejected";
+                        /** @enum {string} */
+                        type: "sort" | "fill" | "manual" | "choice" | "group" | "pair";
+                        version: number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    CatalogController_review: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    action: "submit" | "publish" | "reject" | "disable" | "restore";
+                    comment?: string;
+                    id: string;
+                    restoreVersion?: number;
+                    version: number;
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        alternatives?: string[][];
+                        answer: string | string[];
+                        bookId: string;
+                        comment?: string;
+                        difficulty: 1 | 2 | 3;
+                        explanation: string;
+                        id: string;
+                        items?: string[];
+                        labels?: string[];
+                        lessonId: string;
+                        options?: string[];
+                        points: number;
+                        prompt: string;
+                        ranks?: {
+                            [key: string]: number;
+                        };
+                        skill: string;
+                        source: string;
+                        /** @enum {string} */
+                        status: "disabled" | "draft" | "review" | "published" | "rejected";
+                        /** @enum {string} */
+                        type: "sort" | "fill" | "manual" | "choice" | "group" | "pair";
+                        version: number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    FamilyController_family: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        assignments: {
+                            answers: (null | string | string[])[];
+                            childId: string;
+                            cursor: number;
+                            id: string;
+                            paperId: string;
+                            /** @enum {string} */
+                            phase: "draft" | "pending" | "submitted";
+                            questions: {
+                                alternatives?: string[][];
+                                answer: string | string[];
+                                bookId: string;
+                                comment?: string;
+                                difficulty: 1 | 2 | 3;
+                                explanation: string;
+                                id: string;
+                                items?: string[];
+                                labels?: string[];
+                                lessonId: string;
+                                options?: string[];
+                                points: number;
+                                prompt: string;
+                                ranks?: {
+                                    [key: string]: number;
+                                };
+                                skill: string;
+                                source: string;
+                                /** @enum {string} */
+                                status: "disabled" | "draft" | "review" | "published" | "rejected";
+                                /** @enum {string} */
+                                type: "sort" | "fill" | "manual" | "choice" | "group" | "pair";
+                                version: number;
+                            }[] | {
+                                bookId: string;
+                                difficulty: 1 | 2 | 3;
+                                fields: number;
+                                id: string;
+                                items?: string[];
+                                labels?: string[];
+                                lessonId: string;
+                                options?: string[];
+                                points: number;
+                                prompt: string;
+                                skill: string;
+                                /** @enum {string} */
+                                type: "sort" | "fill" | "manual" | "choice" | "group" | "pair";
+                                version: number;
+                            }[];
+                            results: ("correct" | "wrong" | "pending" | "skipped")[];
+                            revision: number;
+                            title: string;
+                            updatedAt: string;
+                        }[];
+                        child: {
+                            goal: string;
+                            id: string;
+                            name: string;
+                        };
+                        /** @constant */
+                        mode: "child";
+                    } | {
+                        assignments: {
+                            answers: (null | string | string[])[];
+                            childId: string;
+                            cursor: number;
+                            id: string;
+                            paperId: string;
+                            /** @enum {string} */
+                            phase: "draft" | "pending" | "submitted";
+                            results: ("correct" | "wrong" | "pending" | "skipped")[];
+                            revision: number;
+                            updatedAt: string;
+                        }[];
+                        books: {
+                            grade: number;
+                            id: string;
+                            lessons: {
+                                id: string;
+                                skills: string[];
+                                title: string;
+                                unit: string;
+                            }[];
+                            /** @enum {string} */
+                            semester: "a" | "b";
+                            skills: {
+                                [key: string]: string;
+                            };
+                            /** @enum {string} */
+                            subject: "math" | "chinese" | "english";
+                            title: string;
+                        }[];
+                        children: {
+                            goal: string;
+                            id: string;
+                            name: string;
+                        }[];
+                        familyId: string;
+                        members: {
+                            id: string;
+                            name: string;
+                            owner: boolean;
+                            self: boolean;
+                        }[];
+                        /** @constant */
+                        mode: "parent";
+                        owner: boolean;
+                        papers: {
+                            createdAt: string;
+                            id: string;
+                            questions: {
+                                alternatives?: string[][];
+                                answer: string | string[];
+                                bookId: string;
+                                comment?: string;
+                                difficulty: 1 | 2 | 3;
+                                explanation: string;
+                                id: string;
+                                items?: string[];
+                                labels?: string[];
+                                lessonId: string;
+                                options?: string[];
+                                points: number;
+                                prompt: string;
+                                ranks?: {
+                                    [key: string]: number;
+                                };
+                                skill: string;
+                                source: string;
+                                /** @enum {string} */
+                                status: "disabled" | "draft" | "review" | "published" | "rejected";
+                                /** @enum {string} */
+                                type: "sort" | "fill" | "manual" | "choice" | "group" | "pair";
+                                version: number;
+                            }[];
+                            title: string;
+                        }[];
+                        privateQuestions: {
+                            alternatives?: string[][];
+                            answer: string | string[];
+                            bookId: string;
+                            comment?: string;
+                            difficulty: 1 | 2 | 3;
+                            explanation: string;
+                            id: string;
+                            items?: string[];
+                            labels?: string[];
+                            lessonId: string;
+                            options?: string[];
+                            points: number;
+                            prompt: string;
+                            ranks?: {
+                                [key: string]: number;
+                            };
+                            skill: string;
+                            source: string;
+                            /** @enum {string} */
+                            status: "disabled" | "draft" | "review" | "published" | "rejected";
+                            /** @enum {string} */
+                            type: "sort" | "fill" | "manual" | "choice" | "group" | "pair";
+                            version: number;
+                        }[];
+                        published: {
+                            alternatives?: string[][];
+                            answer: string | string[];
+                            bookId: string;
+                            comment?: string;
+                            difficulty: 1 | 2 | 3;
+                            explanation: string;
+                            id: string;
+                            items?: string[];
+                            labels?: string[];
+                            lessonId: string;
+                            options?: string[];
+                            points: number;
+                            prompt: string;
+                            ranks?: {
+                                [key: string]: number;
+                            };
+                            skill: string;
+                            source: string;
+                            /** @enum {string} */
+                            status: "disabled" | "draft" | "review" | "published" | "rejected";
+                            /** @enum {string} */
+                            type: "sort" | "fill" | "manual" | "choice" | "group" | "pair";
+                            version: number;
+                        }[];
+                    } | {
+                        /** @constant */
+                        mode: "unregistered";
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    FamilyController_assign: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    childId: string;
+                    id: string;
+                    paperId: string;
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        answers: (null | string | string[])[];
+                        childId: string;
+                        cursor: number;
+                        id: string;
+                        paperId: string;
+                        /** @enum {string} */
+                        phase: "draft" | "pending" | "submitted";
+                        results: ("correct" | "wrong" | "pending" | "skipped")[];
+                        revision: number;
+                        updatedAt: string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    FamilyController_createChild: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    goal?: string;
+                    name: string;
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        goal: string;
+                        id: string;
+                        name: string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    FamilyController_mark: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    correct: boolean;
+                    id: string;
+                    index: number;
+                    revision: number;
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        answers: (null | string | string[])[];
+                        childId: string;
+                        cursor: number;
+                        id: string;
+                        paperId: string;
+                        /** @enum {string} */
+                        phase: "draft" | "pending" | "submitted";
+                        results: ("correct" | "wrong" | "pending" | "skipped")[];
+                        revision: number;
+                        updatedAt: string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    FamilyController_removeMember: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        ok: boolean;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    FamilyController_membership: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @enum {string} */
+                    action: "join" | "create" | "invite" | "learn" | "unlock";
+                    child?: string;
+                    code?: string;
+                    name?: string;
+                    pin?: string;
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        ok: boolean;
+                    } | {
+                        inviteCode: string;
+                        ok: boolean;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    FamilyController_compose: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    questionIds: string[];
+                    title: string;
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        createdAt: string;
+                        id: string;
+                        questions: {
+                            alternatives?: string[][];
+                            answer: string | string[];
+                            bookId: string;
+                            comment?: string;
+                            difficulty: 1 | 2 | 3;
+                            explanation: string;
+                            id: string;
+                            items?: string[];
+                            labels?: string[];
+                            lessonId: string;
+                            options?: string[];
+                            points: number;
+                            prompt: string;
+                            ranks?: {
+                                [key: string]: number;
+                            };
+                            skill: string;
+                            source: string;
+                            /** @enum {string} */
+                            status: "disabled" | "draft" | "review" | "published" | "rejected";
+                            /** @enum {string} */
+                            type: "sort" | "fill" | "manual" | "choice" | "group" | "pair";
+                            version: number;
+                        }[];
+                        title: string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    FamilyController_saveProgress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    childId: string;
+                    /** @enum {string} */
+                    kind: "attempt" | "paper" | "question" | "favorite" | "words" | "pages" | "progress";
+                    payload: {
+                        [key: string]: unknown;
+                    };
+                    revision: number;
+                    sourceId: string;
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        revision: number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    FamilyController_listProgress: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        childId: string;
+                        kind: string;
+                        payload: {
+                            [key: string]: unknown;
+                        };
+                        revision: number;
+                        sourceId: string;
+                        updatedAt: string;
+                    }[];
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    FamilyController_saveQuestion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    question: {
+                        alternatives?: string[][];
+                        answer: string | string[];
+                        bookId: string;
+                        comment?: string;
+                        difficulty: 1 | 2 | 3;
+                        explanation: string;
+                        id?: string;
+                        items?: string[];
+                        labels?: string[];
+                        lessonId: string;
+                        options?: string[];
+                        points: number;
+                        prompt: string;
+                        ranks?: {
+                            [key: string]: number;
+                        };
+                        skill: string;
+                        source: string;
+                        /** @enum {string} */
+                        status?: "disabled" | "draft" | "review" | "published" | "rejected";
+                        /** @enum {string} */
+                        type: "sort" | "fill" | "manual" | "choice" | "group" | "pair";
+                        version?: number;
+                    };
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        alternatives?: string[][];
+                        answer: string | string[];
+                        bookId: string;
+                        comment?: string;
+                        difficulty: 1 | 2 | 3;
+                        explanation: string;
+                        id: string;
+                        items?: string[];
+                        labels?: string[];
+                        lessonId: string;
+                        options?: string[];
+                        points: number;
+                        prompt: string;
+                        ranks?: {
+                            [key: string]: number;
+                        };
+                        skill: string;
+                        source: string;
+                        /** @enum {string} */
+                        status: "disabled" | "draft" | "review" | "published" | "rejected";
+                        /** @enum {string} */
+                        type: "sort" | "fill" | "manual" | "choice" | "group" | "pair";
+                        version: number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    FamilyController_saveRun: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    answers: (null | string | string[])[];
+                    cursor: number;
+                    id: string;
+                    revision: number;
+                    submit: boolean;
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        answers: (null | string | string[])[];
+                        childId: string;
+                        cursor: number;
+                        id: string;
+                        paperId: string;
+                        /** @enum {string} */
+                        phase: "draft" | "pending" | "submitted";
+                        results: ("correct" | "wrong" | "pending" | "skipped")[];
+                        revision: number;
+                        updatedAt: string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
     HealthController_getHealth: {
         parameters: {
             query?: never;
@@ -4617,6 +6427,576 @@ export interface operations {
                         /** @enum {string} */
                         runtimeTarget: "node" | "vercel";
                         timestamp: string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    NotesController_open: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        body: {
+                            [key: string]: unknown;
+                        };
+                        id: string;
+                        /** @enum {string} */
+                        kind: "folder" | "note";
+                        parent_id: null | string;
+                        revision: string;
+                        space_id: string;
+                        /** @enum {string} */
+                        state: "open" | "archive" | "trash";
+                        title: string;
+                        updated_at: string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    NotesController_updatePreference: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["NotePreferenceDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        favorite: boolean;
+                        note_id: string;
+                        visited_at: string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    NotesController_history: {
+        parameters: {
+            query?: {
+                offset?: string;
+                search?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        author_id: null | string;
+                        base_revision: null | string;
+                        conflict: boolean;
+                        created_at: string;
+                        id: string;
+                        title: string;
+                    }[];
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    NotesController_readVersion: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                revisionId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        author_id: null | string;
+                        base_revision: null | string;
+                        body: {
+                            [key: string]: unknown;
+                        };
+                        conflict: boolean;
+                        created_at: string;
+                        id: string;
+                        title: string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    NotesController_home: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        members: {
+                            email: string;
+                            id: string;
+                            /** @enum {string} */
+                            role: "viewer" | "editor";
+                            space_id: string;
+                            user_id: null | string;
+                        }[];
+                        name?: string;
+                        spaces: {
+                            id: string;
+                            /** @enum {string} */
+                            kind: "personal" | "team";
+                            name: string;
+                            owner_id: string;
+                        }[];
+                        userId: string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    NotesController_remove: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    NotesController_changeRole: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["ChangeNoteRoleDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        email: string;
+                        id: string;
+                        /** @enum {string} */
+                        role: "viewer" | "editor";
+                        space_id: string;
+                        user_id: null | string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    NotesController_accept: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        spaceId: string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    NotesController_createSpace: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["CreateNoteSpaceDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                        /** @enum {string} */
+                        kind: "personal" | "team";
+                        name: string;
+                        owner_id: string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    NotesController_list: {
+        parameters: {
+            query?: {
+                offset?: string;
+                search?: string;
+            };
+            header?: never;
+            path: {
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        preferences: {
+                            favorite: boolean;
+                            note_id: string;
+                            visited_at: string;
+                        }[];
+                        rows: {
+                            id: string;
+                            /** @enum {string} */
+                            kind: "folder" | "note";
+                            parent_id: null | string;
+                            revision: string;
+                            space_id: string;
+                            /** @enum {string} */
+                            state: "open" | "archive" | "trash";
+                            title: string;
+                            updated_at: string;
+                        }[];
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    NotesController_save: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["WriteNoteDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        conflict: boolean;
+                        revision: string;
+                        saved: string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    NotesController_image: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "multipart/form-data": {
+                    /** Format: binary */
+                    file: string;
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        id: string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    NotesController_readImage: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        data: string;
+                        mediaType: string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    NotesController_invite: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                spaceId: string;
+            };
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": components["schemas"]["InviteNoteMemberDto"];
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        email: string;
+                        id: string;
+                        /** @enum {string} */
+                        role: "viewer" | "editor";
+                        space_id: string;
+                        user_id: null | string;
                     };
                 };
             };

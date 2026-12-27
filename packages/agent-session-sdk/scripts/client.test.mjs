@@ -25,7 +25,7 @@ test('all Nest operations dispatch the documented method, path and body format',
       assert.deepEqual(apiOperations[op.operationId].roles, op['x-roles']);
     }
   }
-  assert.equal(seen.size, 75);
+  assert.equal(seen.size, 108);
   assert.equal(Object.keys(apiOperations).length, seen.size);
 });
 
