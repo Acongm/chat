@@ -1066,6 +1066,125 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/edu/family/homework": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 教育 · 家庭学习 · changeHomework */
+        post: operations["FamilyController_changeHomework"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/family/homework/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 教育 · 家庭学习 · homework */
+        get: operations["FamilyController_homework"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/family/homework/device": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 教育 · 家庭学习 · homeworkDevice */
+        post: operations["FamilyController_homeworkDevice"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/family/homework/mac/claim": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 教育 · 家庭学习 · claim */
+        post: operations["HomeworkMacController_claim"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/family/homework/mac/draft": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 教育 · 家庭学习 · importDraft */
+        post: operations["HomeworkMacController_importDraft"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/family/homework/mac/draft/{date}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 教育 · 家庭学习 · draft */
+        get: operations["HomeworkMacController_draft"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/family/homework/mac/result": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 教育 · 家庭学习 · result */
+        post: operations["HomeworkMacController_result"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/edu/family/mark": {
         parameters: {
             query?: never;
@@ -1213,6 +1332,57 @@ export interface paths {
         get: operations["HealthController_getHealth"];
         put?: never;
         post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/life": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 家庭 · 清单与设备 · change */
+        post: operations["LifeController_change"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/life/{id}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 家庭 · 清单与设备 · overview */
+        get: operations["LifeController_overview"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/life/mac": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 家庭 · 清单与设备 · report */
+        post: operations["LifeController_report"];
         delete?: never;
         options?: never;
         head?: never;
@@ -5987,6 +6157,492 @@ export interface operations {
             };
         };
     };
+    FamilyController_changeHomework: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @constant */
+                    action: "draft";
+                    childId: string;
+                    date: string;
+                    draft: {
+                        reminders: {
+                            id: string;
+                            text: string;
+                        }[];
+                        source: string;
+                        tasks: {
+                            detail: string;
+                            file?: {
+                                name: string;
+                                preview: string;
+                                sha256: string;
+                            };
+                            id: string;
+                            optional: boolean;
+                            requiresSubmit: boolean;
+                            subject: string;
+                            title: string;
+                        }[];
+                        title: string;
+                    };
+                    revision: number;
+                } | {
+                    /** @enum {string} */
+                    action: "publish" | "discard";
+                    childId: string;
+                    date: string;
+                    revision: number;
+                } | {
+                    /** @enum {string} */
+                    action: "check" | "reminder" | "receipt";
+                    childId: string;
+                    date: string;
+                    done: boolean;
+                    id: string;
+                    revision: number;
+                } | {
+                    /** @enum {string} */
+                    action: "reject" | "request" | "cancel" | "approve" | "printed" | "retry";
+                    childId: string;
+                    date: string;
+                    id: string;
+                    revision: number;
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        date: string;
+                        draft?: null | {
+                            reminders: {
+                                id: string;
+                                text: string;
+                            }[];
+                            source: string;
+                            tasks: {
+                                detail: string;
+                                file?: {
+                                    name: string;
+                                    preview: string;
+                                    sha256: string;
+                                };
+                                id: string;
+                                optional: boolean;
+                                requiresSubmit: boolean;
+                                subject: string;
+                                title: string;
+                            }[];
+                            title: string;
+                        };
+                        reminders?: {
+                            done: boolean;
+                            id: string;
+                            text: string;
+                        }[];
+                        revision: number;
+                        source?: string;
+                        tasks: ({
+                            detail: string;
+                            done: boolean;
+                            file?: {
+                                name: string;
+                                preview: string;
+                                sha256: string;
+                            };
+                            id: string;
+                            needsReview: boolean;
+                            optional: boolean;
+                            /** @enum {string} */
+                            print: "unknown" | "none" | "rejected" | "printed" | "waiting" | "queued" | "claimed";
+                            recheck: boolean;
+                            requiresSubmit: boolean;
+                            subject: string;
+                            submitted: boolean;
+                            title: string;
+                        } | {
+                            detail: string;
+                            done: boolean;
+                            file?: {
+                                name: string;
+                            };
+                            id: string;
+                            needsReview: boolean;
+                            optional: boolean;
+                            /** @enum {string} */
+                            print: "unknown" | "none" | "rejected" | "printed" | "waiting" | "queued" | "claimed";
+                            requiresSubmit: boolean;
+                            subject: string;
+                            title: string;
+                        })[];
+                        title: string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    FamilyController_homework: {
+        parameters: {
+            query?: {
+                before?: string;
+            };
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        boards: {
+                            date: string;
+                            draft?: null | {
+                                reminders: {
+                                    id: string;
+                                    text: string;
+                                }[];
+                                source: string;
+                                tasks: {
+                                    detail: string;
+                                    file?: {
+                                        name: string;
+                                        preview: string;
+                                        sha256: string;
+                                    };
+                                    id: string;
+                                    optional: boolean;
+                                    requiresSubmit: boolean;
+                                    subject: string;
+                                    title: string;
+                                }[];
+                                title: string;
+                            };
+                            reminders?: {
+                                done: boolean;
+                                id: string;
+                                text: string;
+                            }[];
+                            revision: number;
+                            source?: string;
+                            tasks: ({
+                                detail: string;
+                                done: boolean;
+                                file?: {
+                                    name: string;
+                                    preview: string;
+                                    sha256: string;
+                                };
+                                id: string;
+                                needsReview: boolean;
+                                optional: boolean;
+                                /** @enum {string} */
+                                print: "unknown" | "none" | "rejected" | "printed" | "waiting" | "queued" | "claimed";
+                                recheck: boolean;
+                                requiresSubmit: boolean;
+                                subject: string;
+                                submitted: boolean;
+                                title: string;
+                            } | {
+                                detail: string;
+                                done: boolean;
+                                file?: {
+                                    name: string;
+                                };
+                                id: string;
+                                needsReview: boolean;
+                                optional: boolean;
+                                /** @enum {string} */
+                                print: "unknown" | "none" | "rejected" | "printed" | "waiting" | "queued" | "claimed";
+                                requiresSubmit: boolean;
+                                subject: string;
+                                title: string;
+                            })[];
+                            title: string;
+                        }[];
+                        childId: string;
+                        device?: null | {
+                            lastSeenAt: null | string;
+                            name: string;
+                            pairedAt: string;
+                        };
+                        /** @enum {string} */
+                        mode: "child" | "parent";
+                        nextBefore: null | string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    FamilyController_homeworkDevice: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @constant */
+                    action: "pair";
+                    childId: string;
+                    name: string;
+                } | {
+                    /** @constant */
+                    action: "revoke";
+                    childId: string;
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        token: null | string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    HomeworkMacController_claim: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        job: null | {
+                            id: string;
+                            name: string;
+                            sha256: string;
+                        };
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    HomeworkMacController_importDraft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    date: string;
+                    draft: {
+                        reminders: {
+                            id: string;
+                            text: string;
+                        }[];
+                        source: string;
+                        tasks: {
+                            detail: string;
+                            file?: {
+                                name: string;
+                                preview: string;
+                                sha256: string;
+                            };
+                            id: string;
+                            optional: boolean;
+                            requiresSubmit: boolean;
+                            subject: string;
+                            title: string;
+                        }[];
+                        title: string;
+                    };
+                    revision?: number;
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        revision: number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    HomeworkMacController_draft: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                date: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        childId: string;
+                        draft: null | {
+                            reminders: {
+                                id: string;
+                                text: string;
+                            }[];
+                            source: string;
+                            tasks: {
+                                detail: string;
+                                file?: {
+                                    name: string;
+                                    preview: string;
+                                    sha256: string;
+                                };
+                                id: string;
+                                optional: boolean;
+                                requiresSubmit: boolean;
+                                subject: string;
+                                title: string;
+                            }[];
+                            title: string;
+                        };
+                        revision: number;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    HomeworkMacController_result: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    id: string;
+                    /** @enum {string} */
+                    status: "unknown" | "printed";
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        ok: true;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
     FamilyController_mark: {
         parameters: {
             query?: never;
@@ -6441,6 +7097,225 @@ export interface operations {
             };
         };
     };
+    LifeController_change: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    /** @constant */
+                    action: "add";
+                    assigned: boolean;
+                    /** @enum {string} */
+                    category: "采购" | "家务" | "携带" | "学校" | "其他";
+                    childId: string;
+                    date: string;
+                    id: string;
+                    /** @enum {string} */
+                    repeat: "once" | "daily" | "weekly";
+                    text: string;
+                } | {
+                    /** @constant */
+                    action: "check";
+                    childId: string;
+                    done: boolean;
+                    id: string;
+                    revision: number;
+                } | {
+                    /** @constant */
+                    action: "archive";
+                    childId: string;
+                    id: string;
+                    revision: number;
+                } | {
+                    /** @constant */
+                    action: "command";
+                    childId: string;
+                    id: string;
+                    /** @enum {string} */
+                    operation: "restore" | "homepod-connect";
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        childId: string;
+                        commands?: {
+                            /** @enum {string} */
+                            action: "restore" | "homepod-connect";
+                            createdAt: string;
+                            id: string;
+                            /** @enum {string} */
+                            status: "unknown" | "queued" | "claimed" | "succeeded" | "failed" | "expired";
+                        }[];
+                        items: {
+                            assigned: boolean;
+                            /** @enum {string} */
+                            category: "采购" | "家务" | "携带" | "学校" | "其他";
+                            date: string;
+                            done: boolean;
+                            id: string;
+                            /** @enum {string} */
+                            repeat: "once" | "daily" | "weekly";
+                            revision: number;
+                            text: string;
+                        }[];
+                        /** @enum {string} */
+                        mode: "child" | "parent";
+                        reports?: {
+                            activeMinutes: null | number;
+                            allowActions: boolean;
+                            date: string;
+                            /** @enum {string} */
+                            display: "on" | "off" | "unknown";
+                            /** @enum {string} */
+                            homepod: "unknown" | "connected" | "disconnected";
+                            receivedAt: string;
+                            switches: null | number;
+                        }[];
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    LifeController_overview: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path: {
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        childId: string;
+                        commands?: {
+                            /** @enum {string} */
+                            action: "restore" | "homepod-connect";
+                            createdAt: string;
+                            id: string;
+                            /** @enum {string} */
+                            status: "unknown" | "queued" | "claimed" | "succeeded" | "failed" | "expired";
+                        }[];
+                        items: {
+                            assigned: boolean;
+                            /** @enum {string} */
+                            category: "采购" | "家务" | "携带" | "学校" | "其他";
+                            date: string;
+                            done: boolean;
+                            id: string;
+                            /** @enum {string} */
+                            repeat: "once" | "daily" | "weekly";
+                            revision: number;
+                            text: string;
+                        }[];
+                        /** @enum {string} */
+                        mode: "child" | "parent";
+                        reports?: {
+                            activeMinutes: null | number;
+                            allowActions: boolean;
+                            date: string;
+                            /** @enum {string} */
+                            display: "on" | "off" | "unknown";
+                            /** @enum {string} */
+                            homepod: "unknown" | "connected" | "disconnected";
+                            receivedAt: string;
+                            switches: null | number;
+                        }[];
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    LifeController_report: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    activeMinutes: null | number;
+                    allowActions: boolean;
+                    childId: string;
+                    date: string;
+                    /** @enum {string} */
+                    display: "on" | "off" | "unknown";
+                    /** @enum {string} */
+                    homepod: "unknown" | "connected" | "disconnected";
+                    result?: {
+                        id: string;
+                        ok: null | false | true;
+                    };
+                    switches: null | number;
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        command: null | {
+                            /** @enum {string} */
+                            action: "restore" | "homepod-connect";
+                            id: string;
+                        };
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
     NotesController_open: {
         parameters: {
             query?: never;
@@ -6469,7 +7344,7 @@ export interface operations {
                         revision: string;
                         space_id: string;
                         /** @enum {string} */
-                        state: "open" | "archive" | "trash";
+                        state: "archive" | "open" | "trash";
                         title: string;
                         updated_at: string;
                     };
@@ -6836,7 +7711,7 @@ export interface operations {
                             revision: string;
                             space_id: string;
                             /** @enum {string} */
-                            state: "open" | "archive" | "trash";
+                            state: "archive" | "open" | "trash";
                             title: string;
                             updated_at: string;
                         }[];

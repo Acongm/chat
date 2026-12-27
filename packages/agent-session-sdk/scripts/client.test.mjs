@@ -25,7 +25,10 @@ test('all Nest operations dispatch the documented method, path and body format',
       assert.deepEqual(apiOperations[op.operationId].roles, op['x-roles']);
     }
   }
-  assert.equal(seen.size, 108);
+  assert.equal(seen.size, 118);
+  assert.equal(apiOperations.FamilyController_homework.guard, 'SupabaseAuthGuard');
+  assert.equal(apiOperations.LifeController_report.guard, 'HomeworkDeviceGuard');
+  assert.equal(apiOperations.HomeworkMacController_claim.guard, 'HomeworkDeviceGuard');
   assert.equal(Object.keys(apiOperations).length, seen.size);
 });
 

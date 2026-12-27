@@ -76,6 +76,13 @@ export const apiOperations = {
   "FamilyController_family": {"method":"GET","path":"/api/edu/family","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
   "FamilyController_assign": {"method":"POST","path":"/api/edu/family/assign","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
   "FamilyController_createChild": {"method":"POST","path":"/api/edu/family/children","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
+  "FamilyController_changeHomework": {"method":"POST","path":"/api/edu/family/homework","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
+  "FamilyController_homework": {"method":"GET","path":"/api/edu/family/homework/{id}","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
+  "FamilyController_homeworkDevice": {"method":"POST","path":"/api/edu/family/homework/device","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
+  "HomeworkMacController_claim": {"method":"POST","path":"/api/edu/family/homework/mac/claim","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"HomeworkDeviceGuard","roles":[],"requestType":null,"status":201,"contentType":"application/json"},
+  "HomeworkMacController_importDraft": {"method":"POST","path":"/api/edu/family/homework/mac/draft","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"HomeworkDeviceGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
+  "HomeworkMacController_draft": {"method":"GET","path":"/api/edu/family/homework/mac/draft/{date}","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"HomeworkDeviceGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
+  "HomeworkMacController_result": {"method":"POST","path":"/api/edu/family/homework/mac/result","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"HomeworkDeviceGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
   "FamilyController_mark": {"method":"POST","path":"/api/edu/family/mark","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
   "FamilyController_removeMember": {"method":"POST","path":"/api/edu/family/members/{id}/remove","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":201,"contentType":"application/json"},
   "FamilyController_membership": {"method":"POST","path":"/api/edu/family/membership","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
@@ -85,6 +92,9 @@ export const apiOperations = {
   "FamilyController_saveQuestion": {"method":"POST","path":"/api/edu/family/questions","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
   "FamilyController_saveRun": {"method":"POST","path":"/api/edu/family/runs","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
   "HealthController_getHealth": {"method":"GET","path":"/api/health","group":"health","groupLabel":"健康检查","guard":"public","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
+  "LifeController_change": {"method":"POST","path":"/api/life","group":"life","groupLabel":"家庭 · 清单与设备","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
+  "LifeController_overview": {"method":"GET","path":"/api/life/{id}","group":"life","groupLabel":"家庭 · 清单与设备","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
+  "LifeController_report": {"method":"POST","path":"/api/life/mac","group":"life","groupLabel":"家庭 · 清单与设备","guard":"HomeworkDeviceGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
   "NotesController_open": {"method":"GET","path":"/api/notes/documents/{id}","group":"notes","groupLabel":"笔记","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
   "NotesController_updatePreference": {"method":"PUT","path":"/api/notes/documents/{id}/preference","group":"notes","groupLabel":"笔记","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":200,"contentType":"application/json"},
   "NotesController_history": {"method":"GET","path":"/api/notes/documents/{id}/versions","group":"notes","groupLabel":"笔记","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
@@ -200,6 +210,13 @@ type ApiInputs = {
   FamilyController_family: Options;
   FamilyController_assign: Options & { body: operations["FamilyController_assign"]['requestBody']['content']['application/json'] };
   FamilyController_createChild: Options & { body: operations["FamilyController_createChild"]['requestBody']['content']['application/json'] };
+  FamilyController_changeHomework: Options & { body: operations["FamilyController_changeHomework"]['requestBody']['content']['application/json'] };
+  FamilyController_homework: Options & { path: operations["FamilyController_homework"]['parameters']['path']; query?: operations["FamilyController_homework"]['parameters']['query'] };
+  FamilyController_homeworkDevice: Options & { body: operations["FamilyController_homeworkDevice"]['requestBody']['content']['application/json'] };
+  HomeworkMacController_claim: Options;
+  HomeworkMacController_importDraft: Options & { body: operations["HomeworkMacController_importDraft"]['requestBody']['content']['application/json'] };
+  HomeworkMacController_draft: Options & { path: operations["HomeworkMacController_draft"]['parameters']['path'] };
+  HomeworkMacController_result: Options & { body: operations["HomeworkMacController_result"]['requestBody']['content']['application/json'] };
   FamilyController_mark: Options & { body: operations["FamilyController_mark"]['requestBody']['content']['application/json'] };
   FamilyController_removeMember: Options & { path: operations["FamilyController_removeMember"]['parameters']['path'] };
   FamilyController_membership: Options & { body: operations["FamilyController_membership"]['requestBody']['content']['application/json'] };
@@ -209,6 +226,9 @@ type ApiInputs = {
   FamilyController_saveQuestion: Options & { body: operations["FamilyController_saveQuestion"]['requestBody']['content']['application/json'] };
   FamilyController_saveRun: Options & { body: operations["FamilyController_saveRun"]['requestBody']['content']['application/json'] };
   HealthController_getHealth: Options;
+  LifeController_change: Options & { body: operations["LifeController_change"]['requestBody']['content']['application/json'] };
+  LifeController_overview: Options & { path: operations["LifeController_overview"]['parameters']['path'] };
+  LifeController_report: Options & { body: operations["LifeController_report"]['requestBody']['content']['application/json'] };
   NotesController_open: Options & { path: operations["NotesController_open"]['parameters']['path'] };
   NotesController_updatePreference: Options & { path: operations["NotesController_updatePreference"]['parameters']['path']; body: operations["NotesController_updatePreference"]['requestBody']['content']['application/json'] };
   NotesController_history: Options & { path: operations["NotesController_history"]['parameters']['path']; query?: operations["NotesController_history"]['parameters']['query'] };
