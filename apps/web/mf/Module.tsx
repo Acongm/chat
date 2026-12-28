@@ -25,12 +25,12 @@ const routeFor = (path: string) => {
 export const mount = (element: HTMLElement, { bridge }: RemoteProps) => {
   if (instances.has(element)) return;
   const host = document.createElement('div');
-  const shadow = host.attachShadow({ mode: 'open' });
+  host.dataset.acChat = '';
   const style = document.createElement('style');
   style.textContent = __CHAT_CSS__;
   const surface = document.createElement('div');
   surface.className = 'chat-surface';
-  shadow.append(style, surface);
+  host.append(style, surface);
   element.append(host);
   const root = createRoot(surface);
   const system = window.matchMedia('(prefers-color-scheme: dark)');

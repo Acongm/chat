@@ -1,11 +1,10 @@
 @import 'tailwindcss' source(none);
 @source '../components';
-@import '@acongm-peng/ui-theme/tokens.css';
-@import '@acongm-peng/ui-theme/chat.css';
+/* 主题变量从常驻 Shell 继承，独立入口自行载入 ui-theme。 */
 @import '@acongm-peng/assistant-ui-theme/assistant-ui.css';
 @import '@acongm-peng/chat-ui/styles.css';
 
-:host {
+[data-ac-chat] {
   display: block;
   height: 100%;
 }

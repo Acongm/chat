@@ -18,14 +18,22 @@ const publicEnv = [
   'NEXT_PUBLIC_ASSISTANT_BASE_URL',
 ];
 
-// ShadowRoot 中没有 html 和 :root。将公共色板和主题选择器指向此实例的容器。
 const buildStyles = async () => {
   const from = resolve('mf/workspace.css');
   const { root } = await postcss([tailwind({ optimize: false })]).process(
     readFileSync(from, 'utf8'), { from },
   );
+  // 只约束联邦产物。保留嵌套规则、关键帧与 Tailwind 层级，独立站沿用原入口。
   root.walkRules((rule) => {
-    rule.selector = rule.selector.replace(/(^|,\s*)(?:html\b|:root\b)/g, '$1.chat-surface');
+    if (rule.parent?.type === 'rule' ||
+        (rule.parent?.type === 'atrule' && rule.parent.name.endsWith('keyframes'))) return;
+    rule.selectors = rule.selectors.map((selector) => {
+      if (selector === '[data-ac-chat]') return selector;
+      if (/^(?:html|body|:root|:host)\b/.test(selector)) {
+        return selector.replace(/^(?:html|body|:root|:host)\b/, '.chat-surface');
+      }
+      return ':where([data-ac-chat]) ' + selector;
+    });
   });
   return root.toString();
 };
