@@ -78,11 +78,13 @@ export const apiOperations = {
   "FamilyController_createChild": {"method":"POST","path":"/api/edu/family/children","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
   "FamilyController_changeHomework": {"method":"POST","path":"/api/edu/family/homework","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
   "FamilyController_homework": {"method":"GET","path":"/api/edu/family/homework/{id}","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
+  "FamilyController_homeworkHistory": {"method":"GET","path":"/api/edu/family/homework/{id}/history/{date}","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
   "FamilyController_homeworkDevice": {"method":"POST","path":"/api/edu/family/homework/device","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
   "HomeworkMacController_claim": {"method":"POST","path":"/api/edu/family/homework/mac/claim","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"HomeworkDeviceGuard","roles":[],"requestType":null,"status":201,"contentType":"application/json"},
   "HomeworkMacController_importDraft": {"method":"POST","path":"/api/edu/family/homework/mac/draft","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"HomeworkDeviceGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
   "HomeworkMacController_draft": {"method":"GET","path":"/api/edu/family/homework/mac/draft/{date}","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"HomeworkDeviceGuard","roles":[],"requestType":null,"status":200,"contentType":"application/json"},
   "HomeworkMacController_result": {"method":"POST","path":"/api/edu/family/homework/mac/result","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"HomeworkDeviceGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
+  "HomeworkMacController_validate": {"method":"POST","path":"/api/edu/family/homework/mac/validate","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"HomeworkDeviceGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
   "FamilyController_mark": {"method":"POST","path":"/api/edu/family/mark","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
   "FamilyController_removeMember": {"method":"POST","path":"/api/edu/family/members/{id}/remove","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":null,"status":201,"contentType":"application/json"},
   "FamilyController_membership": {"method":"POST","path":"/api/edu/family/membership","group":"edu-family","groupLabel":"教育 · 家庭学习","guard":"SupabaseAuthGuard","roles":[],"requestType":"application/json","status":201,"contentType":"application/json"},
@@ -212,11 +214,13 @@ type ApiInputs = {
   FamilyController_createChild: Options & { body: operations["FamilyController_createChild"]['requestBody']['content']['application/json'] };
   FamilyController_changeHomework: Options & { body: operations["FamilyController_changeHomework"]['requestBody']['content']['application/json'] };
   FamilyController_homework: Options & { path: operations["FamilyController_homework"]['parameters']['path']; query?: operations["FamilyController_homework"]['parameters']['query'] };
+  FamilyController_homeworkHistory: Options & { path: operations["FamilyController_homeworkHistory"]['parameters']['path']; query?: operations["FamilyController_homeworkHistory"]['parameters']['query'] };
   FamilyController_homeworkDevice: Options & { body: operations["FamilyController_homeworkDevice"]['requestBody']['content']['application/json'] };
   HomeworkMacController_claim: Options;
   HomeworkMacController_importDraft: Options & { body: operations["HomeworkMacController_importDraft"]['requestBody']['content']['application/json'] };
   HomeworkMacController_draft: Options & { path: operations["HomeworkMacController_draft"]['parameters']['path'] };
   HomeworkMacController_result: Options & { body: operations["HomeworkMacController_result"]['requestBody']['content']['application/json'] };
+  HomeworkMacController_validate: Options & { body: operations["HomeworkMacController_validate"]['requestBody']['content']['application/json'] };
   FamilyController_mark: Options & { body: operations["FamilyController_mark"]['requestBody']['content']['application/json'] };
   FamilyController_removeMember: Options & { path: operations["FamilyController_removeMember"]['parameters']['path'] };
   FamilyController_membership: Options & { body: operations["FamilyController_membership"]['requestBody']['content']['application/json'] };

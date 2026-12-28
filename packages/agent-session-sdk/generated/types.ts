@@ -1100,6 +1100,23 @@ export interface paths {
         patch?: never;
         trace?: never;
     };
+    "/api/edu/family/homework/{id}/history/{date}": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        /** 教育 · 家庭学习 · homeworkHistory */
+        get: operations["FamilyController_homeworkHistory"];
+        put?: never;
+        post?: never;
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
     "/api/edu/family/homework/device": {
         parameters: {
             query?: never;
@@ -1179,6 +1196,23 @@ export interface paths {
         put?: never;
         /** 教育 · 家庭学习 · result */
         post: operations["HomeworkMacController_result"];
+        delete?: never;
+        options?: never;
+        head?: never;
+        patch?: never;
+        trace?: never;
+    };
+    "/api/edu/family/homework/mac/validate": {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        get?: never;
+        put?: never;
+        /** 教育 · 家庭学习 · validate */
+        post: operations["HomeworkMacController_validate"];
         delete?: never;
         options?: never;
         head?: never;
@@ -6194,6 +6228,13 @@ export interface operations {
                     };
                     revision: number;
                 } | {
+                    /** @constant */
+                    action: "restore";
+                    childId: string;
+                    date: string;
+                    revision: number;
+                    version: number;
+                } | {
                     /** @enum {string} */
                     action: "publish" | "discard";
                     childId: string;
@@ -6209,10 +6250,37 @@ export interface operations {
                     revision: number;
                 } | {
                     /** @enum {string} */
-                    action: "reject" | "request" | "cancel" | "approve" | "printed" | "retry";
+                    action: "reject" | "request" | "printed" | "retry";
                     childId: string;
                     date: string;
                     id: string;
+                    revision: number;
+                } | {
+                    /** @constant */
+                    action: "approve";
+                    childId: string;
+                    date: string;
+                    deviceVersion: string;
+                    id: string;
+                    revision: number;
+                } | {
+                    /** @constant */
+                    action: "cancel";
+                    childId: string;
+                    date: string;
+                    id: string;
+                    /** @constant */
+                    mode: "child";
+                    revision: number;
+                } | {
+                    /** @constant */
+                    action: "cancel";
+                    childId: string;
+                    date: string;
+                    deviceVersion: string;
+                    id: string;
+                    /** @constant */
+                    mode: "parent";
                     revision: number;
                 };
             };
@@ -6392,10 +6460,74 @@ export interface operations {
                             lastSeenAt: null | string;
                             name: string;
                             pairedAt: string;
+                            version: string;
                         };
                         /** @enum {string} */
                         mode: "child" | "parent";
                         nextBefore: null | string;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    FamilyController_homeworkHistory: {
+        parameters: {
+            query?: {
+                before?: string;
+            };
+            header?: never;
+            path: {
+                date: string;
+                id: string;
+            };
+            cookie?: never;
+        };
+        requestBody?: never;
+        responses: {
+            /** @description 成功 */
+            200: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        childId: string;
+                        date: string;
+                        nextBefore: null | number;
+                        versions: {
+                            draft: {
+                                reminders: {
+                                    id: string;
+                                    text: string;
+                                }[];
+                                source: string;
+                                tasks: {
+                                    detail: string;
+                                    file?: {
+                                        name: string;
+                                        preview: string;
+                                        sha256: string;
+                                    };
+                                    id: string;
+                                    optional: boolean;
+                                    requiresSubmit: boolean;
+                                    subject: string;
+                                    title: string;
+                                }[];
+                                title: string;
+                            };
+                            publishedAt: null | string;
+                            revision: number;
+                        }[];
                     };
                 };
             };
@@ -6423,11 +6555,13 @@ export interface operations {
                     /** @constant */
                     action: "pair";
                     childId: string;
+                    deviceVersion: null | string;
                     name: string;
                 } | {
                     /** @constant */
                     action: "revoke";
                     childId: string;
+                    deviceVersion: string;
                 };
             };
         };
@@ -6439,6 +6573,7 @@ export interface operations {
                 };
                 content: {
                     "application/json": {
+                        deviceVersion: null | string;
                         token: null | string;
                     };
                 };
@@ -6616,6 +6751,44 @@ export interface operations {
                     id: string;
                     /** @enum {string} */
                     status: "unknown" | "printed";
+                };
+            };
+        };
+        responses: {
+            /** @description 成功 */
+            201: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": {
+                        /** @constant */
+                        ok: true;
+                    };
+                };
+            };
+            /** @description 请求失败 */
+            default: {
+                headers: {
+                    [name: string]: unknown;
+                };
+                content: {
+                    "application/json": components["schemas"]["HttpError"];
+                };
+            };
+        };
+    };
+    HomeworkMacController_validate: {
+        parameters: {
+            query?: never;
+            header?: never;
+            path?: never;
+            cookie?: never;
+        };
+        requestBody: {
+            content: {
+                "application/json": {
+                    id: string;
                 };
             };
         };
@@ -7124,6 +7297,8 @@ export interface operations {
                     childId: string;
                     done: boolean;
                     id: string;
+                    /** @enum {string} */
+                    mode: "child" | "parent";
                     revision: number;
                 } | {
                     /** @constant */
@@ -7135,6 +7310,7 @@ export interface operations {
                     /** @constant */
                     action: "command";
                     childId: string;
+                    deviceVersion: string;
                     id: string;
                     /** @enum {string} */
                     operation: "restore" | "homepod-connect";
@@ -7158,6 +7334,7 @@ export interface operations {
                             /** @enum {string} */
                             status: "unknown" | "queued" | "claimed" | "succeeded" | "failed" | "expired";
                         }[];
+                        deviceVersion?: null | string;
                         items: {
                             assigned: boolean;
                             /** @enum {string} */
@@ -7224,6 +7401,7 @@ export interface operations {
                             /** @enum {string} */
                             status: "unknown" | "queued" | "claimed" | "succeeded" | "failed" | "expired";
                         }[];
+                        deviceVersion?: null | string;
                         items: {
                             assigned: boolean;
                             /** @enum {string} */
@@ -7286,6 +7464,12 @@ export interface operations {
                         ok: null | false | true;
                     };
                     switches: null | number;
+                } | {
+                    childId: string;
+                    result: {
+                        id: string;
+                        ok: null | false | true;
+                    };
                 };
             };
         };
