@@ -28,6 +28,10 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     await page.setViewportSize({ width: 390, height: 780 });
     await page.goto('/');
     await readyComposer(page);
+    const form = page.locator('.acongm-gpt-composer');
+    await expect(form).toHaveCSS('width', '390px');
+    await expect(form).toHaveCSS('border-top-width', '0px');
+    await expect(form).toHaveCSS('border-radius', '0px');
     await checkMobilePanel(page);
   });
 
@@ -65,7 +69,8 @@ test.describe('Platform v2 quality gate browser smoke (#37)', () => {
     expect([snapshots, settings]).toEqual([1, 0]);
 
     const agent = page.getByText('Agent 配置', { exact: true });
-    await agent.click();
+    await expect(agent).toHaveCSS('list-style-type', 'none');
+    await agent.press('Enter');
     const prompt = page.locator('#chat-default-prompt');
     await prompt.fill('unsaved prompt');
     await agent.click();

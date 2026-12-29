@@ -61,7 +61,7 @@ const ReasoningPart = ({ text, status }: ReasoningMessagePartProps) => {
     <div className="acongm-gpt-reasoning">
       <button
         type="button"
-        className="acongm-gpt-reasoning__trigger"
+        className="ac-base-collapse-trigger"
         aria-expanded={shown}
         onClick={() => setExpanded(!shown)}
       >
@@ -69,7 +69,6 @@ const ReasoningPart = ({ text, status }: ReasoningMessagePartProps) => {
         <span className={running ? 'acongm-gpt-shimmer' : undefined}>
           {running ? '思考中…' : '思考过程'}
         </span>
-        <ChevronDown size={14} aria-hidden />
       </button>
       {shown && (
         <div className="acongm-gpt-reasoning__body" aria-busy={running}>

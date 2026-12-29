@@ -7,6 +7,7 @@ import {
   type useSession,
   type AgentSkill,
 } from '@acongm-peng/auth-client';
+import { Collapse } from '@acongm-peng/base-ui';
 import { Button } from '@/components/ui/button';
 
 const DEFAULT_PROMPT_MAX_LENGTH = 2000;
@@ -105,13 +106,11 @@ function AgentSettingsForm({ session, baseUrl }: SettingsProps) {
   const canAddSkill = skills.length < AGENT_SKILLS_MAX_COUNT;
 
   return (
-    <details
-      className="space-y-2 rounded-md px-1 py-1"
+    <Collapse
+      summary="Agent 配置"
+      className="space-y-2"
       onToggle={(event) => setOpen(event.currentTarget.open)}
     >
-      <summary className="cursor-pointer text-sm text-muted-foreground hover:text-accent-foreground">
-        Agent 配置
-      </summary>
       <fieldset
         className="space-y-3 pt-1"
         disabled={busy || loading || (!!accessToken && !ready) || session.status === 'error'}
@@ -179,7 +178,7 @@ function AgentSettingsForm({ session, baseUrl }: SettingsProps) {
         {error ? <p className="text-xs text-destructive">{error}</p> : null}
         {saved ? <p className="text-xs text-muted-foreground">已保存。</p> : null}
       </fieldset>
-    </details>
+    </Collapse>
   );
 }
 

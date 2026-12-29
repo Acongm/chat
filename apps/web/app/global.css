@@ -2,6 +2,7 @@
 @import '@acongm-peng/ui-theme/tokens.css';
 @import '@acongm-peng/ui-theme/auth.css';
 @import '@acongm-peng/ui-theme/chat.css';
+@import '@acongm-peng/base-ui/style.css';
 @import '@acongm-peng/assistant-ui-theme/assistant-ui.css';
 @import '@acongm-peng/chat-ui/styles.css';
 

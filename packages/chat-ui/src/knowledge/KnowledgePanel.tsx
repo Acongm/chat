@@ -57,7 +57,8 @@ export function KnowledgePanel({
                     <div className="acongm-kb-module__row">
                       <button
                         type="button"
-                        className="acongm-kb-module__expand"
+                        className="ac-base-collapse-trigger acongm-kb-module__expand"
+                        aria-label={mod.title}
                         aria-expanded={expanded}
                         onClick={() =>
                           setOpenModules((prev) => ({
@@ -65,9 +66,7 @@ export function KnowledgePanel({
                             [mod.folder]: !prev[mod.folder],
                           }))
                         }
-                      >
-                        {expanded ? '▾' : '▸'}
-                      </button>
+                      />
                       <button
                         type="button"
                         className={`acongm-kb-module__pick${isActive(chips, moduleId) ? ' is-active' : ''}`}

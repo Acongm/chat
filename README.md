@@ -44,6 +44,7 @@ Chat 参考 [chat-workspace-app.tsx](apps/web/components/chat-workspace-app.tsx)
 
 ```css
 @import '@acongm-peng/ui-theme/tokens.css';
+@import '@acongm-peng/base-ui/style.css';
 @import '@acongm-peng/assistant-ui-theme/assistant-ui.css';
 @import '@acongm-peng/chat-ui/styles.css';
 /* 仅用于文档站 */

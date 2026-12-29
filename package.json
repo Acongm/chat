@@ -31,6 +31,9 @@
     "@acongm-peng/config": "0.3.0"
   },
   "pnpm": {
+    "overrides": {
+      "@acongm-peng/base-ui": "file:apps/web/vendor/acongm-peng-base-ui-0.2.0.tgz"
+    },
     "onlyBuiltDependencies": [
       "esbuild",
       "sharp"

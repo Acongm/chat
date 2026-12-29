@@ -1,6 +1,7 @@
 @import 'tailwindcss' source(none);
 @source '../components';
 /* 主题变量从常驻 Shell 继承，独立入口自行载入 ui-theme。 */
+@import '@acongm-peng/base-ui/style.css';
 @import '@acongm-peng/assistant-ui-theme/assistant-ui.css';
 @import '@acongm-peng/chat-ui/styles.css';
 

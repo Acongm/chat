@@ -516,59 +516,12 @@ html[data-theme='dark'] .acongm-gpt-composer:focus-within {
 .acongm-gpt-composer__tags {
   display: flex;
   flex-wrap: wrap;
+  align-items: center;
   gap: 0.35rem;
   padding: 0.15rem 0.5rem 0.35rem;
 }
 
-.acongm-gpt-composer__tags .acongm-gpt-model {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  background: color-mix(in srgb, var(--gpt-fg) 6%, transparent);
-  color: var(--gpt-fg);
-  border-color: color-mix(in srgb, var(--gpt-fg) 16%, transparent);
-  font-weight: 550;
-}
-
-.acongm-gpt-model svg,
-.acongm-gpt-model-item svg {
-  display: block;
-}
-
-.acongm-gpt-model-positioner {
-  z-index: calc(var(--acongm-chat-z, 1200) + 1);
-}
-
-.acongm-gpt-model-popup {
-  min-width: var(--anchor-width);
-  max-width: var(--available-width);
-  max-height: var(--available-height);
-  overflow-y: auto;
-  padding: 0.25rem;
-  background: var(--card);
-  color: var(--foreground);
-  border: 1px solid var(--border);
-  border-radius: 0.75rem;
-  box-shadow: var(--acongm-shadow);
-  font: 0.875rem/1.5 var(--acongm-font-sans);
-}
-
-.acongm-gpt-model-item {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 1rem;
-  padding: 0.55rem 0.75rem;
-  border-radius: 0.5rem;
-  cursor: pointer;
-}
-
-.acongm-gpt-model-item[data-highlighted] {
-  background: var(--accent);
-  color: var(--accent-foreground);
-}
-
-.acongm-gpt-composer__tags button {
+.acongm-gpt-composer__tags button[aria-pressed] {
   flex: 0 0 auto;
   border: 1px solid color-mix(in srgb, var(--gpt-fg) 12%, transparent);
   border-radius: 999px;
@@ -585,19 +538,19 @@ html[data-theme='dark'] .acongm-gpt-composer:focus-within {
     background 0.15s ease;
 }
 
-.acongm-gpt-composer__tags button:hover:not(:disabled) {
+.acongm-gpt-composer__tags button[aria-pressed]:hover:not(:disabled) {
   color: var(--gpt-fg);
   border-color: color-mix(in srgb, var(--gpt-fg) 22%, transparent);
   background: var(--gpt-sidebar-hover);
 }
 
-.acongm-gpt-composer__tags button.is-active {
+.acongm-gpt-composer__tags button[aria-pressed=true] {
   color: var(--gpt-fg);
   border-color: color-mix(in srgb, var(--gpt-fg) 28%, transparent);
   background: color-mix(in srgb, var(--gpt-fg) 6%, transparent);
 }
 
-.acongm-gpt-composer__tags button:disabled {
+.acongm-gpt-composer__tags button[aria-pressed]:disabled {
   opacity: 0.45;
   cursor: default;
 }
@@ -795,27 +748,14 @@ html[data-theme='dark'] .acongm-gpt-composer:focus-within {
 
 .acongm-gpt-reasoning {
   margin-bottom: 0.75rem;
-  border: 1px solid color-mix(in srgb, var(--gpt-fg) 10%, transparent);
+  padding-inline: 0.75rem;
+  border: 1px solid var(--border);
   border-radius: 0.85rem;
   overflow: hidden;
 }
 
-.acongm-gpt-reasoning__trigger {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  width: 100%;
-  padding: 0.55rem 0.75rem;
-  border: 0;
-  background: transparent;
-  color: inherit;
-  cursor: pointer;
-  font: inherit;
-  font-size: 0.85rem;
-}
-
 .acongm-gpt-reasoning__body {
-  padding: 0 0.75rem 0.75rem;
+  padding-bottom: 0.75rem;
 }
 
 .acongm-gpt-reasoning__text {
@@ -826,16 +766,6 @@ html[data-theme='dark'] .acongm-gpt-composer:focus-within {
   line-height: 1.5;
   opacity: 0.8;
   font-family: inherit;
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .acongm-gpt-reasoning__trigger svg:last-child {
-    transition: transform 160ms ease;
-  }
-}
-
-.acongm-gpt-reasoning__trigger[aria-expanded='true'] svg:last-child {
-  transform: rotate(180deg);
 }
 
 .acongm-gpt-pending {
