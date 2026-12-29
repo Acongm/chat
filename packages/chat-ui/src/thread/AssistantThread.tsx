@@ -23,7 +23,7 @@ import {
   Plus,
   RefreshCw,
   Square,
-} from 'lucide-react';
+} from '@acongm-peng/platform-header/icons';
 import { ContextChipBar } from '../knowledge/ContextChipBar';
 import { useKnowledgeUi } from '../knowledge/KnowledgeUiContext';
 import { normalizeComposerText } from '@acongm-peng/chat-sdk/composer';
@@ -236,7 +236,7 @@ function Composer({
           title="添加知识 / 附件"
           aria-label="添加知识"
         >
-          <Plus size={18} strokeWidth={2} aria-hidden />
+          <Plus size={18} aria-hidden />
         </button>
         <ComposerPrimitive.Input
           autoFocus
@@ -253,7 +253,7 @@ function Composer({
               title="停止"
               disabled={disabled}
             >
-              <Square size={12} fill="currentColor" aria-hidden />
+              <Square size={12} aria-hidden />
             </ComposerPrimitive.Cancel>
           </AuiIf>
           <AuiIf condition={(s) => !s.thread.isRunning}>
@@ -262,7 +262,7 @@ function Composer({
               title="发送"
               disabled={disabled}
             >
-              <ArrowUp size={16} strokeWidth={2.25} aria-hidden />
+              <ArrowUp size={16} aria-hidden />
             </ComposerPrimitive.Send>
           </AuiIf>
         </div>

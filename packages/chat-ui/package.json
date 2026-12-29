@@ -1,6 +1,6 @@
 {
   "name": "@acongm-peng/chat-ui",
-  "version": "0.6.3",
+  "version": "0.6.4",
   "description": "assistant-ui based ChatDrawer / ChatFullscreen for portal & chat",
   "type": "module",
   "sideEffects": [
@@ -39,6 +39,7 @@
     "types:check": "tsc --noEmit"
   },
   "peerDependencies": {
+    "@acongm-peng/platform-header": "0.12.0",
     "@acongm-peng/base-ui": "0.2.0",
     "react": "^19.0.0",
     "react-dom": "^19.0.0"
@@ -49,7 +50,6 @@
     "@acongm-peng/ui-theme": "workspace:*",
     "@assistant-ui/react": "^0.15.38",
     "@assistant-ui/react-markdown": "^0.14.26",
-    "lucide-react": "^0.544.0",
     "rc-drawer": "^7.3.0",
     "remark-gfm": "^4.0.1",
     "@floating-ui/react-dom": "^2.1.9",

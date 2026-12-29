@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { PanelLeft, Plus, RefreshCw, Trash2 } from 'lucide-react';
+import { PanelLeft, Plus, RefreshCw, Trash2 } from '@acongm-peng/platform-header/icons';
 import type { ChatV2Record } from '@acongm-peng/chat-sdk';
 
 type SidebarThread = Pick<ChatV2Record, 'id' | 'title' | 'moduleKey'>;
@@ -104,7 +104,7 @@ export function ThreadSidebar({
           onCloseMobile?.();
         }}
       >
-        <Plus size={16} strokeWidth={2.25} aria-hidden />
+        <Plus size={16} aria-hidden />
         <span>新对话</span>
       </button>
 

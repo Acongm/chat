@@ -2,7 +2,7 @@
 
 import { useEffect, useState } from 'react';
 import { createPortal } from 'react-dom';
-import { Sparkles } from 'lucide-react';
+import { Sparkles } from '@acongm-peng/platform-header/icons';
 import { useChatUi } from './ChatUiProvider';
 
 export type ChatTriggerProps = {

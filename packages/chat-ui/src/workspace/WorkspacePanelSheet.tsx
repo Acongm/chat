@@ -2,7 +2,7 @@
 
 import type { ReactNode } from 'react';
 import { Dialog } from '@base-ui/react/dialog';
-import { X } from 'lucide-react';
+import { X } from '@acongm-peng/platform-header/icons';
 import { useChatSurface } from '../ChatUiProvider';
 
 export type WorkspacePanelSheetProps = {
@@ -37,7 +37,7 @@ export function WorkspacePanelSheet({
           <div className="acongm-workspace-sheet__header">
             <Dialog.Title render={<strong />}>{title}</Dialog.Title>
             <Dialog.Close className="acongm-workspace-sheet__close" title="关闭" aria-label="关闭">
-              <X size={16} strokeWidth={2} aria-hidden />
+              <X size={16} aria-hidden />
             </Dialog.Close>
           </div>
           <div className="acongm-workspace-sheet__body">{children}</div>

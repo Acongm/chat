@@ -2,7 +2,7 @@
 
 import { useEffect, useState, type ReactNode } from 'react';
 import Drawer from 'rc-drawer';
-import { X } from 'lucide-react';
+import { X } from '@acongm-peng/platform-header/icons';
 import type { ChatUiMessage } from '@acongm-peng/chat-sdk';
 import { DocChatRuntimeProvider } from './runtime/DocChatRuntimeProvider';
 import { AssistantThread, type AssistantThreadProps } from './thread/AssistantThread';
@@ -57,7 +57,7 @@ function ChatDrawerPanel({
           title="关闭"
           aria-label="关闭助手"
         >
-          <X size={16} strokeWidth={2} aria-hidden />
+          <X size={16} aria-hidden />
           <span className="acongm-chat-shell__close-label">关闭</span>
         </button>
       </div>

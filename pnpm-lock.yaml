@@ -5,6 +5,7 @@ settings:
   excludeLinksFromLockfile: false
 
 overrides:
+  '@acongm-peng/platform-header': file:apps/web/vendor/acongm-peng-platform-header-0.12.0.tgz
   '@acongm-peng/base-ui': file:apps/web/vendor/acongm-peng-base-ui-0.2.0.tgz
 
 importers:
@@ -49,8 +50,8 @@ importers:
         specifier: workspace:*
         version: link:../../packages/kb-catalog
       '@acongm-peng/platform-header':
-        specifier: file:vendor/acongm-peng-platform-header-0.11.0.tgz
-        version: file:apps/web/vendor/acongm-peng-platform-header-0.11.0.tgz(@acongm-peng/base-ui@file:apps/web/vendor/acongm-peng-base-ui-0.2.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+        specifier: file:vendor/acongm-peng-platform-header-0.12.0.tgz
+        version: file:apps/web/vendor/acongm-peng-platform-header-0.12.0.tgz(@acongm-peng/base-ui@file:apps/web/vendor/acongm-peng-base-ui-0.2.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@acongm-peng/ui-theme':
         specifier: workspace:*
         version: link:../../packages/ui-theme
@@ -69,9 +70,6 @@ importers:
       clsx:
         specifier: 2.1.1
         version: 2.1.1
-      lucide-react:
-        specifier: ^0.544.0
-        version: 0.544.0(react@19.2.8)
       next:
         specifier: ^16.2.12
         version: 16.3.0(@playwright/test@1.62.1)(@types/node@22.20.1)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -168,6 +166,9 @@ importers:
       '@acongm-peng/kb-catalog':
         specifier: workspace:*
         version: link:../kb-catalog
+      '@acongm-peng/platform-header':
+        specifier: file:../../apps/web/vendor/acongm-peng-platform-header-0.12.0.tgz
+        version: file:apps/web/vendor/acongm-peng-platform-header-0.12.0.tgz(@acongm-peng/base-ui@file:apps/web/vendor/acongm-peng-base-ui-0.2.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@acongm-peng/ui-theme':
         specifier: workspace:*
         version: link:../ui-theme
@@ -183,9 +184,6 @@ importers:
       '@floating-ui/react-dom':
         specifier: ^2.1.9
         version: 2.1.9(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
-      lucide-react:
-        specifier: ^0.544.0
-        version: 0.544.0(react@19.2.8)
       rc-drawer:
         specifier: ^7.3.0
         version: 7.3.0(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
@@ -258,9 +256,9 @@ packages:
     resolution: {integrity: sha512-taXOqQbXhEESsxPNYCVmTo+Xj4NHuNJX9vR4DuPBbhq6619WC7I3usgS0QHw0c7OPkmT+p6HJNj0xJ2OWGoa7A==}
     hasBin: true
 
-  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.11.0.tgz':
-    resolution: {integrity: sha512-FGV8kzMhQv/NhYLtA3pJj7YfnJYxl8fg+0Zd3ir5EGvY2Aq5KQ6ye3cznMJFxQniRmii9NVv7o2LptnxjVESLQ==, tarball: file:apps/web/vendor/acongm-peng-platform-header-0.11.0.tgz}
-    version: 0.11.0
+  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.12.0.tgz':
+    resolution: {integrity: sha512-C+omicKIKLrCJ+zboMtwvct2sI2pUpWRgBnOQOOT8nUmCJ6tYE6UaTmzu34bUl9OYjagpw4C7gZwtGMYcJQEBg==, tarball: file:apps/web/vendor/acongm-peng-platform-header-0.12.0.tgz}
+    version: 0.12.0
     peerDependencies:
       '@acongm-peng/base-ui': 0.2.0
       react: ^18.3.1 || ^19.0.0
@@ -1439,6 +1437,11 @@ packages:
     resolution: {integrity: sha512-f4X045YvM+H2q7C3yyeyNSxBXtAipqA0PVDztV5/TgBTIrvi2HwHxZB4XK19Yuc+q6Vpkx47ejFNODGmSd631g==}
     engines: {node: '>=18.17.0', npm: '>=9.5.0'}
 
+  '@remixicon/react@4.9.0':
+    resolution: {integrity: sha512-5/jLDD4DtKxH2B4QVXTobvV1C2uL8ab9D5yAYNtFt+w80O0Ys1xFOrspqROL3fjrZi+7ElFUWE37hBfaAl6U+Q==}
+    peerDependencies:
+      react: '>=18.2.0'
+
   '@rsbuild/core@2.3.10':
     resolution: {integrity: sha512-XNxlOagAU9yMszSZLmOOO1CSNbSEErg7Y4S8PxjE8OreJCjWb5PFfEc/xtpzULtM2ZqFShMLzQ5XsAD7BwIE2A==}
     engines: {node: ^20.19.0 || >=22.12.0}
@@ -2080,11 +2083,6 @@ packages:
   longest-streak@3.1.0:
     resolution: {integrity: sha512-9Ri+o0JYgehTaVBBDoMqIl8GXtbWg711O3srftcHhZ0dqnETqLaoIK0x17fUw9rFSlK/0NlsKe0Ahhyl5pXE2g==}
 
-  lucide-react@0.544.0:
-    resolution: {integrity: sha512-t5tS44bqd825zAW45UQxpG2CvcC4urOwn2TrwSH8u+MjeE+1NnWl6QqeQ/6NdjMqdOygyiT9p3Ev0p1NJykxjw==}
-    peerDependencies:
-      react: ^16.5.1 || ^17.0.0 || ^18.0.0 || ^19.0.0
-
   magic-string@0.30.21:
     resolution: {integrity: sha512-vd2F4YUyEXKGcLHoq+TEyCjxueSeHnFxyyjNp80yg0XV4vUhnDer/lvvlqM/arB5bXQN5K2/3oinyCRyx8T2CQ==}
 
@@ -2686,10 +2684,11 @@ snapshots:
     dependencies:
       yaml: 2.9.0
 
-  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.11.0.tgz(@acongm-peng/base-ui@file:apps/web/vendor/acongm-peng-base-ui-0.2.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
+  '@acongm-peng/platform-header@file:apps/web/vendor/acongm-peng-platform-header-0.12.0.tgz(@acongm-peng/base-ui@file:apps/web/vendor/acongm-peng-base-ui-0.2.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8))(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)':
     dependencies:
       '@acongm-peng/base-ui': file:apps/web/vendor/acongm-peng-base-ui-0.2.0.tgz(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
       '@base-ui/react': 1.6.0(@types/react@19.2.18)(react-dom@19.2.8(react@19.2.8))(react@19.2.8)
+      '@remixicon/react': 4.9.0(react@19.2.8)
       react: 19.2.8
       react-dom: 19.2.8(react@19.2.8)
     transitivePeerDependencies:
@@ -3929,6 +3928,10 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
+  '@remixicon/react@4.9.0(react@19.2.8)':
+    dependencies:
+      react: 19.2.8
+
   '@rsbuild/core@2.3.10(@module-federation/runtime-tools@2.9.7)':
     dependencies:
       '@rspack/core': 2.3.7(@module-federation/runtime-tools@2.9.7)(@swc/helpers@0.5.24)
@@ -4434,10 +4437,6 @@ snapshots:
       lightningcss-win32-x64-msvc: 1.32.0
 
   longest-streak@3.1.0: {}
-
-  lucide-react@0.544.0(react@19.2.8):
-    dependencies:
-      react: 19.2.8
 
   magic-string@0.30.21:
     dependencies:
