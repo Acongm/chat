@@ -32,8 +32,8 @@
   },
   "pnpm": {
     "overrides": {
-      "@acongm-peng/platform-header": "file:apps/web/vendor/acongm-peng-platform-header-0.12.0.tgz",
-      "@acongm-peng/base-ui": "file:apps/web/vendor/acongm-peng-base-ui-0.2.0.tgz"
+      "@acongm-peng/platform-header": "file:apps/web/vendor/acongm-peng-platform-header-0.13.0.tgz",
+      "@acongm-peng/base-ui": "file:apps/web/vendor/acongm-peng-base-ui-0.3.0.tgz"
     },
     "onlyBuiltDependencies": [
       "esbuild",

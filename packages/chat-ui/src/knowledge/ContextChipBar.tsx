@@ -1,5 +1,6 @@
 'use client';
 
+import { X } from '@acongm-peng/base-ui/icons'
 import type { KnowledgeRef } from '@acongm-peng/kb-catalog';
 
 export type ContextChipBarProps = {
@@ -31,7 +32,7 @@ export function ContextChipBar({
               aria-label={`移除 ${chip.title}`}
               onClick={() => onRemove(chip.id)}
             >
-              ×
+              <X size={16} />
             </button>
           ) : null}
         </span>

@@ -1,5 +1,6 @@
 'use client';
 
+import { ArrowLeft } from '@acongm-peng/base-ui/icons';
 import Link from 'next/link';
 import {
   ChatFullscreen,
@@ -34,7 +35,7 @@ export function ChatSiteShell({
         <header className="chat-site-header">
           <div>
             <Link href="/" className="text-sm text-muted-foreground hover:text-foreground">
-              ← 模块目录
+              <ArrowLeft size={16} className="inline-block" /> 模块目录
             </Link>
             <div className="mt-1.5 text-sm text-muted-foreground">
               <strong className="text-foreground">{entry.title}</strong>

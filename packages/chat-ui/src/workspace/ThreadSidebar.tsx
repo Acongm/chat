@@ -1,7 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
-import { PanelLeft, Plus, RefreshCw, Trash2 } from '@acongm-peng/platform-header/icons';
+import { X, PanelLeft, Plus, RefreshCw, Trash2 } from '@acongm-peng/platform-header/icons';
 import type { ChatV2Record } from '@acongm-peng/chat-sdk';
 
 type SidebarThread = Pick<ChatV2Record, 'id' | 'title' | 'moduleKey'>;
@@ -90,7 +90,7 @@ export function ThreadSidebar({
               title="关闭"
               aria-label="关闭侧栏"
             >
-              ×
+              <X size={18} />
             </button>
           ) : null}
         </div>
